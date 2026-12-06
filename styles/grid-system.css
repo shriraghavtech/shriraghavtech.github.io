@@ -56,7 +56,7 @@
 html, body {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  overflow-x: hidden; /* Prevents horizontal scrollbar glitches */
+  overflow-x: clip; /* Prevents horizontal scrollbar glitches without breaking sticky/fixed layout */
 }
 
 a, button, [role="button"] {
