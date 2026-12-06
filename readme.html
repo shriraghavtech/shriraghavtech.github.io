@@ -15,7 +15,7 @@
 <meta property="og:title" content="About the Owner & Founder | Nikhil Raghav - ShriraghavTech"/>
 <meta property="og:description" content="Discover the technical background, 9+ years experience, certifications, and hardware expertise of Nikhil Raghav, Founder of ShriraghavTech."/>
 <meta property="og:url" content="https://shriraghavtech.github.io/about.html"/>
-<meta property="og:image" content="https://shriraghavtech.github.io/assets/images/1761498241305.jpg"/>
+<meta property="og:image" content="https://shriraghavtech.github.io/assets/favicons/new%20logo.png"/>
 <meta property="og:locale" content="en_US"/>
 
 <!-- Twitter Card SMM -->
@@ -23,7 +23,7 @@
 <meta name="twitter:site" content="@shriraghavtech"/>
 <meta name="twitter:title" content="About Nikhil Raghav | Founder & Tech Lead ShriraghavTech"/>
 <meta name="twitter:description" content="Hardware & Networking Specialist, Digital Marketing Expert, and Founder of ShriraghavTech."/>
-<meta name="twitter:image" content="https://shriraghavtech.github.io/assets/images/1761498241305.jpg"/>
+<meta name="twitter:image" content="https://shriraghavtech.github.io/assets/favicons/new%20logo.png"/>
 
 <!-- JSON-LD Person Schema -->
 <script type="application/ld+json">
@@ -61,9 +61,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
 <!-- Material Symbols Outlined -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link rel="icon" type="image/jpeg" href="assets/images/1761498241305.jpg"/>
-<!-- Tailwind CSS -->
+<link rel="icon" type="image/png" href="assets/favicons/new logo.png"/>
+<!-- PWA Manifest & Standalone App Meta -->
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#dc2626"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Shri Raghav Tech"/>
+<link rel="apple-touch-icon" href="assets/favicons/apple-touch-icon.png"/>
+<!-- CSS Styles -->
 <link rel="stylesheet" href="styles/grid-system.css"/>
+<link rel="stylesheet" href="styles/apple-glass.css"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
       tailwind.config = {
@@ -160,158 +169,200 @@
         }
     </style>
 </head>
-<body class="bg-surface dark:bg-slate-950 text-on-surface dark:text-slate-100 selection:bg-secondary-container/30 min-h-screen transition-colors duration-200">
-<!-- Top Navigation Header -->
-<header class="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-surface-silver/70 dark:border-slate-800 shadow-sm transition-colors">
-<nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" role="navigation" aria-label="Main Navigation">
-<!-- Brand Logo -->
-<a href="index.html" class="flex items-center gap-2.5 group focus:outline-none focus:ring-2 focus:ring-red-600 rounded-lg p-1">
-<div class="w-10 h-10 rounded-full border border-surface-silver dark:border-slate-700 overflow-hidden bg-white shrink-0 p-0.5 shadow-sm group-hover:scale-105 transition-transform">
-<img src="assets/images/1761498241305.jpg" onerror="this.onerror=null;this.src='assets/images/1761498241305.jpg';"  alt="Shri Raghav Tech Logo" class="w-full h-full object-cover rounded-full"/>
-</div>
-<span class="font-extrabold text-lg sm:text-xl tracking-tight">
-<span class="text-red-600">Shri Raghav</span> <span class="text-gray-900 dark:text-white">Tech</span>
-</span>
-</a>
+<body class="apple-glass-layout bg-surface dark:bg-slate-950 text-on-surface dark:text-slate-100 selection:bg-secondary-container/30 min-h-screen transition-colors duration-200">
+  <canvas id="indian-flag-canvas"></canvas>
 
-<!-- Desktop Nav Items -->
-<div class="hidden md:flex items-center gap-5 text-sm font-semibold text-on-surface-variant dark:text-slate-300">
-<a href="about.html" class="hover:text-primary dark:hover:text-red-400 transition-colors flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-red-600 rounded-md px-1">
-<span class="material-symbols-outlined text-sm text-red-600">person</span> About Owner
-</a>
-<a href="services.html" class="hover:text-primary dark:hover:text-red-400 transition-colors flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-red-600 rounded-md px-1">
-<span class="material-symbols-outlined text-sm text-red-600">handyman</span> Services
-</a>
-<a href="diagnostics.html" class="hover:text-red-600 dark:hover:text-red-400 transition-colors flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-red-600 rounded-md px-1">
-<span class="material-symbols-outlined text-sm text-red-600">build_circle</span> PC Diagnostics
-</a>
-<a href="drivers-warranty.html" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-red-600 rounded-md px-1">
-<span class="material-symbols-outlined text-sm text-blue-600">verified_user</span> Drivers &amp; Warranty
-</a>
-<a href="privacy-policy.html" class="hover:text-slate-900 dark:hover:text-white transition-colors flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-red-600 rounded-md px-1">
-<span class="material-symbols-outlined text-sm text-slate-500 dark:text-slate-400">gavel</span> Privacy Policy
-</a>
+  <!-- Unified Floating Transparent Glass Header & Navigation -->
+  <header class="glass-header" role="banner">
+    <div class="glass-header-pill">
+      <div class="srt-header-row">
 
-</div>
+        <!-- Brand Logo & Identity -->
+        <a href="index.html" class="srt-brand group" aria-label="Shri Raghav Tech Home">
+          <img src="assets/favicons/new logo.png" onerror="this.onerror=null;this.src='assets/images/Shri 1.png';" alt="Shri Raghav Tech Logo" class="srt-brand-logo"/>
+          <div class="srt-brand-text">
+            <span class="srt-brand-title">Shri Raghav Tech</span>
+            <span class="srt-brand-badge">SRT</span>
+          </div>
+        </a>
 
-<!-- Right Actions & Mobile Toggle -->
-<div class="flex items-center gap-2 sm:gap-3">
-<!-- Day/Night Mode Theme Toggle Button -->
-<button type="button" class="theme-toggle-btn p-2 rounded-xl text-gray-700 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-red-600" aria-label="Toggle Dark or Light Theme" title="Toggle Day/Night Mode">
-<span class="theme-toggle-icon material-symbols-outlined text-xl">dark_mode</span>
-</button>
+        <!-- Desktop Primary Navigation (4 Main Pages + Sub-pages Dropdown) -->
+        <nav id="nav-menu" class="srt-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="srt-nav-link" data-nav-page="index.html">
+            <span class="material-symbols-outlined srt-nav-icon">home</span>
+            <span>Home</span>
+          </a>
+          <a href="services.html" class="srt-nav-link" data-nav-page="services.html">
+            <span class="material-symbols-outlined srt-nav-icon">handyman</span>
+            <span>Services</span>
+          </a>
+          <a href="diagnostics.html" class="srt-nav-link" data-nav-page="diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">precision_manufacturing</span>
+            <span>Diagnostics</span>
+          </a>
+          <a href="contact.html" class="srt-nav-link" data-nav-page="contact.html">
+            <span class="material-symbols-outlined srt-nav-icon">support_agent</span>
+            <span>Support</span>
+          </a>
 
-<a href="contact.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary dark:bg-red-600 text-white font-bold text-xs hover:bg-primary/90 dark:hover:bg-red-700 transition-all shadow-sm active:scale-95">
-<span class="material-symbols-outlined text-sm">build</span> Book Repair
-</a>
-<a href="tel:+918512832150" class="inline-flex sm:hidden p-2 rounded-xl bg-surface-container dark:bg-slate-800 text-primary dark:text-red-400 hover:bg-red-50 dark:hover:bg-slate-700 transition-colors" aria-label="Call Us Directly">
-<span class="material-symbols-outlined text-lg">call</span>
-</a>
+          <!-- Sub-Pages Dropdown Menu -->
+          <div class="srt-dropdown-wrap" id="header-submenu-wrap">
+            <button type="button" id="header-submenu-button" onclick="toggleHeaderSubmenu(event)" aria-expanded="false" aria-controls="header-submenu-dropdown" class="srt-nav-link srt-dropdown-btn">
+              <span class="material-symbols-outlined srt-nav-icon">apps</span>
+              <span>More</span>
+              <span id="header-submenu-caret" class="material-symbols-outlined srt-dropdown-caret">expand_more</span>
+            </button>
 
-<!-- Mobile Hamburger Button -->
-<button id="mobile-menu-toggle" type="button" class="inline-flex md:hidden items-center justify-center p-2 rounded-xl text-gray-700 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-red-600 transition-colors" aria-controls="mobile-nav-drawer" aria-expanded="false" aria-label="Open Navigation Drawer">
-<span id="mobile-menu-icon" class="material-symbols-outlined text-2xl">menu</span>
-</button>
-</div>
-</nav>
-</header>
+            <div id="header-submenu-dropdown" class="srt-dropdown-panel hidden" role="menu" aria-label="Sub-pages Menu">
+              <div class="srt-dropdown-section-label">3D Studios &amp; Tools</div>
+              <a href="keyboard-customizer.html" class="srt-dropdown-item" data-nav-page="keyboard-customizer.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">keyboard</span>
+                <span>3D Keyboard Studio</span>
+              </a>
+              <a href="mouse-customizer.html" class="srt-dropdown-item" data-nav-page="mouse-customizer.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">mouse</span>
+                <span>3D Mouse Studio</span>
+              </a>
+              <a href="ram-storage.html" class="srt-dropdown-item" data-nav-page="ram-storage.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">memory</span>
+                <span>RAM &amp; Storage</span>
+              </a>
+              <a href="hardware-diagnostics.html" class="srt-dropdown-item" data-nav-page="hardware-diagnostics.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">monitor_heart</span>
+                <span>HW Report Viewer</span>
+              </a>
 
-<!-- Mobile Navigation Drawer Modal -->
-<div id="mobile-nav-drawer" class="fixed inset-0 z-50 invisible pointer-events-none transition-all duration-300 md:hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-<!-- Backdrop Overlay -->
-<div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/60 opacity-0 transition-opacity duration-300 backdrop-blur-xs"></div>
+              <div class="srt-dropdown-divider"></div>
+              <div class="srt-dropdown-section-label">Company &amp; Resources</div>
+              <a href="drivers-warranty.html" class="srt-dropdown-item" data-nav-page="drivers-warranty.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">verified_user</span>
+                <span>Drivers &amp; Warranty</span>
+              </a>
+              <a href="reviews.html" class="srt-dropdown-item" data-nav-page="reviews.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">star</span>
+                <span>Customer Reviews</span>
+              </a>
+              <a href="about.html" class="srt-dropdown-item" data-nav-page="about.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">person</span>
+                <span>About Founder</span>
+              </a>
+              <a href="privacy-policy.html" class="srt-dropdown-item" data-nav-page="privacy-policy.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">gavel</span>
+                <span>Privacy Policy</span>
+              </a>
+            </div>
+          </div>
+        </nav>
 
-<!-- Drawer Content Container -->
-<div id="mobile-drawer-panel" class="fixed top-0 right-0 bottom-0 w-4/5 max-w-sm bg-white dark:bg-slate-900 shadow-2xl translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between p-6 overflow-y-auto text-gray-900 dark:text-slate-100 border-l border-gray-100 dark:border-slate-800">
-<div class="space-y-6">
-<div class="flex items-center justify-between border-b border-gray-100 dark:border-slate-800 pb-4">
-<div class="flex items-center gap-2">
-<img src="assets/images/1761498241305.jpg" onerror="this.onerror=null;this.src='assets/images/1761498241305.jpg';"  alt="Logo" class="w-8 h-8 rounded-full border border-gray-200 dark:border-slate-700"/>
-<span class="font-extrabold text-base"><span class="text-red-600">Shri Raghav</span> <span class="dark:text-white">Tech</span></span>
-</div>
-<div class="flex items-center gap-1">
-<button type="button" class="theme-toggle-btn p-2 rounded-xl text-gray-500 dark:text-slate-300 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-red-600" aria-label="Toggle Theme" title="Toggle Day/Night Mode">
-<span class="theme-toggle-icon material-symbols-outlined text-xl">dark_mode</span>
-</button>
-<button id="mobile-drawer-close" type="button" class="p-2 rounded-xl text-gray-500 dark:text-slate-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-gray-100 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-red-600" aria-label="Close menu">
-<span class="material-symbols-outlined text-xl">close</span>
-</button>
-</div>
-</div>
+        <!-- Mobile Hamburger Menu Button -->
+        <button type="button" id="mobile-menu-button" onclick="toggleHeaderMobileMenu()" aria-label="Toggle Mobile Menu" aria-expanded="false" aria-controls="header-mobile-dropdown" class="srt-mobile-btn">
+          <span id="mobile-menu-icon" class="material-symbols-outlined">menu</span>
+        </button>
 
-<nav class="space-y-1.5 font-semibold text-sm">
-<a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-800 text-gray-800 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400 transition-colors">
-<span class="material-symbols-outlined text-red-600">home</span> Home
-</a>
-<a href="about.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-800 text-gray-800 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400 transition-colors">
-<span class="material-symbols-outlined text-red-600">person</span> About Owner (Nikhil)
-</a>
-<a href="services.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-800 text-gray-800 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400 transition-colors">
-<span class="material-symbols-outlined text-red-600">handyman</span> Services
-</a>
-<a href="diagnostics.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-slate-800 text-gray-800 dark:text-slate-200 hover:text-red-600 dark:hover:text-red-400 transition-colors">
-<span class="material-symbols-outlined text-red-600">build_circle</span> PC Diagnostics
-</a>
-<a href="drivers-warranty.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-blue-50 dark:hover:bg-slate-800 text-gray-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-<span class="material-symbols-outlined text-blue-600">verified_user</span> Drivers &amp; Warranty
-</a>
-<a href="privacy-policy.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-gray-800 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white transition-colors">
-<span class="material-symbols-outlined text-slate-500 dark:text-slate-400">gavel</span> Privacy Policy
-</a>
+      </div>
 
-</nav>
-</div>
+      <!-- Mobile Dropdown Menu (Main Pages + Sub-Pages Collapsible Group) -->
+      <div id="header-mobile-dropdown" class="srt-mobile-menu hidden">
+        <div class="srt-mobile-section-label">Main Pages</div>
+        <div class="srt-mobile-grid">
+          <a href="index.html" class="srt-mobile-link" data-nav-page="index.html">
+            <span class="material-symbols-outlined srt-nav-icon">home</span> Home
+          </a>
+          <a href="services.html" class="srt-mobile-link" data-nav-page="services.html">
+            <span class="material-symbols-outlined srt-nav-icon">handyman</span> Services
+          </a>
+          <a href="diagnostics.html" class="srt-mobile-link" data-nav-page="diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">precision_manufacturing</span> Diagnostics
+          </a>
+          <a href="contact.html" class="srt-mobile-link" data-nav-page="contact.html">
+            <span class="material-symbols-outlined srt-nav-icon">support_agent</span> Support
+          </a>
+        </div>
 
-<div class="pt-6 border-t border-gray-100 dark:border-slate-800 space-y-3">
-<a href="contact.html" class="w-full py-3 bg-red-600 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 shadow-md hover:bg-red-700 transition-colors">
-<span class="material-symbols-outlined text-sm">build</span> Book Repair Ticket
-</a>
-<a href="tel:+918512832150" class="w-full py-2.5 bg-gray-100 dark:bg-slate-800 text-gray-900 dark:text-slate-100 font-bold text-xs rounded-xl flex items-center justify-center gap-2 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors">
-<span class="material-symbols-outlined text-sm text-red-600 dark:text-red-400">call</span> Call +91 85128 32150
-</a>
-</div>
-</div>
+        <button type="button" id="mobile-subpages-toggle" onclick="toggleMobileSubpages()" aria-expanded="false" class="srt-mobile-subtoggle">
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined srt-nav-icon">apps</span>
+            <span>More Sub-Pages</span>
+          </span>
+          <span id="mobile-subpages-caret" class="material-symbols-outlined srt-dropdown-caret">expand_more</span>
+        </button>
+
+        <div id="mobile-subpages-panel" class="srt-mobile-grid hidden">
+          <a href="keyboard-customizer.html" class="srt-mobile-link" data-nav-page="keyboard-customizer.html">
+            <span class="material-symbols-outlined srt-nav-icon">keyboard</span> 3D Keyboard
+          </a>
+          <a href="mouse-customizer.html" class="srt-mobile-link" data-nav-page="mouse-customizer.html">
+            <span class="material-symbols-outlined srt-nav-icon">mouse</span> 3D Mouse
+          </a>
+          <a href="ram-storage.html" class="srt-mobile-link" data-nav-page="ram-storage.html">
+            <span class="material-symbols-outlined srt-nav-icon">memory</span> RAM &amp; Storage
+          </a>
+          <a href="hardware-diagnostics.html" class="srt-mobile-link" data-nav-page="hardware-diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">monitor_heart</span> HW Report
+          </a>
+          <a href="drivers-warranty.html" class="srt-mobile-link" data-nav-page="drivers-warranty.html">
+            <span class="material-symbols-outlined srt-nav-icon">verified_user</span> Warranty
+          </a>
+          <a href="reviews.html" class="srt-mobile-link" data-nav-page="reviews.html">
+            <span class="material-symbols-outlined srt-nav-icon">star</span> Reviews
+          </a>
+          <a href="about.html" class="srt-mobile-link" data-nav-page="about.html">
+            <span class="material-symbols-outlined srt-nav-icon">person</span> About
+          </a>
+          <a href="privacy-policy.html" class="srt-mobile-link" data-nav-page="privacy-policy.html">
+            <span class="material-symbols-outlined srt-nav-icon">gavel</span> Privacy
+          </a>
+        </div>
+
+        <div class="srt-mobile-actions">
+          <a href="tel:+918512832150" class="srt-mobile-action-call">
+            <span class="material-symbols-outlined srt-nav-icon">call</span> Call +91 8512832150
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
 
 <!-- Main Container -->
-<main class="pt-20 pb-28 md:pb-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+<main class="pt-28 pb-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
   
-  <!-- Hero Banner: Owner & Founder Focus -->
-  <section class="bg-gradient-to-br from-slate-900 via-gray-900 to-black text-white p-8 sm:p-12 rounded-3xl relative overflow-hidden shadow-2xl border border-slate-800">
+  <!-- Hero Banner: Owner & Founder Focus (Apple Glass) -->
+  <section class="p-8 sm:p-10 rounded-3xl relative overflow-hidden text-slate-900 dark:text-white">
     <div class="absolute -right-12 -bottom-12 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
     
     <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <!-- Left Info -->
       <div class="lg:col-span-8 space-y-4">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-white/10 text-secondary-fixed rounded-full text-xs font-extrabold uppercase tracking-wider backdrop-blur-sm border border-white/10">
-          <span class="material-symbols-outlined text-sm text-secondary-fixed">badge</span>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-red-500/10 text-red-700 dark:text-amber-300 rounded-full text-xs font-extrabold uppercase tracking-wider border border-red-500/20">
+          <span class="material-symbols-outlined text-sm">badge</span>
           <span>Founder &amp; Technical Specialist</span>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Nikhil Raghav</h1>
-        <p class="text-secondary-fixed font-bold text-sm sm:text-base tracking-wide uppercase">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">Nikhil Raghav</h1>
+        <p class="text-red-600 dark:text-amber-400 font-bold text-sm sm:text-base tracking-wide uppercase">
           Hardware &amp; Networking Specialist | Digital Marketing Expert | IT Systems Architect
         </p>
-        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-          With <strong>9+ years of hands-on technical leadership</strong> in enterprise IT infrastructure, BGA micro-soldering, Cisco network defense, and full-funnel digital marketing, Nikhil Raghav founded <strong>ShriraghavTech</strong> to bring transparent, high-precision chip-level engineering to Delhi NCR.
+        <p class="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+          With <strong class="text-slate-900 dark:text-white">9+ years of hands-on technical leadership</strong> in enterprise IT infrastructure, BGA micro-soldering, Cisco network defense, and full-funnel digital marketing, Nikhil Raghav founded <strong class="text-slate-900 dark:text-white">ShriraghavTech</strong> to bring transparent, high-precision chip-level engineering to Delhi NCR.
         </p>
         
         <!-- Metadata Pills -->
-        <div class="pt-3 flex flex-wrap items-center gap-3 text-xs text-slate-400 border-t border-white/10">
-          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-red-400">location_on</span> Palam, New Delhi, India</span>
-          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-blue-400">history</span> 9+ Years Experience</span>
-          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-green-400">verified</span> 50+ SMB Network Deployments</span>
+        <div class="pt-3 flex flex-wrap items-center gap-3 text-xs text-slate-700 dark:text-slate-300 border-t border-slate-900/10 dark:border-white/10">
+          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-red-500">location_on</span> Palam, New Delhi, India</span>
+          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-blue-500">history</span> 9+ Years Experience</span>
+          <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-sm text-emerald-500">verified</span> 50+ SMB Network Deployments</span>
         </div>
       </div>
 
       <!-- Right Logo / Avatar Badge -->
-      <div class="lg:col-span-4 flex flex-col items-center justify-center text-center space-y-4 bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
+      <div class="lg:col-span-4 flex flex-col items-center justify-center text-center space-y-4 srt-data-widget p-6 rounded-2xl">
         <div class="w-28 h-28 rounded-full border-4 border-red-600/40 p-1 bg-white shadow-xl overflow-hidden">
           <img src="assets/images/1761498241305.jpg" onerror="this.onerror=null;this.src='assets/images/1761498241305.jpg';"  alt="Nikhil Raghav Founder Photo" class="w-full h-full object-cover rounded-full"/>
         </div>
         <div class="space-y-1">
-          <h3 class="font-extrabold text-lg text-white">Nikhil Raghav</h3>
-          <p class="text-xs text-slate-400">Founder &amp; Managing Director</p>
-          <p class="text-[11px] text-green-400 font-bold pt-1 flex items-center justify-center gap-1">
-            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Direct Technical Supervision
+          <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">Nikhil Raghav</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400">Founder &amp; Managing Director</p>
+          <p class="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold pt-1 flex items-center justify-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Direct Technical Supervision
           </p>
         </div>
         <div class="pt-2 w-full space-y-2">
@@ -319,7 +370,7 @@
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.75a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9z"/></svg>
             <span>LinkedIn Profile</span>
           </a>
-          <a href="https://i-nikhilraghav.github.io/" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 bg-white text-primary rounded-xl text-xs font-bold flex items-center justify-center gap-2 hover:bg-slate-100 transition-colors shadow-sm">
+          <a href="https://i-nikhilraghav.github.io/" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 bg-white/60 dark:bg-slate-800/70 text-slate-900 dark:text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 hover:bg-red-600 hover:text-white transition-colors border border-white/50 dark:border-white/15">
             <span class="material-symbols-outlined text-sm">language</span>
             <span>Official Portfolio</span>
           </a>
@@ -564,45 +615,240 @@
   </section>
 
   <!-- Key Projects & Research Achievements -->
-  <section class="bg-slate-900 text-white p-6 sm:p-10 rounded-3xl shadow-xl space-y-6">
-    <div class="flex items-center gap-3 border-b border-white/10 pb-3">
-      <span class="material-symbols-outlined text-2xl text-secondary-fixed">rocket_launch</span>
+  <section class="p-6 sm:p-10 rounded-3xl space-y-6 text-slate-900 dark:text-white">
+    <div class="flex items-center gap-3 border-b border-slate-900/10 dark:border-white/10 pb-3">
+      <span class="material-symbols-outlined text-2xl text-red-600 dark:text-amber-400">rocket_launch</span>
       <h2 class="text-2xl font-extrabold">Key Technical Projects &amp; Research</h2>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-        <div class="font-bold text-secondary-fixed text-sm flex items-center gap-1.5">
+      <div class="p-5 rounded-2xl srt-data-widget space-y-2">
+        <div class="font-bold text-red-600 dark:text-amber-400 text-sm flex items-center gap-1.5">
           <span class="material-symbols-outlined text-base">security</span> Penetration Testing SecOps Home Lab
         </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
           Built a customized hardware penetration testing laboratory using <strong>Garuda Linux</strong>, featuring dedicated hardware firewall switches, isolated VLANs, and vulnerability assessment tools.
         </p>
       </div>
 
-      <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-        <div class="font-bold text-secondary-fixed text-sm flex items-center gap-1.5">
+      <div class="p-5 rounded-2xl srt-data-widget space-y-2">
+        <div class="font-bold text-red-600 dark:text-amber-400 text-sm flex items-center gap-1.5">
           <span class="material-symbols-outlined text-base">video_library</span> YouTube Vlogging &amp; Hardware Education
         </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
           Created educational video content and technical vlogs covering laptop micro-soldering, RAM diagnostics, motherboard troubleshooting, and network optimization.
         </p>
       </div>
 
-      <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-        <div class="font-bold text-secondary-fixed text-sm flex items-center gap-1.5">
+      <div class="p-5 rounded-2xl srt-data-widget space-y-2">
+        <div class="font-bold text-red-600 dark:text-amber-400 text-sm flex items-center gap-1.5">
           <span class="material-symbols-outlined text-base">groups</span> Social Media Optimization (SMO)
         </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
           Optimized personal branding, LinkedIn profiles, and digital presence for <strong>20+ technology professionals</strong>, enhancing recruiter reach and profile impressions.
         </p>
       </div>
 
-      <div class="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-        <div class="font-bold text-secondary-fixed text-sm flex items-center gap-1.5">
+      <div class="p-5 rounded-2xl srt-data-widget space-y-2">
+        <div class="font-bold text-red-600 dark:text-amber-400 text-sm flex items-center gap-1.5">
           <span class="material-symbols-outlined text-base">verified_user</span> Network Security Audits for SMBs
         </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          Conducted security assessments, Wi-Fi vulnerability scans, and router hardening for local Delhi enterprises to protect against data leakage.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connect Direct Desk -->
+  <section class="bg-white p-6 sm:p-10 rounded-3xl border border-surface-silver/70 shadow-sm space-y-6 text-center">
+    <div class="max-w-2xl mx-auto space-y-3">
+      <span class="font-mono text-xs font-bold text-secondary uppercase tracking-widest block">Direct Contact &amp; Consultation</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-primary">Get in Touch with Nikhil Raghav</h2>
+      <p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+        Whether you require expert laptop micro-soldering, enterprise IT infrastructure setup, network security auditing, or digital growth consultation, reach out directly:
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+      <a href="mailto:nikhilraghav@mail.com" class="px-5 py-3 rounded-2xl bg-red-600 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md hover:bg-red-700 transition-all active:scale-95">
+        <span class="material-symbols-outlined text-base">mail</span>
+        <span>nikhilraghav@mail.com</span>
+      </a>
+
+      <a href="tel:+918512832150" class="px-5 py-3 rounded-2xl bg-primary text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md hover:bg-gray-800 transition-all active:scale-95">
+        <span class="material-symbols-outlined text-base">call</span>
+        <span>+91 85128 32150</span>
+      </a>
+
+      <a href="https://www.linkedin.com/in/iamnikhilraghav/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-[#0A66C2] text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md hover:bg-[#084e96] transition-all active:scale-95">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.75a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9z"/></svg>
+        <span>LinkedIn Profile</span>
+      </a>
+
+      <div class="relative pl-10 space-y-2">
+        <span class="absolute left-2.5 top-1.5 w-3.5 h-3.5 rounded-full bg-red-600 border-2 border-white ring-4 ring-red-100"></span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-primary">Senior Hardware &amp; Networking Specialist</h3>
+          <span class="px-3 py-1 bg-red-50 text-red-700 font-mono font-bold text-xs rounded-full border border-red-200">Oct 2024 – Aug 2025</span>
+        </div>
+        <p class="text-xs font-bold text-secondary">R.K. Computer Sales &amp; Service • Delhi, India</p>
+        <ul class="list-disc list-inside text-xs sm:text-sm text-on-surface-variant space-y-1 pt-1 leading-relaxed">
+          <li>Supervised IT operations and network infrastructure for <strong>50+ SMB clients</strong>, ensuring <strong>95% SLA compliance</strong>.</li>
+          <li>Engineered multi-site LAN/WAN topologies, implemented hardware firewall security rules, and configured secure site-to-site VPNs.</li>
+          <li>Managed Active Directory (AD DS), Group Policy Objects (GPO), DNS, and DHCP across Windows Server 2019/2022 environments.</li>
+          <li>Mentored junior technicians, optimizing diagnostic ticketing workflows and reducing mean time to repair (MTTR).</li>
+        </ul>
+      </div>
+
+      <!-- Role 2 -->
+      <div class="relative pl-10 space-y-2">
+        <span class="absolute left-2.5 top-1.5 w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-white ring-4 ring-blue-100"></span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-primary">IT Support Specialist</h3>
+          <span class="px-3 py-1 bg-blue-50 text-blue-700 font-mono font-bold text-xs rounded-full border border-blue-200">Feb 2022 – Mar 2022</span>
+        </div>
+        <p class="text-xs font-bold text-secondary">Nykaa • New Delhi, India</p>
+        <ul class="list-disc list-inside text-xs sm:text-sm text-on-surface-variant space-y-1 pt-1 leading-relaxed">
+          <li>Delivered L1/L2 technical support for corporate workstations, laptops, and peripheral hardware across enterprise departments.</li>
+          <li>Executed rapid system imaging, OS deployment, hardware inventory tracking, and ticket resolution via ITSM tools.</li>
+          <li>Provisioned Multi-Factor Authentication (MFA), managed user access privileges, and maintained video conferencing infrastructure.</li>
+        </ul>
+      </div>
+
+      <!-- Role 3 -->
+      <div class="relative pl-10 space-y-2">
+        <span class="absolute left-2.5 top-1.5 w-3.5 h-3.5 rounded-full bg-emerald-600 border-2 border-white ring-4 ring-emerald-100"></span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-primary">Digital Marketing Specialist &amp; IT Consultant</h3>
+          <span class="px-3 py-1 bg-emerald-50 text-emerald-700 font-mono font-bold text-xs rounded-full border border-emerald-200">Oct 2022 – Jan 2023</span>
+        </div>
+        <p class="text-xs font-bold text-secondary">Freelance Consulting • New Delhi, India</p>
+        <ul class="list-disc list-inside text-xs sm:text-sm text-on-surface-variant space-y-1 pt-1 leading-relaxed">
+          <li>Executed data-driven digital growth campaigns resulting in a <strong>20–30% increase in organic reach</strong> for client brands.</li>
+          <li>Performed technical site audits, backlink acquisition campaigns, Search Console index troubleshooting, and keyword optimization.</li>
+          <li>Provided small businesses with hardware upgrade strategies, network security assessments, and backup disaster recovery planning.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Certifications & Credentials Grid -->
+  <section class="space-y-6">
+    <div class="flex items-center justify-between border-b border-surface-silver pb-3">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-2xl text-red-600">workspace_premium</span>
+        <h2 class="text-2xl font-extrabold text-primary">Official Certifications &amp; Accreditations</h2>
+      </div>
+      <span class="text-xs font-bold text-on-surface-variant bg-surface-container px-3 py-1 rounded-full">6 Verified Credentials</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      
+      <!-- Cert 1 -->
+      <div class="bg-white p-5 rounded-2xl border border-surface-silver/70 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-green-100 text-green-700">Jetking</span>
+          <span class="material-symbols-outlined text-green-600">verified</span>
+        </div>
+        <h3 class="font-extrabold text-primary text-base">Hardware &amp; Networking Diploma</h3>
+        <p class="text-xs text-on-surface-variant">Comprehensive Hardware Engineering, Micro-Soldering &amp; Networking Systems.</p>
+      </div>
+
+      <!-- Cert 2 -->
+      <div class="bg-white p-5 rounded-2xl border border-surface-silver/70 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700">Microsoft</span>
+          <span class="material-symbols-outlined text-blue-600">verified</span>
+        </div>
+        <h3 class="font-extrabold text-primary text-base">MCSA Solutions Associate</h3>
+        <p class="text-xs text-on-surface-variant">Windows Server Administration, Active Directory DS &amp; Network Infrastructure.</p>
+      </div>
+
+      <!-- Cert 3 -->
+      <div class="bg-white p-5 rounded-2xl border border-surface-silver/70 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700">Cisco</span>
+          <span class="material-symbols-outlined text-cyan-600">verified</span>
+        </div>
+        <h3 class="font-extrabold text-primary text-base">Network Defense Certification</h3>
+        <p class="text-xs text-on-surface-variant">Cisco Security Architecture, Firewall Defense &amp; Packet Vulnerability Auditing.</p>
+      </div>
+
+      <!-- Cert 4 -->
+      <div class="bg-white p-5 rounded-2xl border border-surface-silver/70 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700">Google</span>
+          <span class="material-symbols-outlined text-amber-600">verified</span>
+        </div>
+        <h3 class="font-extrabold text-primary text-base">Google Ads &amp; GA4 Certified</h3>
+        <p class="text-xs text-on-surface-variant">PPC Search Campaigns, Google Analytics 4 Data &amp; Conversion Tracking.</p>
+      </div>
+
+      <!-- Cert 5 -->
+      <div class="bg-white p-5 rounded-2xl border border-surface-silver/70 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">DIDM</span>
+          <span class="material-symbols-outlined text-purple-600">verified</span>
+        </div>
+        <h3 class="font-extrabold text-primary text-base">Digital Marketing Certification</h3>
+        <p class="text-xs text-on-surface-variant">Full-Funnel Digital Marketing, Content Strategy &amp; Growth Optimization.</p>
+      </div>
+
+      <!-- Cert 6 -->
+      <div class="bg-white p-5 rounded-2xl border border-surface-silver/70 shadow-sm space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">Certifide</span>
+          <span class="material-symbols-outlined text-slate-600">verified</span>
+        </div>
+        <h3 class="font-extrabold text-primary text-base">Professional Technical Training</h3>
+        <p class="text-xs text-on-surface-variant">Advanced IT Operations, Workstation Maintenance &amp; Enterprise Support.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Key Projects & Research Achievements -->
+  <section class="p-6 sm:p-10 rounded-3xl space-y-6 text-slate-900 dark:text-white">
+    <div class="flex items-center gap-3 border-b border-slate-900/10 dark:border-white/10 pb-3">
+      <span class="material-symbols-outlined text-2xl text-red-600 dark:text-amber-400">rocket_launch</span>
+      <h2 class="text-2xl font-extrabold">Key Technical Projects &amp; Research</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="p-5 rounded-2xl srt-data-widget space-y-2">
+        <div class="font-bold text-red-600 dark:text-amber-400 text-sm flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base">security</span> Penetration Testing SecOps Home Lab
+        </div>
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          Built a customized hardware penetration testing laboratory using <strong>Garuda Linux</strong>, featuring dedicated hardware firewall switches, isolated VLANs, and vulnerability assessment tools.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl srt-data-widget space-y-2">
+        <div class="font-bold text-red-600 dark:text-amber-400 text-sm flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base">video_library</span> YouTube Vlogging &amp; Hardware Education
+        </div>
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          Created educational video content and technical vlogs covering laptop micro-soldering, RAM diagnostics, motherboard troubleshooting, and network optimization.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl srt-data-widget space-y-2">
+        <div class="font-bold text-red-600 dark:text-amber-400 text-sm flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base">groups</span> Social Media Optimization (SMO)
+        </div>
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+          Optimized personal branding, LinkedIn profiles, and digital presence for <strong>20+ technology professionals</strong>, enhancing recruiter reach and profile impressions.
+        </p>
+      </div>
+
+      <div class="p-5 rounded-2xl srt-data-widget space-y-2">
+        <div class="font-bold text-red-600 dark:text-amber-400 text-sm flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base">verified_user</span> Network Security Audits for SMBs
+        </div>
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
           Conducted security assessments, Wi-Fi vulnerability scans, and router hardening for local Delhi enterprises to protect against data leakage.
         </p>
       </div>
@@ -641,195 +887,236 @@
       </a>
     </div>
   </section>
-</div>
 </main>
 
-<!-- Live Background Wallpaper Footer -->
-<footer class="relative overflow-hidden bg-slate-950 text-white pt-16 pb-12 border-t border-slate-800 shadow-2xl">
-<!-- Live Background Wallpaper Canvas -->
-<canvas id="footer-live-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-40 z-0"></canvas>
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- UNIFIED SITE FOOTER: SHRI RAGHAV TECH                               -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
 
-<!-- Ambient Gradient Overlay for Contrast & Depth -->
-<div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/90 to-slate-950/70 pointer-events-none z-0"></div>
-<div class="absolute -left-20 -bottom-20 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none z-0"></div>
-<div class="absolute -right-20 -top-20 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none z-0"></div>
+      <!-- Column 1: Brand, New Logo & About -->
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="footer-brand-link" aria-label="Shri Raghav Tech Home">
+          <img src="assets/favicons/new logo.png" onerror="this.onerror=null;this.src='assets/images/Shri 1.png';" alt="Shri Raghav Tech Logo" class="footer-logo-img" />
+          <div class="footer-brand-meta">
+            <div class="footer-title-row">
+              <span class="footer-logo-text">Shri Raghav<span> Tech</span></span>
+              <span class="footer-badge">SRT</span>
+            </div>
+            <span class="footer-tagline">Palam · New Delhi</span>
+          </div>
+        </a>
+        <p class="footer-desc">
+          Delhi's premier hardware repair studio. Expert micro-soldering, motherboard fixes, chip-level diagnostics &amp; secure data recovery in Palam, New Delhi.
+        </p>
+        <div class="social-links">
+          <a href="https://x.com/shriraghavtech" target="_blank" rel="noopener" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/shriraghavtech/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/shriraghavtech" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/ShriraghavTech" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          </a>
+          <a href="https://shriraghavtech.github.io/" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
 
-<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <!-- Column 2: Quick Links (Collapsible) -->
+      <div class="footer-col footer-col-collapsible">
+        <details class="footer-accordion">
+          <summary class="footer-accordion-trigger">
+            <span class="footer-heading-wrap">
+              <span class="footer-heading">Quick Links</span>
+              <span class="footer-link-count">6</span>
+            </span>
+            <svg class="footer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="footer-accordion-body">
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="diagnostics.html">Diagnostics</a></li>
+              <li><a href="contact.html">Support &amp; Book Repair</a></li>
+              <li><a href="drivers-warranty.html">Drivers &amp; Warranty</a></li>
+              <li><a href="about.html">About &amp; Certifications</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-<!-- UPPER SIDE: Quick Navigation Directory (Collapsible Parallel Grid Layout - Circle Icons - Default Collapsed) -->
-<div class="space-y-4 pb-8 border-b border-slate-800/80">
-<div class="flex items-center justify-between cursor-pointer group select-none" onclick="toggleQuickNavCollapse()" role="button" aria-expanded="false" aria-controls="quick-nav-grid-container">
-<h4 class="font-extrabold text-xs uppercase tracking-widest text-slate-200 flex items-center gap-2 group-hover:text-red-400 transition-colors">
-<span class="w-6 h-6 rounded-full bg-red-500/20 text-red-500 flex items-center justify-center shrink-0 border border-red-500/30">
-<span class="material-symbols-outlined text-xs">grid_view</span>
-</span>
-<span>Quick Navigation Directory (Pages Only)</span>
-</h4>
-<div class="flex items-center gap-2">
-<span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider hidden sm:inline" id="quick-nav-status-text">Click to Expand</span>
-<span id="quick-nav-caret" class="w-6 h-6 rounded-full bg-slate-800 text-slate-400 group-hover:text-white group-hover:bg-slate-700 flex items-center justify-center shrink-0 transition-all duration-300 rotate-180" style="transform: rotate(180deg);">
-<span class="material-symbols-outlined text-sm">expand_less</span>
-</span>
-</div>
-</div>
+      <!-- Column 3: Labs & Resources (Collapsible) -->
+      <div class="footer-col footer-col-collapsible">
+        <details class="footer-accordion">
+          <summary class="footer-accordion-trigger">
+            <span class="footer-heading-wrap">
+              <span class="footer-heading">Labs &amp; Resources</span>
+              <span class="footer-link-count">6</span>
+            </span>
+            <svg class="footer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="footer-accordion-body">
+            <ul class="footer-links">
+              <li><a href="keyboard-customizer.html">3D Keyboard Studio</a></li>
+              <li><a href="mouse-customizer.html">3D Mouse Studio</a></li>
+              <li><a href="ram-storage.html">RAM &amp; Storage</a></li>
+              <li><a href="hardware-diagnostics.html">Hardware Diagnostics</a></li>
+              <li><a href="reviews.html">Customer Reviews</a></li>
+              <li><a href="https://i-nikhilraghav.github.io/" target="_blank" rel="noopener">Owner's Portal</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-<div id="quick-nav-grid-container" class="transition-all duration-300 overflow-hidden max-h-0 opacity-0 pointer-events-none">
-<div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left pt-2">
-<!-- Page 1: Home Page -->
-<a href="index.html" class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800/80 text-slate-200 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all text-xs font-semibold group shadow-sm">
-<span class="w-7 h-7 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0 group-hover:bg-white transition-all">
-<span class="material-symbols-outlined text-sm text-red-500 group-hover:text-red-600 transition-colors">home</span>
-</span>
-<span>Home Page</span>
-</a>
+      <!-- Column 4: Newsletter & Contact -->
+      <div class="footer-col footer-newsletter">
+        <h4 class="footer-heading">Stay Connected</h4>
+        <p>Subscribe for repair tips, firmware alerts, and lab updates from Palam, New Delhi.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✓ Subscribed!';">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required />
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="footer-contact-mini">
+          <a href="tel:+918512832150">+91 85128 32150</a>
+          <a href="mailto:shriraghavtech@gmail.com">shriraghavtech@gmail.com</a>
+        </div>
+      </div>
 
-<!-- Page 2: About Owner -->
-<a href="about.html" class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800/80 text-slate-200 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all text-xs font-semibold group shadow-sm">
-<span class="w-7 h-7 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0 group-hover:bg-white transition-all">
-<span class="material-symbols-outlined text-sm text-red-500 group-hover:text-red-600 transition-colors">person</span>
-</span>
-<span>About Owner (Nikhil)</span>
-</a>
+    </div>
 
-<!-- Page 3: Signature Services -->
-<a href="services.html" class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800/80 text-slate-200 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all text-xs font-semibold group shadow-sm">
-<span class="w-7 h-7 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0 group-hover:bg-white transition-all">
-<span class="material-symbols-outlined text-sm text-red-500 group-hover:text-red-600 transition-colors">handyman</span>
-</span>
-<span>Signature Services</span>
-</a>
+    <!-- Bottom Bar: Copyright -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-container">
+        <p>🇮🇳 &copy; 2026 <strong>Shri Raghav Tech</strong>. All rights reserved. · Palam, New Delhi 110045</p>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="contact.html">Support</a>
+          <a href="drivers-warranty.html">Warranty</a>
+          <a href="readme.html">Help &amp; Info</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-<!-- Page 4: PC Diagnostics Tool -->
-<a href="diagnostics.html" class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800/80 text-slate-200 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all text-xs font-semibold group shadow-sm">
-<span class="w-7 h-7 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0 group-hover:bg-white transition-all">
-<span class="material-symbols-outlined text-sm text-red-500 group-hover:text-red-600 transition-colors">build_circle</span>
-</span>
-<span>PC Diagnostics Tool</span>
-</a>
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- FLOATING SIDE HOVERABLE INFO DRAWERS (ACCESSIBLE ACROSS EVERY PAGE)  -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <aside class="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3 p-2 font-mono pointer-events-none">
+    
+    <!-- Side Item 1: Studio Location & Contact Drawer -->
+    <div class="group relative flex items-center justify-end pointer-events-auto">
+      <button aria-label="Studio Location Details" class="w-11 h-11 rounded-l-2xl apple-white-glass text-red-600 dark:text-red-400 flex items-center justify-center shadow-2xl hover:bg-red-600 hover:text-white transition-all border-l border-y border-slate-300 dark:border-white/20">
+        <span class="material-symbols-outlined text-xl">location_on</span>
+      </button>
+      <!-- Slide-Out Glass Panel -->
+      <div class="absolute right-13 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 transform translate-x-4 group-hover:translate-x-0 w-72 apple-white-glass rounded-2xl p-4 text-xs text-slate-800 dark:text-slate-200 shadow-2xl space-y-2.5 border border-slate-300 dark:border-white/20">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-2">
+          <span class="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
+            <span class="material-symbols-outlined text-red-600">location_on</span> Palam Repair Studio
+          </span>
+          <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 text-[9px] font-bold border border-emerald-300">OPEN 7 DAYS</span>
+        </div>
+        <p class="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed font-semibold">
+          Shri Raghav Tech Repair Center, Main Market, Palam, New Delhi - 110045
+        </p>
+        <div class="space-y-1 text-[11px] pt-1 border-t border-slate-200 dark:border-white/10">
+          <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold">
+            <span class="material-symbols-outlined text-xs">call</span>
+            <a href="tel:+918512832150" class="hover:underline">+91 8512832150 Hotline</a>
+          </div>
+          <div class="flex items-center gap-2 text-slate-500 text-[10px]">
+            <span class="material-symbols-outlined text-xs">schedule</span> Hours: 9:00 AM – 9:00 PM
+          </div>
+        </div>
+      </div>
+    </div>
 
-<!-- Page 5: Drivers & Warranty -->
-<a href="drivers-warranty.html" class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800/80 text-slate-200 hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all text-xs font-semibold group shadow-sm">
-<span class="w-7 h-7 rounded-full bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0 group-hover:bg-white transition-all">
-<span class="material-symbols-outlined text-sm text-blue-400 group-hover:text-blue-600 transition-colors">verified_user</span>
-</span>
-<span>Drivers &amp; Warranty</span>
-</a>
+    <!-- Side Item 2: Diagnostic Sections Menu Drawer -->
+    <div class="group relative flex items-center justify-end pointer-events-auto">
+      <button aria-label="Diagnostic Navigation" class="w-11 h-11 rounded-l-2xl apple-white-glass text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-2xl hover:bg-indigo-600 hover:text-white transition-all border-l border-y border-slate-300 dark:border-white/20">
+        <span class="material-symbols-outlined text-xl">memory</span>
+      </button>
+      <div class="absolute right-13 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 transform translate-x-4 group-hover:translate-x-0 w-64 apple-white-glass rounded-2xl p-4 text-xs text-slate-800 dark:text-slate-200 shadow-2xl space-y-2 border border-slate-300 dark:border-white/20">
+        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
+          <span class="material-symbols-outlined text-indigo-600">precision_manufacturing</span>
+          <strong class="text-slate-900 dark:text-white text-sm">Diagnostic Telemetry</strong>
+        </div>
+        <div class="grid grid-cols-1 gap-1 text-[11px] font-semibold">
+          <a href="#card-cpu" class="hover:text-red-600 flex items-center gap-2 py-1 border-b border-slate-100 dark:border-white/5"><span class="material-symbols-outlined text-xs text-red-500">memory</span> CPU &amp; Cache Inspector</a>
+          <a href="#card-storage" class="hover:text-emerald-600 flex items-center gap-2 py-1 border-b border-slate-100 dark:border-white/5"><span class="material-symbols-outlined text-xs text-emerald-500">hard_drive</span> Storage S.M.A.R.T</a>
+          <a href="#card-gpu" class="hover:text-purple-600 flex items-center gap-2 py-1 border-b border-slate-100 dark:border-white/5"><span class="material-symbols-outlined text-xs text-purple-500">videogame_asset</span> GPU VRAM Stress</a>
+          <a href="#card-psu" class="hover:text-amber-600 flex items-center gap-2 py-1 border-b border-slate-100 dark:border-white/5"><span class="material-symbols-outlined text-xs text-amber-500">power</span> PSU &amp; Battery Health</a>
+          <a href="#card-display" class="hover:text-indigo-600 flex items-center gap-2 py-1 border-b border-slate-100 dark:border-white/5"><span class="material-symbols-outlined text-xs text-indigo-500">monitor</span> Display, Color &amp; Touch</a>
+          <a href="#pc-diagnosis-tool" class="hover:text-cyan-600 flex items-center gap-2 py-1"><span class="material-symbols-outlined text-xs text-cyan-500">verified</span> Master Diagnosis Summary</a>
+        </div>
+      </div>
+    </div>
 
-<!-- Page 6: Verified Reviews -->
-<a href="reviews.html" class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800/80 text-slate-200 hover:bg-amber-500 hover:text-white hover:border-amber-500 transition-all text-xs font-semibold group shadow-sm">
-<span class="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0 group-hover:bg-white transition-all">
-<span class="material-symbols-outlined text-sm text-amber-400 group-hover:text-amber-600 transition-colors">star</span>
-</span>
-<span>Verified Reviews</span>
-</a>
+    <!-- Side Item 3: Guarantee & Certifications Drawer -->
+    <div class="group relative flex items-center justify-end pointer-events-auto">
+      <button aria-label="Warranty & Guarantee Details" class="w-11 h-11 rounded-l-2xl apple-white-glass text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-2xl hover:bg-emerald-600 hover:text-white transition-all border-l border-y border-slate-300 dark:border-white/20">
+        <span class="material-symbols-outlined text-xl">verified_user</span>
+      </button>
+      <div class="absolute right-13 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 transform translate-x-4 group-hover:translate-x-0 w-64 apple-white-glass rounded-2xl p-4 text-xs text-slate-800 dark:text-slate-200 shadow-2xl space-y-2 border border-slate-300 dark:border-white/20">
+        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
+          <span class="material-symbols-outlined text-emerald-600">verified_user</span>
+          <strong class="text-slate-900 dark:text-white text-sm">Labor &amp; Component Guarantee</strong>
+        </div>
+        <p class="text-[11px] leading-relaxed font-semibold">
+          90-Day Full Warranty on all labor and genuine replacement hardware components installed at Shri Raghav Tech.
+        </p>
+        <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1 pt-1 border-t border-slate-200 dark:border-white/10">
+          <span class="material-symbols-outlined text-xs">workspace_premium</span> ISO 9001:2026 Certified Facility
+        </div>
+      </div>
+    </div>
 
-<!-- Page 7: Contact Desk -->
-<a href="contact.html" class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800/80 text-slate-200 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 transition-all text-xs font-semibold group shadow-sm">
-<span class="w-7 h-7 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0 group-hover:bg-white transition-all">
-<span class="material-symbols-outlined text-sm text-emerald-400 group-hover:text-emerald-600 transition-colors">mail</span>
-</span>
-<span>Contact Desk &amp; Booking</span>
-</a>
+  </aside>
 
-<!-- Page 8: Privacy Policy -->
-<a href="privacy-policy.html" class="flex items-center gap-3 p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800/80 text-slate-200 hover:bg-slate-700 hover:text-white hover:border-slate-600 transition-all text-xs font-semibold group shadow-sm">
-<span class="w-7 h-7 rounded-full bg-slate-500/15 border border-slate-500/30 flex items-center justify-center shrink-0 group-hover:bg-white transition-all">
-<span class="material-symbols-outlined text-sm text-slate-400 group-hover:text-slate-700 transition-colors">gavel</span>
-</span>
-<span>Privacy Policy</span>
-</a>
-</div>
-</div>
-</div>
-<!-- LOWER SIDE: Brand Info, Direct Contact & Social Profile Grid -->
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-left">
-<!-- Col 1: Brand & Info -->
-<div class="space-y-3">
-<div class="flex items-center gap-2.5">
-<div class="w-9 h-9 rounded-full border border-slate-700 overflow-hidden bg-white p-0.5 shrink-0 shadow-md">
-<img src="assets/images/1761498241305.jpg" onerror="this.onerror=null;this.src='assets/images/1761498241305.jpg';"  alt="Logo" class="w-full h-full object-cover rounded-full"/>
-</div>
-<span class="font-extrabold text-lg tracking-tight">
-<span class="text-red-500">Shri Raghav</span> <span class="text-white">Tech</span>
-</span>
-</div>
-<p class="text-xs text-slate-300 leading-relaxed">
-Delhi's premier technology hardware repair center. Chip-level micro-soldering, motherboard recovery, &amp; cleanroom data retrieval.
-</p>
-<p class="text-[11px] text-slate-400 font-mono pt-1">&copy; 2026 ShriraghavTech. All rights reserved.</p>
-</div>
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- SMALL HOVERABLE FLOATING BUTTON FOR OWNER'S WEBSITE                 -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="fixed bottom-6 right-6 z-50 font-mono">
+    <a href="https://i-nikhilraghav.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Owner's Official Website" class="group relative w-12 h-12 rounded-full bg-gradient-to-tr from-red-600 via-rose-600 to-amber-500 text-white flex items-center justify-center shadow-2xl shadow-red-600/40 hover:scale-115 active:scale-95 transition-all border border-white/50">
+      <!-- Owner's Website Globe/Public Icon ONLY -->
+      <span class="material-symbols-outlined text-2xl font-bold group-hover:rotate-45 transition-transform">language</span>
+      <!-- Hover Tooltip -->
+      <span class="absolute right-14 whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity px-3 py-1.5 rounded-xl bg-slate-900 text-amber-400 border border-amber-500/80 text-[10px] font-bold shadow-2xl">Owner's Official Website</span>
+    </a>
+  </div>
 
-<!-- Col 2: Direct Contact Desk -->
-<div class="space-y-3">
-<h4 class="font-bold text-xs uppercase tracking-wider text-slate-200 border-b border-slate-800 pb-2">Direct Contact Desk</h4>
-<div class="space-y-2 text-xs text-slate-300">
-<p class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-red-500">mail</span> <a href="mailto:shriraghavtech@gmail.com" class="hover:text-white font-bold transition-colors">shriraghavtech@gmail.com</a></p>
-<p class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-red-500">call</span> <a href="tel:+918512832150" class="hover:text-white font-bold transition-colors">+91 85128 32150</a></p>
-<p class="flex items-center gap-2"><span class="material-symbols-outlined text-sm text-red-500">location_on</span> Palam, New Delhi 110045, India</p>
-<p class="flex items-center gap-2 text-[11px] text-slate-400 pt-1"><span class="material-symbols-outlined text-sm text-green-400">schedule</span> Mon - Sat: 9:30 AM - 8:00 PM</p>
-</div>
-</div>
-
-<!-- Col 3: Social & Owner Profile -->
-<div class="space-y-3">
-<h4 class="font-bold text-xs uppercase tracking-wider text-slate-200 border-b border-slate-800 pb-2">Social &amp; Owner Profile</h4>
-<div class="flex items-center gap-2 flex-wrap pt-1">
-<a href="mailto:shriraghavtech@gmail.com" title="Email Us" aria-label="Email" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-red-600 hover:text-white flex items-center justify-center transition-all active:scale-95 group shadow-sm">
-<svg class="w-4 h-4 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-</a>
-<a href="https://www.linkedin.com/company/shriraghavtech" target="_blank" rel="noopener noreferrer" title="LinkedIn Company" aria-label="LinkedIn" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-[#0A66C2] hover:text-white flex items-center justify-center transition-all active:scale-95 group shadow-sm">
-<svg class="w-4 h-4 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.75a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9z"/></svg>
-</a>
-<a href="https://www.facebook.com/ShriraghavTech" target="_blank" rel="noopener noreferrer" title="Facebook Page" aria-label="Facebook" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-[#1877F2] hover:text-white flex items-center justify-center transition-all active:scale-95 group shadow-sm">
-<svg class="w-4 h-4 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-</a>
-<a href="https://www.instagram.com/shriraghavtech/" target="_blank" rel="noopener noreferrer" title="Instagram Profile" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-[#E4405F] hover:text-white flex items-center justify-center transition-all active:scale-95 group shadow-sm">
-<svg class="w-4 h-4 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-</a>
-<a href="https://x.com/shriraghavtech" target="_blank" rel="noopener noreferrer" title="X (Twitter)" aria-label="X Twitter" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:bg-black hover:text-white flex items-center justify-center transition-all active:scale-95 group shadow-sm">
-<svg class="w-3.5 h-3.5 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-</a>
-</div>
-
-<div class="pt-2">
-<a href="https://i-nikhilraghav.github.io/" target="_blank" rel="noopener noreferrer" title="Nikhil Raghav's Official Portfolio" class="inline-flex items-center gap-2 px-3.5 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs font-bold text-slate-200 hover:bg-red-600 hover:text-white hover:border-red-600 transition-all shadow-sm group">
-<span class="material-symbols-outlined text-sm text-red-500 group-hover:text-white transition-colors">language</span>
-<span>Nikhil Raghav's Portfolio</span>
-</a>
-</div>
-</div>
-</div>
-
-</div></footer>
-
-<!-- FAB for Quick Call -->
-<a class="fixed bottom-24 md:bottom-8 right-4 md:right-8 w-14 h-14 bg-red-600 text-white rounded-full shadow-xl flex items-center justify-center z-40 transition-transform duration-150 active:scale-90 hover:scale-110 hover:bg-red-700" href="tel:+918512832150" aria-label="Call Us">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">call</span>
-</a>
-
-<!-- Mobile BottomNavBar -->
-<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-slate-900 border-t border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.3)] flex justify-around items-center h-20 px-2 pb-safe md:hidden">
-<a class="flex flex-col items-center justify-center text-slate-400 hover:text-white transition-transform duration-150 active:scale-90" href="services.html">
-<span class="material-symbols-outlined text-lg">settings_suggest</span>
-<span class="text-[10px] font-bold">Services</span>
-</a>
-<a class="flex flex-col items-center justify-center text-red-500 font-bold transition-transform duration-150 active:scale-90" href="diagnostics.html">
-<span class="material-symbols-outlined text-lg text-red-500">build_circle</span>
-<span class="text-[10px] text-red-500">Diagnose</span>
-</a>
-<a class="flex flex-col items-center justify-center text-blue-400 font-bold transition-transform duration-150 active:scale-90" href="drivers-warranty.html">
-<span class="material-symbols-outlined text-lg">verified_user</span>
-<span class="text-[10px]">Warranty</span>
-</a>
-<a class="flex flex-col items-center justify-center text-slate-400 hover:text-white transition-transform duration-150 active:scale-90" href="reviews.html">
-<span class="material-symbols-outlined text-lg">star</span>
-<span class="text-[10px] font-bold">Reviews</span>
-</a>
-<a class="flex flex-col items-center justify-center text-slate-400 hover:text-white transition-transform duration-150 active:scale-90" href="contact.html">
-<span class="material-symbols-outlined text-lg">mail</span>
-<span class="text-[10px] font-bold">Contact</span>
-</a>
-</nav>
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- MOBILE APPLE GLASS BOTTOM NAVIGATION BAR                            -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 apple-white-glass rounded-2xl p-2.5 border border-slate-300 dark:border-white/20 shadow-2xl flex justify-around items-center text-[10px] font-mono font-bold">
+    <a href="index.html" class="flex flex-col items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-slate-950 transition-colors">
+      <span class="material-symbols-outlined text-xl">home</span>
+      <span>Home</span>
+    </a>
+    <a href="diagnostics.html" class="flex flex-col items-center gap-1 text-red-600 bg-red-500/10 px-3 py-1 rounded-xl border border-red-500/30">
+      <span class="material-symbols-outlined text-xl">precision_manufacturing</span>
+      <span>Diagnostics</span>
+    </a>
+    <a href="services.html" class="flex flex-col items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-amber-600 transition-colors">
+      <span class="material-symbols-outlined text-xl">handyman</span>
+      <span>Services</span>
+    </a>
+    <a href="https://i-nikhilraghav.github.io/" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-1 text-amber-600 dark:text-amber-400 hover:text-amber-500 transition-colors">
+      <span class="material-symbols-outlined text-xl">language</span>
+      <span>Owner Site</span>
+    </a>
+  </nav>
 
 <!-- JavaScript Engines: Live Wallpaper & Mobile Drawer -->
 <script>
@@ -966,4 +1253,7 @@ function toggleQuickNavCollapse() {
   }
 }
 </script>
+<!-- Apple Glass Theme Background Canvas & Side Drawer -->
+<script src="js/tricolor-chakra-bg.js"></script>
+<script src="js/side-info-drawer.js"></script>
 </body></html>

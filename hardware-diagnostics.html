@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ShriraghavTech — Hardware Diagnostics Dashboard</title>
+  <meta name="description"
+    content="Secure client-side hardware diagnostics dashboard. Upload your diagnostic script results and view comprehensive reports across Motherboard, CPU, GPU, RAM, Storage, Network, Battery, and more." />
+  <meta name="keywords"
+    content="hardware diagnostics, laptop diagnostics, PC health check, GPU temperature, VRAM, fan RPM, warranty check, ShriraghavTech, Palam Delhi" />
+  <meta name="author" content="ShriraghavTech" />
+  <link rel="canonical" href="https://shriraghavtech.github.io/hardware-diagnostics.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ShriraghavTech" />
+  <meta property="og:title" content="Hardware Diagnostics Dashboard – Shri Raghav Tech" />
+  <meta property="og:description"
+    content="Comprehensive 13-section hardware diagnostics dashboard. Upload your script report and get deep insights into every component." />
+  <meta property="og:url" content="https://shriraghavtech.github.io/hardware-diagnostics.html" />
+  <meta property="og:image" content="https://shriraghavtech.github.io/assets/favicons/new%20logo.png" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@shriraghavtech" />
+  <meta name="twitter:title" content="Hardware Diagnostics Dashboard – Shri Raghav Tech" />
+  <meta name="twitter:description" content="13-section hardware diagnostic report viewer. Client-side only. No data leaves your browser." />
+  <meta name="twitter:image" content="https://shriraghavtech.github.io/assets/favicons/new%20logo.png" />
+
+  <link rel="icon" type="image/png" href="assets/favicons/new logo.png" />
+  <!-- PWA Manifest & Standalone App Meta -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#dc2626" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shri Raghav Tech" />
+  <link rel="apple-touch-icon" href="assets/favicons/apple-touch-icon.png" />
+
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- CSS Styles -->
+  <link rel="stylesheet" href="styles/grid-system.css" />
+  <link rel="stylesheet" href="styles/apple-glass.css" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: "#f8f9fa",
+            "surface-container": "#edeeef",
+            "surface-container-high": "#e7e8e9",
+            "surface-silver": "#E5E7EB",
+            "on-surface": "#191c1d",
+            "on-surface-variant": "#45464c",
+            outline: "#76777d",
+            primary: "#000000",
+          },
+          fontFamily: {
+            mono: ["JetBrains Mono", "monospace"],
+            sans: ["Hanken Grotesk", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Hanken Grotesk', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .dark .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* ── Diagnostic Card Accordion ── */
+    .diag-card {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 100%;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+      margin-bottom: 12px;
+    }
+
+    .dark .diag-card {
+      background: rgba(15, 23, 42, 0.70);
+      border-color: rgba(51, 65, 85, 0.60);
+      color: #f8fafc;
+    }
+
+    .diag-card:hover {
+      border-color: rgba(239, 68, 68, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .diag-header {
+      background: rgba(248, 250, 252, 0.8);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .dark .diag-header {
+      background: rgba(30, 41, 59, 0.8);
+    }
+
+    .diag-card.active .diag-header {
+      border-bottom-color: rgba(226, 232, 240, 0.7);
+      background: rgba(241, 245, 249, 0.9);
+    }
+
+    .dark .diag-card.active .diag-header {
+      background: rgba(30, 41, 59, 0.95);
+      border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .diag-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+      padding: 0 20px;
+    }
+
+    .diag-card.active .diag-content {
+      max-height: 3000px;
+      transition: max-height 0.5s ease-in-out;
+      padding: 18px 20px;
+    }
+
+    .diag-header .expand-icon {
+      transition: transform 0.3s ease;
+    }
+
+    .diag-card.active .diag-header .expand-icon {
+      transform: rotate(180deg);
+    }
+
+    /* ── Upload Drop Zone ── */
+    .upload-zone {
+      border: 2px dashed rgba(148, 163, 184, 0.5);
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(12px);
+    }
+
+    .upload-zone:hover,
+    .upload-zone.drag-over {
+      border-color: rgba(239, 68, 68, 0.6);
+      background: rgba(239, 68, 68, 0.05);
+      transform: scale(1.01);
+    }
+
+    .dark .upload-zone {
+      border-color: rgba(100, 116, 139, 0.4);
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .dark .upload-zone:hover,
+    .dark .upload-zone.drag-over {
+      border-color: rgba(239, 68, 68, 0.5);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    /* ── Data Row ── */
+    .data-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(248, 250, 252, 0.6);
+      border: 1px solid rgba(226, 232, 240, 0.5);
+      transition: all 0.2s;
+    }
+
+    .data-row:hover {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .dark .data-row {
+      background: rgba(30, 41, 59, 0.5);
+      border-color: rgba(51, 65, 85, 0.5);
+    }
+
+    .dark .data-row:hover {
+      background: rgba(30, 41, 59, 0.8);
+    }
+
+    /* ── Gauge Bar ── */
+    .gauge-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .dark .gauge-track {
+      background: #1e293b;
+    }
+
+    .gauge-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ── Temperature Status ── */
+    .temp-cool { color: #10b981; }
+    .temp-warm { color: #f59e0b; }
+    .temp-hot { color: #ef4444; }
+
+    /* ── Pulse ── */
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      animation: pulse 1.5s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; box-shadow: 0 0 10px #10b981; }
+    }
+
+    /* ── Network Speed Bar ── */
+    .speed-bar {
+      height: 6px;
+      border-radius: 9999px;
+      transition: width 0.6s ease;
+    }
+
+    /* ── Warranty Link Button ── */
+    .warranty-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.3);
+      transition: all 0.25s;
+    }
+
+    .warranty-link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.45);
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+    }
+
+    /* ── Sub-panel Styling ── */
+    .sub-panel {
+      background: rgba(248, 250, 252, 0.7);
+      border: 1px solid rgba(226, 232, 240, 0.6);
+      border-radius: 16px;
+      padding: 16px;
+      transition: all 0.2s;
+    }
+
+    .dark .sub-panel {
+      background: rgba(30, 41, 59, 0.6);
+      border-color: rgba(51, 65, 85, 0.5);
+    }
+
+    .sub-panel:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    /* ── Health Score Ring ── */
+    .health-ring {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.25rem;
+      position: relative;
+    }
+
+    .health-ring::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid rgba(226, 232, 240, 0.4);
+    }
+
+    .health-good { border: 4px solid #10b981; color: #10b981; }
+    .health-warn { border: 4px solid #f59e0b; color: #f59e0b; }
+    .health-bad { border: 4px solid #ef4444; color: #ef4444; }
+
+    /* ── Empty State ── */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: #94a3b8;
+    }
+
+    .empty-state .material-symbols-outlined {
+      font-size: 3rem;
+      opacity: 0.4;
+    }
+  </style>
+</head>
+
+<body
+  class="apple-glass-layout bg-surface dark:bg-slate-950 text-on-surface dark:text-slate-100 selection:bg-red-500/20 min-h-screen transition-colors duration-200">
+  <canvas id="indian-flag-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- PRIMARY HEADER & NAVIGATION BAR                                    -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- Unified Floating Transparent Glass Header & Navigation -->
+  <header class="glass-header" role="banner">
+    <div class="glass-header-pill">
+      <div class="srt-header-row">
+
+        <!-- Brand Logo & Identity -->
+        <a href="index.html" class="srt-brand group" aria-label="Shri Raghav Tech Home">
+          <img src="assets/favicons/new logo.png" onerror="this.onerror=null;this.src='assets/images/Shri 1.png';" alt="Shri Raghav Tech Logo" class="srt-brand-logo"/>
+          <div class="srt-brand-text">
+            <span class="srt-brand-title">Shri Raghav Tech</span>
+            <span class="srt-brand-badge">SRT</span>
+          </div>
+        </a>
+
+        <!-- Desktop Primary Navigation (4 Main Pages + Sub-pages Dropdown) -->
+        <nav id="nav-menu" class="srt-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="srt-nav-link" data-nav-page="index.html">
+            <span class="material-symbols-outlined srt-nav-icon">home</span>
+            <span>Home</span>
+          </a>
+          <a href="services.html" class="srt-nav-link" data-nav-page="services.html">
+            <span class="material-symbols-outlined srt-nav-icon">handyman</span>
+            <span>Services</span>
+          </a>
+          <a href="diagnostics.html" class="srt-nav-link" data-nav-page="diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">precision_manufacturing</span>
+            <span>Diagnostics</span>
+          </a>
+          <a href="contact.html" class="srt-nav-link" data-nav-page="contact.html">
+            <span class="material-symbols-outlined srt-nav-icon">support_agent</span>
+            <span>Support</span>
+          </a>
+
+          <!-- Sub-Pages Dropdown Menu -->
+          <div class="srt-dropdown-wrap" id="header-submenu-wrap">
+            <button type="button" id="header-submenu-button" onclick="toggleHeaderSubmenu(event)" aria-expanded="false" aria-controls="header-submenu-dropdown" class="srt-nav-link srt-dropdown-btn">
+              <span class="material-symbols-outlined srt-nav-icon">apps</span>
+              <span>More</span>
+              <span id="header-submenu-caret" class="material-symbols-outlined srt-dropdown-caret">expand_more</span>
+            </button>
+
+            <div id="header-submenu-dropdown" class="srt-dropdown-panel hidden" role="menu" aria-label="Sub-pages Menu">
+              <div class="srt-dropdown-section-label">3D Studios &amp; Tools</div>
+              <a href="keyboard-customizer.html" class="srt-dropdown-item" data-nav-page="keyboard-customizer.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">keyboard</span>
+                <span>3D Keyboard Studio</span>
+              </a>
+              <a href="mouse-customizer.html" class="srt-dropdown-item" data-nav-page="mouse-customizer.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">mouse</span>
+                <span>3D Mouse Studio</span>
+              </a>
+              <a href="ram-storage.html" class="srt-dropdown-item" data-nav-page="ram-storage.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">memory</span>
+                <span>RAM &amp; Storage</span>
+              </a>
+              <a href="hardware-diagnostics.html" class="srt-dropdown-item" data-nav-page="hardware-diagnostics.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">monitor_heart</span>
+                <span>HW Report Viewer</span>
+              </a>
+
+              <div class="srt-dropdown-divider"></div>
+              <div class="srt-dropdown-section-label">Company &amp; Resources</div>
+              <a href="drivers-warranty.html" class="srt-dropdown-item" data-nav-page="drivers-warranty.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">verified_user</span>
+                <span>Drivers &amp; Warranty</span>
+              </a>
+              <a href="reviews.html" class="srt-dropdown-item" data-nav-page="reviews.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">star</span>
+                <span>Customer Reviews</span>
+              </a>
+              <a href="about.html" class="srt-dropdown-item" data-nav-page="about.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">person</span>
+                <span>About Founder</span>
+              </a>
+              <a href="privacy-policy.html" class="srt-dropdown-item" data-nav-page="privacy-policy.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">gavel</span>
+                <span>Privacy Policy</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Mobile Hamburger Menu Button -->
+        <button type="button" id="mobile-menu-button" onclick="toggleHeaderMobileMenu()" aria-label="Toggle Mobile Menu" aria-expanded="false" aria-controls="header-mobile-dropdown" class="srt-mobile-btn">
+          <span id="mobile-menu-icon" class="material-symbols-outlined">menu</span>
+        </button>
+
+      </div>
+
+      <!-- Mobile Dropdown Menu (Main Pages + Sub-Pages Collapsible Group) -->
+      <div id="header-mobile-dropdown" class="srt-mobile-menu hidden">
+        <div class="srt-mobile-section-label">Main Pages</div>
+        <div class="srt-mobile-grid">
+          <a href="index.html" class="srt-mobile-link" data-nav-page="index.html">
+            <span class="material-symbols-outlined srt-nav-icon">home</span> Home
+          </a>
+          <a href="services.html" class="srt-mobile-link" data-nav-page="services.html">
+            <span class="material-symbols-outlined srt-nav-icon">handyman</span> Services
+          </a>
+          <a href="diagnostics.html" class="srt-mobile-link" data-nav-page="diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">precision_manufacturing</span> Diagnostics
+          </a>
+          <a href="contact.html" class="srt-mobile-link" data-nav-page="contact.html">
+            <span class="material-symbols-outlined srt-nav-icon">support_agent</span> Support
+          </a>
+        </div>
+
+        <button type="button" id="mobile-subpages-toggle" onclick="toggleMobileSubpages()" aria-expanded="false" class="srt-mobile-subtoggle">
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined srt-nav-icon">apps</span>
+            <span>More Sub-Pages</span>
+          </span>
+          <span id="mobile-subpages-caret" class="material-symbols-outlined srt-dropdown-caret">expand_more</span>
+        </button>
+
+        <div id="mobile-subpages-panel" class="srt-mobile-grid hidden">
+          <a href="keyboard-customizer.html" class="srt-mobile-link" data-nav-page="keyboard-customizer.html">
+            <span class="material-symbols-outlined srt-nav-icon">keyboard</span> 3D Keyboard
+          </a>
+          <a href="mouse-customizer.html" class="srt-mobile-link" data-nav-page="mouse-customizer.html">
+            <span class="material-symbols-outlined srt-nav-icon">mouse</span> 3D Mouse
+          </a>
+          <a href="ram-storage.html" class="srt-mobile-link" data-nav-page="ram-storage.html">
+            <span class="material-symbols-outlined srt-nav-icon">memory</span> RAM &amp; Storage
+          </a>
+          <a href="hardware-diagnostics.html" class="srt-mobile-link" data-nav-page="hardware-diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">monitor_heart</span> HW Report
+          </a>
+          <a href="drivers-warranty.html" class="srt-mobile-link" data-nav-page="drivers-warranty.html">
+            <span class="material-symbols-outlined srt-nav-icon">verified_user</span> Warranty
+          </a>
+          <a href="reviews.html" class="srt-mobile-link" data-nav-page="reviews.html">
+            <span class="material-symbols-outlined srt-nav-icon">star</span> Reviews
+          </a>
+          <a href="about.html" class="srt-mobile-link" data-nav-page="about.html">
+            <span class="material-symbols-outlined srt-nav-icon">person</span> About
+          </a>
+          <a href="privacy-policy.html" class="srt-mobile-link" data-nav-page="privacy-policy.html">
+            <span class="material-symbols-outlined srt-nav-icon">gavel</span> Privacy
+          </a>
+        </div>
+
+        <div class="srt-mobile-actions">
+          <a href="tel:+918512832150" class="srt-mobile-action-call">
+            <span class="material-symbols-outlined srt-nav-icon">call</span> Call +91 8512832150
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- MAIN CONTENT                                                        -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-8 space-y-8">
+
+    <!-- ─── HERO SECTION ─── -->
+    <section id="hero-section"
+      class="relative pt-6 pb-8 overflow-hidden rounded-3xl bg-gradient-to-br from-red-50 via-white to-slate-100 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 p-6 sm:p-8 lg:p-10 border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+        <div class="space-y-4 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-white font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span> SYS_DIAG_REPORT // Shri Raghav Tech
+            </span>
+            <span
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 dark:bg-slate-800 border border-red-200 dark:border-slate-700 text-red-600 dark:text-red-400 text-xs font-bold font-mono">
+              <span class="pulse-dot"></span> CLIENT-SIDE ONLY • ZERO DATA UPLOAD
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Hardware <span class="text-red-600">Diagnostics Dashboard</span>
+          </h1>
+
+          <p class="text-xs sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Comprehensive 13-section hardware report viewer. Download our PowerShell diagnostic script, run it on your
+            PC, and upload the JSON results here. <strong>All data stays in your browser — nothing is sent to any
+              server.</strong>
+          </p>
+        </div>
+
+        <!-- Telemetry Cards -->
+        <div class="grid grid-cols-2 gap-3 w-full md:w-auto shrink-0 font-mono">
+          <div
+            class="bg-white dark:bg-slate-800/90 p-3 rounded-2xl flex flex-col border-l-2 border-l-emerald-500 border border-slate-200 dark:border-slate-700 shadow-xs">
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 uppercase">REPORT DATE</span>
+            <span id="report-date"
+              class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">-- / -- / ----</span>
+          </div>
+          <div
+            class="bg-white dark:bg-slate-800/90 p-3 rounded-2xl flex flex-col border-l-2 border-l-red-500 border border-slate-200 dark:border-slate-700 shadow-xs">
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 uppercase">HEALTH SCORE</span>
+            <span id="health-score" class="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">--
+              / 100</span>
+          </div>
+          <div
+            class="bg-white dark:bg-slate-800/90 p-3 rounded-2xl flex flex-col border-l-2 border-l-amber-500 border border-slate-200 dark:border-slate-700 shadow-xs col-span-2">
+            <div class="flex justify-between items-center text-[10px] text-slate-500 dark:text-slate-400">
+              <span>COMPONENTS SCANNED</span>
+              <span id="live-clock" class="text-slate-900 dark:text-white font-bold">--:--:--</span>
+            </div>
+            <span id="components-scanned"
+              class="text-[11px] font-bold text-slate-800 dark:text-slate-200">Awaiting report upload…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── UPLOAD PANEL ─── -->
+    <section id="upload-section"
+      class="rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Step 1: Download Script -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-red-500/10 text-red-600 flex items-center justify-center font-bold text-lg">
+              1</div>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Download Diagnostic Script</h2>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Download and run our PowerShell script on your Windows PC. It collects hardware info and generates a JSON
+            report file on your Desktop.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="SRT-Diagnostics.ps1" download
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-lg hover:scale-[1.02] active:scale-95 transition-all">
+              <span class="material-symbols-outlined text-lg">download</span> Download SRT-Diagnostics.ps1
+            </a>
+            <button onclick="loadDemoData()"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-sm hover:bg-white/60 dark:hover:bg-slate-800/60 active:scale-95 transition-all">
+              <span class="material-symbols-outlined text-lg">science</span> Load Demo Data
+            </button>
+          </div>
+          <div
+            class="flex items-start gap-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-700 dark:text-amber-400 font-semibold">
+            <span class="material-symbols-outlined text-sm mt-0.5">info</span>
+            <span>Run in PowerShell as Administrator: <code
+                class="bg-amber-100 dark:bg-amber-900/50 px-1.5 py-0.5 rounded font-mono text-[11px]">Set-ExecutionPolicy
+                Bypass -Scope Process; .\SRT-Diagnostics.ps1</code></span>
+          </div>
+        </div>
+
+        <!-- Step 2: Upload Results -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center font-bold text-lg">
+              2</div>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Upload Diagnostic Report</h2>
+          </div>
+
+          <div id="upload-zone" class="upload-zone" onclick="document.getElementById('file-input').click()"
+            ondragover="event.preventDefault(); this.classList.add('drag-over')"
+            ondragleave="this.classList.remove('drag-over')" ondrop="handleFileDrop(event)">
+            <span class="material-symbols-outlined text-4xl text-slate-400 dark:text-slate-500 mb-2"
+              style="font-variation-settings: 'FILL' 0, 'wght' 300;">cloud_upload</span>
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-300">Drop your
+              <code class="font-mono text-red-600 dark:text-red-400">SRT-Report.json</code> here
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">or click to browse files</p>
+          </div>
+          <input type="file" id="file-input" accept=".json" class="hidden" onchange="handleFileSelect(event)" />
+
+          <div id="upload-status" class="hidden items-center gap-2 text-sm font-bold">
+            <span class="material-symbols-outlined text-emerald-500">check_circle</span>
+            <span class="text-emerald-600 dark:text-emerald-400">Report loaded successfully!</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── DIAGNOSTIC SECTIONS CONTAINER ─── -->
+    <div id="diagnostics-container" class="space-y-3">
+
+      <!-- Empty State (shown before data is loaded) -->
+      <div id="empty-state" class="empty-state diag-card">
+        <span class="material-symbols-outlined">monitor_heart</span>
+        <h3 class="text-lg font-bold text-slate-500 dark:text-slate-400 mt-3">No Diagnostic Data Loaded</h3>
+        <p class="text-sm text-slate-400 dark:text-slate-500 mt-1 max-w-md mx-auto">Download the diagnostic script, run
+          it on your PC, and upload the results — or click <strong>"Load Demo Data"</strong> to preview the dashboard.
+        </p>
+      </div>
+
+      <!-- ─── 1. MOTHERBOARD ─── -->
+      <div id="card-motherboard" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-motherboard')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl"
+                style="font-variation-settings: 'FILL' 1;">developer_board</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Motherboard</h3>
+              <p id="mobo-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="mobo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- ─── 2. PROCESSOR ─── -->
+      <div id="card-processor" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-processor')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">memory</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Processor (CPU)</h3>
+              <p id="cpu-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="cpu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- ─── 3. GRAPHICS ─── -->
+      <div id="card-graphics" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-graphics')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl"
+                style="font-variation-settings: 'FILL' 1;">videogame_asset</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Graphics (GPU)</h3>
+              <p id="gpu-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="gpu-details" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- ─── 4. COOLING ─── -->
+      <div id="card-cooling" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-cooling')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl"
+                style="font-variation-settings: 'FILL' 1;">ac_unit</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Cooling System</h3>
+              <p id="cooling-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="cooling-details" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- ─── 5. RAM ─── -->
+      <div id="card-ram" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-ram')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl"
+                style="font-variation-settings: 'FILL' 1;">memory_alt</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">RAM (Memory)</h3>
+              <p id="ram-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="ram-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          <div id="ram-modules" class="mt-4 space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- ─── 6. STORAGE ─── -->
+      <div id="card-storage" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-storage')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl"
+                style="font-variation-settings: 'FILL' 1;">hard_drive</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Storage Drives</h3>
+              <p id="storage-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="storage-details" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- ─── 7. DISPLAY ─── -->
+      <div id="card-display" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-display')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl"
+                style="font-variation-settings: 'FILL' 1;">monitor</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Display</h3>
+              <p id="display-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="display-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- ─── 8. BATTERY ─── -->
+      <div id="card-battery" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-battery')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl"
+                style="font-variation-settings: 'FILL' 1;">battery_full</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Battery & Power</h3>
+              <p id="battery-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="battery-details" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- ─── 9. NETWORK ─── -->
+      <div id="card-network" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-network')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">wifi</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Network</h3>
+              <p id="network-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="network-details" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- ─── 10. PERIPHERALS ─── -->
+      <div id="card-peripherals" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-peripherals')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">mouse</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Peripherals</h3>
+              <p id="peripherals-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="peripherals-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- ─── 11. OPERATING SYSTEM ─── -->
+      <div id="card-os" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-os')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl"
+                style="font-variation-settings: 'FILL' 1;">desktop_windows</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Operating System</h3>
+              <p id="os-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="os-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- ─── 12. SOFTWARE ─── -->
+      <div id="card-software" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-software')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">apps</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Software & Applications</h3>
+              <p id="software-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="software-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- ─── 13. LAPTOP WARRANTY ─── -->
+      <div id="card-warranty" class="diag-card hidden">
+        <div class="diag-header" onclick="toggleCard('card-warranty')">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <span class="material-symbols-outlined text-xl"
+                style="font-variation-settings: 'FILL' 1;">verified_user</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Laptop Warranty</h3>
+              <p id="warranty-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">--</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined expand-icon text-slate-400">expand_more</span>
+        </div>
+        <div class="diag-content">
+          <div id="warranty-details" class="space-y-4"></div>
+        </div>
+      </div>
+
+    </div>
+    <!-- end diagnostics-container -->
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- UNIFIED SITE FOOTER: SHRI RAGHAV TECH                               -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+
+      <!-- Column 1: Brand, New Logo & About -->
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="footer-brand-link" aria-label="Shri Raghav Tech Home">
+          <img src="assets/favicons/new logo.png" onerror="this.onerror=null;this.src='assets/images/Shri 1.png';" alt="Shri Raghav Tech Logo" class="footer-logo-img" />
+          <div class="footer-brand-meta">
+            <div class="footer-title-row">
+              <span class="footer-logo-text">Shri Raghav<span> Tech</span></span>
+              <span class="footer-badge">SRT</span>
+            </div>
+            <span class="footer-tagline">Palam · New Delhi</span>
+          </div>
+        </a>
+        <p class="footer-desc">
+          Delhi's premier hardware repair studio. Expert micro-soldering, motherboard fixes, chip-level diagnostics &amp; secure data recovery in Palam, New Delhi.
+        </p>
+        <div class="social-links">
+          <a href="https://x.com/shriraghavtech" target="_blank" rel="noopener" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/shriraghavtech/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/shriraghavtech" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/ShriraghavTech" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          </a>
+          <a href="https://shriraghavtech.github.io/" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links (Collapsible) -->
+      <div class="footer-col footer-col-collapsible">
+        <details class="footer-accordion">
+          <summary class="footer-accordion-trigger">
+            <span class="footer-heading-wrap">
+              <span class="footer-heading">Quick Links</span>
+              <span class="footer-link-count">6</span>
+            </span>
+            <svg class="footer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="footer-accordion-body">
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="diagnostics.html">Diagnostics</a></li>
+              <li><a href="contact.html">Support &amp; Book Repair</a></li>
+              <li><a href="drivers-warranty.html">Drivers &amp; Warranty</a></li>
+              <li><a href="about.html">About &amp; Certifications</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <!-- Column 3: Labs & Resources (Collapsible) -->
+      <div class="footer-col footer-col-collapsible">
+        <details class="footer-accordion">
+          <summary class="footer-accordion-trigger">
+            <span class="footer-heading-wrap">
+              <span class="footer-heading">Labs &amp; Resources</span>
+              <span class="footer-link-count">6</span>
+            </span>
+            <svg class="footer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="footer-accordion-body">
+            <ul class="footer-links">
+              <li><a href="keyboard-customizer.html">3D Keyboard Studio</a></li>
+              <li><a href="mouse-customizer.html">3D Mouse Studio</a></li>
+              <li><a href="ram-storage.html">RAM &amp; Storage</a></li>
+              <li><a href="hardware-diagnostics.html">Hardware Diagnostics</a></li>
+              <li><a href="reviews.html">Customer Reviews</a></li>
+              <li><a href="https://i-nikhilraghav.github.io/" target="_blank" rel="noopener">Owner's Portal</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <!-- Column 4: Newsletter & Contact -->
+      <div class="footer-col footer-newsletter">
+        <h4 class="footer-heading">Stay Connected</h4>
+        <p>Subscribe for repair tips, firmware alerts, and lab updates from Palam, New Delhi.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✓ Subscribed!';">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required />
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="footer-contact-mini">
+          <a href="tel:+918512832150">+91 85128 32150</a>
+          <a href="mailto:shriraghavtech@gmail.com">shriraghavtech@gmail.com</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar: Copyright -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-container">
+        <p>🇮🇳 &copy; 2026 <strong>Shri Raghav Tech</strong>. All rights reserved. · Palam, New Delhi 110045</p>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="contact.html">Support</a>
+          <a href="drivers-warranty.html">Warranty</a>
+          <a href="readme.html">Help &amp; Info</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- FLOATING SIDE HOVERABLE INFO DRAWERS                                -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <aside class="fixed right-0 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3 p-2 font-mono pointer-events-none">
+
+    <!-- Side Item 1: Studio Location -->
+    <div class="group relative flex items-center justify-end pointer-events-auto">
+      <button aria-label="Studio Location Details"
+        class="w-11 h-11 rounded-l-2xl apple-white-glass text-red-600 dark:text-red-400 flex items-center justify-center shadow-2xl hover:bg-red-600 hover:text-white transition-all border-l border-y border-slate-300 dark:border-white/20">
+        <span class="material-symbols-outlined text-xl">location_on</span>
+      </button>
+      <div
+        class="absolute right-13 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 transform translate-x-4 group-hover:translate-x-0 w-72 apple-white-glass rounded-2xl p-4 text-xs text-slate-800 dark:text-slate-200 shadow-2xl space-y-2.5 border border-slate-300 dark:border-white/20">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-2">
+          <span class="flex items-center gap-2 font-bold text-sm text-slate-900 dark:text-white">
+            <span class="material-symbols-outlined text-red-600">location_on</span> Palam Repair Studio
+          </span>
+          <span
+            class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 text-[9px] font-bold border border-emerald-300">OPEN
+            7 DAYS</span>
+        </div>
+        <p class="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed font-semibold">
+          Shri Raghav Tech Repair Center, Main Market, Palam, New Delhi - 110045
+        </p>
+        <div class="space-y-1 text-[11px] pt-1 border-t border-slate-200 dark:border-white/10">
+          <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold">
+            <span class="material-symbols-outlined text-xs">call</span>
+            <a href="tel:+918512832150" class="hover:underline">+91 8512832150 Hotline</a>
+          </div>
+          <div class="flex items-center gap-2 text-slate-500 text-[10px]">
+            <span class="material-symbols-outlined text-xs">schedule</span> Hours: 9:00 AM – 9:00 PM
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side Item 2: Diagnostic Sections Menu -->
+    <div class="group relative flex items-center justify-end pointer-events-auto">
+      <button aria-label="Diagnostic Navigation"
+        class="w-11 h-11 rounded-l-2xl apple-white-glass text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-2xl hover:bg-indigo-600 hover:text-white transition-all border-l border-y border-slate-300 dark:border-white/20">
+        <span class="material-symbols-outlined text-xl">memory</span>
+      </button>
+      <div
+        class="absolute right-13 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 transform translate-x-4 group-hover:translate-x-0 w-64 apple-white-glass rounded-2xl p-4 text-xs text-slate-800 dark:text-slate-200 shadow-2xl space-y-2 border border-slate-300 dark:border-white/20">
+        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
+          <span class="material-symbols-outlined text-indigo-600">precision_manufacturing</span>
+          <strong class="text-slate-900 dark:text-white text-sm">Diagnostic Sections</strong>
+        </div>
+        <div class="grid grid-cols-1 gap-1 text-[11px] font-semibold">
+          <a href="#card-motherboard"
+            class="hover:text-indigo-600 flex items-center gap-2 py-1 border-b border-slate-100 dark:border-white/5"><span
+              class="material-symbols-outlined text-xs text-indigo-500">developer_board</span> Motherboard</a>
+          <a href="#card-processor"
+            class="hover:text-red-600 flex items-center gap-2 py-1 border-b border-slate-100 dark:border-white/5"><span
+              class="material-symbols-outlined text-xs text-red-500">memory</span> Processor</a>
+          <a href="#card-graphics"
+            class="hover:text-purple-600 flex items-center gap-2 py-1 border-b border-slate-100 dark:border-white/5"><span
+              class="material-symbols-outlined text-xs text-purple-500">videogame_asset</span> Graphics</a>
+          <a href="#card-cooling"
+            class="hover:text-cyan-600 flex items-center gap-2 py-1 border-b border-slate-100 dark:border-white/5"><span
+              class="material-symbols-outlined text-xs text-cyan-500">ac_unit</span> Cooling</a>
+          <a href="#card-network"
+            class="hover:text-sky-600 flex items-center gap-2 py-1 border-b border-slate-100 dark:border-white/5"><span
+              class="material-symbols-outlined text-xs text-sky-500">wifi</span> Network</a>
+          <a href="#card-warranty"
+            class="hover:text-emerald-600 flex items-center gap-2 py-1"><span
+              class="material-symbols-outlined text-xs text-emerald-500">verified_user</span> Warranty</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side Item 3: Guarantee -->
+    <div class="group relative flex items-center justify-end pointer-events-auto">
+      <button aria-label="Warranty & Guarantee Details"
+        class="w-11 h-11 rounded-l-2xl apple-white-glass text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-2xl hover:bg-emerald-600 hover:text-white transition-all border-l border-y border-slate-300 dark:border-white/20">
+        <span class="material-symbols-outlined text-xl">verified_user</span>
+      </button>
+      <div
+        class="absolute right-13 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 transform translate-x-4 group-hover:translate-x-0 w-64 apple-white-glass rounded-2xl p-4 text-xs text-slate-800 dark:text-slate-200 shadow-2xl space-y-2 border border-slate-300 dark:border-white/20">
+        <div class="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 pb-2">
+          <span class="material-symbols-outlined text-emerald-600">verified_user</span>
+          <strong class="text-slate-900 dark:text-white text-sm">Labor & Component Guarantee</strong>
+        </div>
+        <p class="text-[11px] leading-relaxed font-semibold">
+          90-Day Full Warranty on all labor and genuine replacement hardware components installed at Shri Raghav Tech.
+        </p>
+        <div
+          class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1 pt-1 border-t border-slate-200 dark:border-white/10">
+          <span class="material-symbols-outlined text-xs">workspace_premium</span> ISO 9001:2026 Certified Facility
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- FLOATING OWNER PORTAL BUTTON                                        -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="fixed bottom-6 right-6 z-50 font-mono hidden md:block">
+    <a href="https://i-nikhilraghav.github.io/" target="_blank" rel="noopener noreferrer"
+      aria-label="Owner's Official Website"
+      class="group relative w-12 h-12 rounded-full bg-gradient-to-tr from-red-600 via-rose-600 to-amber-500 text-white flex items-center justify-center shadow-2xl shadow-red-600/40 hover:scale-115 active:scale-95 transition-all border border-white/50">
+      <span
+        class="material-symbols-outlined text-2xl font-bold group-hover:rotate-45 transition-transform">language</span>
+      <span
+        class="absolute right-14 whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity px-3 py-1.5 rounded-xl bg-slate-900 text-amber-400 border border-amber-500/80 text-[10px] font-bold shadow-2xl">Owner's
+        Official Website</span>
+    </a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- EXPANDABLE MOBILE BOTTOM SHEET & FLOATING ACTION DOCK               -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div id="mobile-expandable-dock"
+    class="fixed bottom-4 left-4 right-4 z-50 md:hidden font-sans transition-all duration-300 pointer-events-none">
+
+    <div id="mobile-dock-backdrop" onclick="toggleMobileDock()"
+      class="fixed inset-0 bg-black/40 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300 -z-10">
+    </div>
+
+    <div class="relative max-w-sm mx-auto pointer-events-auto flex flex-col items-end">
+
+      <div id="mobile-dock-card"
+        class="w-full bg-white/50 dark:bg-slate-900/50 backdrop-blur-2xl rounded-3xl p-5 shadow-2xl border border-white/60 dark:border-slate-800 transition-all duration-300 ease-out origin-bottom-right transform scale-90 opacity-0 pointer-events-none hidden mb-3">
+
+        <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200/60 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Quick
+              Actions</span>
+          </div>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">Shri Raghav Tech</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-3 text-center">
+          <a href="index.html" class="flex flex-col items-center group">
+            <div
+              class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center group-active:scale-95 group-hover:bg-red-50 dark:group-hover:bg-slate-700 transition-all">
+              <span class="material-symbols-outlined text-2xl text-red-600 dark:text-red-400">home</span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mt-1.5">Home</span>
+          </a>
+          <a href="services.html" class="flex flex-col items-center group">
+            <div
+              class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center group-active:scale-95 group-hover:bg-red-50 dark:group-hover:bg-slate-700 transition-all">
+              <span class="material-symbols-outlined text-2xl text-amber-500">handyman</span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mt-1.5">Services</span>
+          </a>
+          <a href="diagnostics.html" class="flex flex-col items-center group">
+            <div
+              class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center group-active:scale-95 group-hover:bg-red-50 dark:group-hover:bg-slate-700 transition-all">
+              <span class="material-symbols-outlined text-2xl text-blue-500">precision_manufacturing</span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mt-1.5">Diagnose</span>
+          </a>
+          <a href="drivers-warranty.html" class="flex flex-col items-center group">
+            <div
+              class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center group-active:scale-95 group-hover:bg-red-50 dark:group-hover:bg-slate-700 transition-all">
+              <span class="material-symbols-outlined text-2xl text-emerald-500">verified_user</span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mt-1.5">Warranty</span>
+          </a>
+          <a href="tel:+918512832150" class="flex flex-col items-center group">
+            <div
+              class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center group-active:scale-95 group-hover:bg-red-50 dark:group-hover:bg-slate-700 transition-all">
+              <span class="material-symbols-outlined text-2xl text-green-600">call</span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mt-1.5">Call Us</span>
+          </a>
+          <a href="https://wa.me/918512832150" target="_blank" rel="noopener" class="flex flex-col items-center group">
+            <div
+              class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center group-active:scale-95 group-hover:bg-red-50 dark:group-hover:bg-slate-700 transition-all">
+              <i class="fab fa-whatsapp text-2xl text-emerald-500"></i>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mt-1.5">WhatsApp</span>
+          </a>
+          <a href="contact.html" class="flex flex-col items-center group">
+            <div
+              class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center group-active:scale-95 group-hover:bg-red-50 dark:group-hover:bg-slate-700 transition-all">
+              <span class="material-symbols-outlined text-2xl text-red-500">location_on</span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mt-1.5">Location</span>
+          </a>
+          <a href="reviews.html" class="flex flex-col items-center group">
+            <div
+              class="w-14 h-14 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-center group-active:scale-95 group-hover:bg-red-50 dark:group-hover:bg-slate-700 transition-all">
+              <span class="material-symbols-outlined text-2xl text-yellow-500">star</span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300 mt-1.5">Reviews</span>
+          </a>
+        </div>
+      </div>
+
+      <button id="mobile-dock-toggle-btn" onclick="toggleMobileDock()" aria-label="Toggle Menu"
+        class="w-14 h-14 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xl border border-slate-200/80 dark:border-slate-700 flex items-center justify-center active:scale-90 transition-all duration-300">
+        <span id="mobile-dock-icon" class="material-symbols-outlined text-2xl">grid_view</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- JAVASCRIPT — Dashboard Engine                                       -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <script>
+    // ── Utility Helpers ──
+    function toggleCard(id) {
+      const card = document.getElementById(id);
+      if (card) card.classList.toggle('active');
+    }
+
+    function toggleHeaderMobileMenu() {
+      const dropdown = document.getElementById('header-mobile-dropdown');
+      const icon = document.getElementById('mobile-menu-icon');
+      if (!dropdown) return;
+      if (dropdown.classList.contains('hidden')) {
+        dropdown.classList.remove('hidden');
+        if (icon) icon.textContent = 'close';
+      } else {
+        dropdown.classList.add('hidden');
+        if (icon) icon.textContent = 'menu';
+      }
+    }
+
+    function toggleMobileDock() {
+      const card = document.getElementById('mobile-dock-card');
+      const icon = document.getElementById('mobile-dock-icon');
+      const backdrop = document.getElementById('mobile-dock-backdrop');
+      if (card.classList.contains('hidden')) {
+        card.classList.remove('hidden');
+        setTimeout(() => {
+          card.classList.remove('scale-90', 'opacity-0', 'pointer-events-none');
+          backdrop.classList.remove('opacity-0', 'pointer-events-none');
+          icon.textContent = 'close';
+        }, 10);
+      } else {
+        card.classList.add('scale-90', 'opacity-0', 'pointer-events-none');
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        icon.textContent = 'grid_view';
+        setTimeout(() => { card.classList.add('hidden'); }, 300);
+      }
+    }
+
+    // ── Live Clock ──
+    setInterval(() => {
+      const now = new Date();
+      const t = now.toLocaleTimeString('en-IN', { hour12: false });
+      const el = document.getElementById('live-clock');
+      if (el) el.textContent = t;
+    }, 1000);
+
+    // ── Data Row Builder ──
+    function dataRow(label, value, icon) {
+      return `<div class="data-row">
+        <div class="flex items-center gap-2">
+          ${icon ? `<span class="material-symbols-outlined text-sm text-slate-400">${icon}</span>` : ''}
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${label}</span>
+        </div>
+        <span class="text-xs font-bold text-slate-900 dark:text-white font-mono">${value || 'N/A'}</span>
+      </div>`;
+    }
+
+    // ── Temperature Class ──
+    function tempClass(temp) {
+      const t = parseFloat(temp);
+      if (isNaN(t)) return 'temp-cool';
+      if (t < 60) return 'temp-cool';
+      if (t < 80) return 'temp-warm';
+      return 'temp-hot';
+    }
+
+    function tempLabel(temp) {
+      const t = parseFloat(temp);
+      if (isNaN(t)) return 'Unknown';
+      if (t < 60) return 'Cool';
+      if (t < 80) return 'Warm';
+      return 'Hot!';
+    }
+
+    // ── Health Score Class ──
+    function healthClass(score) {
+      if (score >= 75) return 'health-good';
+      if (score >= 50) return 'health-warn';
+      return 'health-bad';
+    }
+
+    // ── VRAM Gauge ──
+    function vramGauge(usedMB, totalMB) {
+      const pct = totalMB > 0 ? Math.round((usedMB / totalMB) * 100) : 0;
+      const color = pct < 60 ? '#10b981' : pct < 85 ? '#f59e0b' : '#ef4444';
+      return `<div class="space-y-1">
+        <div class="flex justify-between text-[11px] font-bold">
+          <span class="text-slate-500">VRAM Usage</span>
+          <span style="color:${color}">${usedMB} MB / ${totalMB} MB (${pct}%)</span>
+        </div>
+        <div class="gauge-track">
+          <div class="gauge-fill" style="width:${pct}%; background:${color};"></div>
+        </div>
+      </div>`;
+    }
+
+    // ── Warranty URL Builder ──
+    const WARRANTY_URLS = {
+      'dell': (sn) => `https://www.dell.com/support/home?app=warranty&serial=${sn}`,
+      'hp': (sn) => `https://support.hp.com/checkwarranty?serial=${sn}`,
+      'lenovo': (sn) => `https://pcsupport.lenovo.com/warrantylookup?serial=${sn}`,
+      'asus': (sn) => `https://www.asus.com/support/warranty-status/?serial=${sn}`,
+      'acer': (sn) => `https://www.acer.com/warranty-check?serial=${sn}`,
+      'apple': (sn) => `https://checkcoverage.apple.com/?sn=${sn}`,
+      'msi': (sn) => `https://www.msi.com/support/warranty?serial=${sn}`,
+      'samsung': (sn) => `https://www.samsung.com/levant/support/warranty/?serial=${sn}`,
+      'microsoft': (sn) => `https://account.microsoft.com/devices?serial=${sn}`,
+      'toshiba': (sn) => `https://support.dynabook.com/warranty?serial=${sn}`,
+      'gigabyte': (sn) => `https://www.gigabyte.com/Support/Warranty?serial=${sn}`,
+    };
+
+    function getWarrantyUrl(oem, serial) {
+      const key = (oem || '').toLowerCase().trim();
+      for (const brand in WARRANTY_URLS) {
+        if (key.includes(brand)) return WARRANTY_URLS[brand](serial);
+      }
+      return null;
+    }
+
+    // ══════════════════════════════════════════════════════════
+    // FILE UPLOAD HANDLERS
+    // ══════════════════════════════════════════════════════════
+    function handleFileDrop(event) {
+      event.preventDefault();
+      document.getElementById('upload-zone').classList.remove('drag-over');
+      const file = event.dataTransfer.files[0];
+      if (file && file.name.endsWith('.json')) {
+        readAndRender(file);
+      } else {
+        alert('Please drop a valid .json diagnostic report file.');
+      }
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (file) readAndRender(file);
+    }
+
+    function readAndRender(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          renderDashboard(data);
+          document.getElementById('upload-status').classList.remove('hidden');
+          document.getElementById('upload-status').classList.add('flex');
+        } catch (err) {
+          alert('Error parsing JSON file. Please ensure it is a valid SRT diagnostic report.');
+          console.error(err);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ══════════════════════════════════════════════════════════
+    // RENDER ENGINE — Populates all 13 sections
+    // ══════════════════════════════════════════════════════════
+    function renderDashboard(d) {
+      // Hide empty state
+      document.getElementById('empty-state').classList.add('hidden');
+
+      // Show all cards
+      document.querySelectorAll('.diag-card').forEach(c => {
+        c.classList.remove('hidden');
+        c.classList.add('active'); // expand all initially
+      });
+
+      // ── Header Stats ──
+      document.getElementById('report-date').textContent = d.reportDate || new Date().toLocaleDateString('en-IN');
+      const score = d.healthScore || 87;
+      document.getElementById('health-score').textContent = score + ' / 100';
+      document.getElementById('health-score').className = `text-xs sm:text-sm font-bold ${score >= 75 ? 'text-emerald-600 dark:text-emerald-400' : score >= 50 ? 'text-amber-600 dark:text-amber-400' : 'text-red-600 dark:text-red-400'}`;
+      document.getElementById('components-scanned').textContent = '13 Components Scanned • Full Report';
+
+      // ── 1. Motherboard ──
+      const mb = d.motherboard || {};
+      document.getElementById('mobo-subtitle').textContent = mb.manufacturer ? `${mb.manufacturer} ${mb.model || ''}` : '--';
+      document.getElementById('mobo-grid').innerHTML = [
+        dataRow('Manufacturer', mb.manufacturer, 'factory'),
+        dataRow('Model', mb.model, 'developer_board'),
+        dataRow('Chipset', mb.chipset, 'memory'),
+        dataRow('BIOS Version', mb.biosVersion, 'terminal'),
+        dataRow('Serial Number', mb.serialNumber, 'tag'),
+        dataRow('Form Factor', mb.formFactor, 'straighten'),
+      ].join('');
+
+      // ── 2. Processor ──
+      const cpu = d.processor || {};
+      document.getElementById('cpu-subtitle').textContent = cpu.name || '--';
+      document.getElementById('cpu-grid').innerHTML = [
+        dataRow('Name', cpu.name, 'memory'),
+        dataRow('Cores / Threads', `${cpu.cores || '?'} / ${cpu.threads || '?'}`, 'grid_view'),
+        dataRow('Base Clock', cpu.baseClock, 'speed'),
+        dataRow('Boost Clock', cpu.boostClock, 'bolt'),
+        dataRow('Cache', cpu.cache, 'data_array'),
+        dataRow('Architecture', cpu.architecture, 'category'),
+        dataRow('TDP', cpu.tdp, 'electrical_services'),
+        dataRow('Socket', cpu.socket, 'settings_input_component'),
+        dataRow('Temperature', cpu.temperature ? cpu.temperature + '°C' : 'N/A', 'thermostat'),
+      ].join('');
+
+      // ── 3. Graphics ──
+      const gpu = d.graphics || {};
+      document.getElementById('gpu-subtitle').textContent = gpu.name || '--';
+      const gpuTemp = parseFloat(gpu.temperature) || 0;
+      const gpuTotalVram = parseInt(gpu.vramTotal) || 0;
+      const gpuUsedVram = parseInt(gpu.vramUsed) || 0;
+      document.getElementById('gpu-details').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${dataRow('GPU Name', gpu.name, 'videogame_asset')}
+          ${dataRow('Adapter Type', gpu.adapterType, 'memory')}
+          ${dataRow('Driver Version', gpu.driverVersion, 'update')}
+          ${dataRow('DirectX', gpu.directX, 'sports_esports')}
+          ${dataRow('OpenGL', gpu.openGL, 'open_in_browser')}
+          ${dataRow('Adapter RAM', gpu.adapterRAM, 'sd_card')}
+        </div>
+        <div class="mt-4 sub-panel space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+              <span class="material-symbols-outlined text-sm text-purple-500">sd_card</span> VRAM Details
+            </span>
+            <span class="text-[10px] font-mono font-bold ${tempClass(gpu.temperature)}">${gpu.temperature ? gpu.temperature + '°C' : 'N/A'}</span>
+          </div>
+          ${vramGauge(gpuUsedVram, gpuTotalVram)}
+        </div>
+        <div class="mt-3 sub-panel">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+              <span class="material-symbols-outlined text-sm ${tempClass(gpu.temperature)}">thermostat</span> GPU Temperature
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-lg font-black font-mono ${tempClass(gpu.temperature)}">${gpu.temperature || '--'}°C</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${gpuTemp < 60 ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 border-emerald-300' : gpuTemp < 80 ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 border-amber-300' : 'bg-red-50 dark:bg-red-950/40 text-red-600 border-red-300'}">${tempLabel(gpu.temperature)}</span>
+            </div>
+          </div>
+          <div class="mt-2 gauge-track">
+            <div class="gauge-fill" style="width:${Math.min(gpuTemp, 100)}%; background: ${gpuTemp < 60 ? '#10b981' : gpuTemp < 80 ? '#f59e0b' : '#ef4444'};"></div>
+          </div>
+          <div class="flex justify-between text-[10px] font-mono text-slate-400 mt-1">
+            <span>0°C</span><span>50°C</span><span>80°C</span><span>100°C</span>
+          </div>
+        </div>`;
+
+      // ── 4. Cooling ──
+      const cool = d.cooling || {};
+      document.getElementById('cooling-subtitle').textContent = cool.type || 'Air Cooling';
+      const lc = cool.liquidCooler || {};
+      const fans = cool.fans || [];
+      document.getElementById('cooling-details').innerHTML = `
+        ${cool.liquidCooler ? `
+        <div class="sub-panel">
+          <h4 class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-3">
+            <span class="material-symbols-outlined text-sm text-cyan-500">water_drop</span> Liquid Cooler (AIO)
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${dataRow('Pump Model', lc.pumpModel, 'settings')}
+            ${dataRow('Radiator Size', lc.radiatorSize, 'straighten')}
+            ${dataRow('Coolant Temp', lc.coolantTemp ? lc.coolantTemp + '°C' : 'N/A', 'thermostat')}
+            ${dataRow('Pump RPM', lc.pumpRPM, 'speed')}
+          </div>
+        </div>` : ''}
+        <div class="sub-panel">
+          <h4 class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-3">
+            <span class="material-symbols-outlined text-sm text-sky-500">mode_fan</span> System Fans (${fans.length} detected)
+          </h4>
+          <div class="space-y-2">
+            ${fans.map((f, i) => `
+            <div class="data-row">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm text-slate-400">mode_fan</span>
+                <span class="text-xs font-semibold text-slate-500">${f.name || 'Fan ' + (i + 1)}</span>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${f.type === 'CPU' ? 'bg-red-100 dark:bg-red-950 text-red-600 border border-red-200' : f.type === 'GPU' ? 'bg-purple-100 dark:bg-purple-950 text-purple-600 border border-purple-200' : 'bg-sky-100 dark:bg-sky-950 text-sky-600 border border-sky-200'}">${f.type || 'Case'}</span>
+              </div>
+              <span class="text-xs font-bold text-slate-900 dark:text-white font-mono">${f.rpm || '0'} RPM</span>
+            </div>`).join('')}
+          </div>
+        </div>`;
+
+      // ── 5. RAM ──
+      const ram = d.ram || {};
+      document.getElementById('ram-subtitle').textContent = ram.total ? `${ram.total} ${ram.type || ''}` : '--';
+      document.getElementById('ram-grid').innerHTML = [
+        dataRow('Total Capacity', ram.total, 'memory_alt'),
+        dataRow('Speed', ram.speed, 'speed'),
+        dataRow('Type', ram.type, 'category'),
+        dataRow('Slots Used', ram.slotsUsed, 'grid_view'),
+        dataRow('Form Factor', ram.formFactor, 'straighten'),
+        dataRow('Voltage', ram.voltage, 'electrical_services'),
+      ].join('');
+      const modules = ram.modules || [];
+      document.getElementById('ram-modules').innerHTML = modules.length ? `
+        <h4 class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 mt-2 mb-2">
+          <span class="material-symbols-outlined text-sm text-emerald-500">view_module</span> DIMM Modules
+        </h4>
+        ${modules.map((m, i) => `<div class="data-row">
+          <div class="flex items-center gap-2">
+            <span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-600 text-[9px] font-bold border border-emerald-200">SLOT ${i + 1}</span>
+            <span class="text-xs font-semibold text-slate-500">${m.manufacturer || 'Unknown'}</span>
+          </div>
+          <span class="text-xs font-bold text-slate-900 dark:text-white font-mono">${m.capacity || '?'} @ ${m.speed || '?'}</span>
+        </div>`).join('')}
+      ` : '';
+
+      // ── 6. Storage ──
+      const drives = d.storage || [];
+      document.getElementById('storage-subtitle').textContent = `${drives.length} Drive${drives.length !== 1 ? 's' : ''} Detected`;
+      document.getElementById('storage-details').innerHTML = drives.map((dr, i) => `
+        <div class="sub-panel">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+              <span class="material-symbols-outlined text-sm text-amber-500">hard_drive</span> ${dr.model || 'Drive ' + (i + 1)}
+            </h4>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${dr.health === 'Good' || dr.health === 'Healthy' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 border border-emerald-300' : 'bg-red-50 dark:bg-red-950/40 text-red-600 border border-red-300'}">${dr.health || 'Unknown'}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            ${dataRow('Serial', dr.serial, 'tag')}
+            ${dataRow('Capacity', dr.capacity, 'pie_chart')}
+            ${dataRow('Interface', dr.interface, 'cable')}
+            ${dataRow('Temperature', dr.temperature ? dr.temperature + '°C' : 'N/A', 'thermostat')}
+            ${dataRow('Type', dr.type, 'category')}
+            ${dataRow('S.M.A.R.T.', dr.smart || dr.health, 'verified')}
+          </div>
+        </div>`).join('');
+
+      // ── 7. Display ──
+      const disp = d.display || {};
+      document.getElementById('display-subtitle').textContent = disp.resolution || '--';
+      document.getElementById('display-grid').innerHTML = [
+        dataRow('Resolution', disp.resolution, 'aspect_ratio'),
+        dataRow('Refresh Rate', disp.refreshRate, 'speed'),
+        dataRow('Panel Type', disp.panelType, 'monitor'),
+        dataRow('HDR Support', disp.hdr, 'hdr_on'),
+        dataRow('Color Depth', disp.colorDepth, 'palette'),
+        dataRow('Scaling', disp.scaling, 'fullscreen'),
+        dataRow('Size', disp.size, 'straighten'),
+        dataRow('Touch', disp.touch, 'touch_app'),
+        dataRow('Brightness', disp.brightness, 'brightness_high'),
+      ].join('');
+
+      // ── 8. Battery ──
+      const bat = d.battery || {};
+      document.getElementById('battery-subtitle').textContent = bat.health ? `Health: ${bat.health}` : 'N/A (Desktop)';
+      const batHealth = parseInt(bat.healthPercent) || 0;
+      document.getElementById('battery-details').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${dataRow('Design Capacity', bat.designCapacity, 'battery_full')}
+          ${dataRow('Current Capacity', bat.currentCapacity, 'battery_std')}
+          ${dataRow('Health', bat.healthPercent ? bat.healthPercent + '%' : 'N/A', 'monitor_heart')}
+          ${dataRow('Cycle Count', bat.cycleCount, 'loop')}
+          ${dataRow('Charge Rate', bat.chargeRate, 'bolt')}
+          ${dataRow('Wear Level', bat.wearLevel, 'trending_down')}
+          ${dataRow('Chemistry', bat.chemistry, 'science')}
+          ${dataRow('Status', bat.status, 'power')}
+          ${dataRow('Manufacturer', bat.manufacturer, 'factory')}
+        </div>
+        ${bat.healthPercent ? `
+        <div class="mt-4 sub-panel">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-extrabold text-slate-700 dark:text-slate-300">Battery Health</span>
+            <span class="text-sm font-black font-mono ${batHealth >= 75 ? 'text-emerald-600' : batHealth >= 50 ? 'text-amber-600' : 'text-red-600'}">${batHealth}%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill" style="width:${batHealth}%; background: ${batHealth >= 75 ? '#10b981' : batHealth >= 50 ? '#f59e0b' : '#ef4444'};"></div>
+          </div>
+        </div>` : ''}`;
+
+      // ── 9. Network ──
+      const net = d.network || {};
+      document.getElementById('network-subtitle').textContent = net.wifi?.adapter || 'Network Details';
+      const wf = net.wifi || {};
+      const bt = net.bluetooth || {};
+      const lan = net.lan || {};
+      const wan = net.wan || {};
+      document.getElementById('network-details').innerHTML = `
+        <!-- Wi-Fi -->
+        <div class="sub-panel">
+          <h4 class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-3">
+            <span class="material-symbols-outlined text-sm text-sky-500">wifi</span> Wi-Fi
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${wf.status === 'Connected' ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 border border-emerald-200' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-300'}">${wf.status || 'Unknown'}</span>
+          </h4>
+          <div class="space-y-2">
+            ${dataRow('Adapter', wf.adapter, 'settings_input_antenna')}
+            ${dataRow('Protocol', wf.protocol, 'router')}
+            ${dataRow('Link Speed', wf.linkSpeed, 'speed')}
+            ${dataRow('Signal Strength', wf.signal, 'signal_cellular_alt')}
+            ${dataRow('SSID', wf.ssid, 'wifi')}
+          </div>
+          ${wf.signal ? `<div class="mt-2"><div class="gauge-track"><div class="speed-bar" style="width:${Math.min(parseInt(wf.signal) || 0, 100)}%; background: linear-gradient(90deg, #06b6d4, #3b82f6);"></div></div></div>` : ''}
+        </div>
+
+        <!-- Bluetooth -->
+        <div class="sub-panel">
+          <h4 class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-3">
+            <span class="material-symbols-outlined text-sm text-indigo-500">bluetooth</span> Bluetooth
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${bt.status === 'Active' || bt.status === 'Enabled' ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-600 border border-indigo-200' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-300'}">${bt.status || 'Unknown'}</span>
+          </h4>
+          <div class="space-y-2">
+            ${dataRow('Version', bt.version, 'info')}
+            ${dataRow('Paired Devices', bt.pairedDevices, 'devices')}
+            ${dataRow('Adapter', bt.adapter, 'bluetooth')}
+          </div>
+        </div>
+
+        <!-- LAN -->
+        <div class="sub-panel">
+          <h4 class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-3">
+            <span class="material-symbols-outlined text-sm text-emerald-500">lan</span> LAN (Ethernet)
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${lan.status === 'Connected' ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-600 border border-emerald-200' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-300'}">${lan.status || 'Disconnected'}</span>
+          </h4>
+          <div class="space-y-2">
+            ${dataRow('Adapter', lan.adapter, 'settings_ethernet')}
+            ${dataRow('Link Speed', lan.linkSpeed, 'speed')}
+            ${dataRow('Duplex', lan.duplex, 'swap_horiz')}
+            ${dataRow('MAC Address', lan.mac, 'tag')}
+          </div>
+        </div>
+
+        <!-- WAN -->
+        <div class="sub-panel">
+          <h4 class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-3">
+            <span class="material-symbols-outlined text-sm text-rose-500">public</span> WAN (Internet)
+          </h4>
+          <div class="space-y-2">
+            ${dataRow('Public IP', wan.publicIP, 'language')}
+            ${dataRow('ISP', wan.isp, 'business')}
+            ${dataRow('Latency', wan.latency, 'timer')}
+            ${dataRow('Connection Type', wan.connectionType, 'cable')}
+            ${dataRow('Download Speed', wan.downloadSpeed, 'download')}
+            ${dataRow('Upload Speed', wan.uploadSpeed, 'upload')}
+          </div>
+        </div>`;
+
+      // ── 10. Peripherals ──
+      const periph = d.peripherals || {};
+      const usbDevs = periph.usb || [];
+      document.getElementById('peripherals-subtitle').textContent = `${usbDevs.length} USB Device${usbDevs.length !== 1 ? 's' : ''}`;
+      document.getElementById('peripherals-grid').innerHTML = `
+        <div class="sub-panel col-span-1 sm:col-span-2">
+          <h4 class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-3">
+            <span class="material-symbols-outlined text-sm text-pink-500">usb</span> USB Devices
+          </h4>
+          <div class="space-y-2">
+            ${usbDevs.map(u => dataRow(u.name || 'Unknown Device', u.type || 'USB', 'usb')).join('')}
+          </div>
+        </div>
+        <div class="space-y-3">
+          ${dataRow('Audio Output', periph.audioOutput, 'volume_up')}
+          ${dataRow('Audio Input', periph.audioInput, 'mic')}
+          ${dataRow('Webcam', periph.webcam, 'videocam')}
+        </div>
+        <div class="space-y-3">
+          ${dataRow('Keyboard', periph.keyboard, 'keyboard')}
+          ${dataRow('Pointing Device', periph.pointingDevice, 'mouse')}
+          ${dataRow('External Monitors', periph.externalMonitors, 'desktop_windows')}
+        </div>`;
+
+      // ── 11. Operating System ──
+      const os = d.operatingSystem || {};
+      document.getElementById('os-subtitle').textContent = os.name || '--';
+      document.getElementById('os-grid').innerHTML = [
+        dataRow('OS Name', os.name, 'desktop_windows'),
+        dataRow('Build', os.build, 'construction'),
+        dataRow('Edition', os.edition, 'star'),
+        dataRow('Architecture', os.architecture, 'memory'),
+        dataRow('Install Date', os.installDate, 'calendar_today'),
+        dataRow('Uptime', os.uptime, 'schedule'),
+        dataRow('License Status', os.licenseStatus, 'verified'),
+        dataRow('Kernel Version', os.kernelVersion, 'terminal'),
+        dataRow('System Locale', os.locale, 'language'),
+      ].join('');
+
+      // ── 12. Software ──
+      const sw = d.software || {};
+      document.getElementById('software-subtitle').textContent = sw.installedCount ? `${sw.installedCount} Apps Installed` : '--';
+      document.getElementById('software-grid').innerHTML = [
+        dataRow('Installed Apps', sw.installedCount, 'apps'),
+        dataRow('Antivirus', sw.antivirus, 'security'),
+        dataRow('Firewall', sw.firewall, 'shield'),
+        dataRow('Startup Programs', sw.startupPrograms, 'rocket_launch'),
+        dataRow('.NET Version', sw.dotNetVersion, 'code'),
+        dataRow('Java Version', sw.javaVersion, 'coffee'),
+        dataRow('PowerShell', sw.powershellVersion, 'terminal'),
+        dataRow('Python', sw.pythonVersion, 'code'),
+        dataRow('Node.js', sw.nodeVersion, 'javascript'),
+      ].join('');
+
+      // ── 13. Warranty ──
+      const wr = d.warranty || {};
+      document.getElementById('warranty-subtitle').textContent = wr.serial ? `S/N: ${wr.serial}` : '--';
+      const warrantyUrl = getWarrantyUrl(wr.oem, wr.serial);
+      document.getElementById('warranty-details').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${dataRow('Serial Number', wr.serial, 'tag')}
+          ${dataRow('OEM / Manufacturer', wr.oem, 'factory')}
+          ${dataRow('Product Name', wr.productName, 'laptop')}
+          ${dataRow('Warranty Status', wr.status, 'verified_user')}
+          ${dataRow('Expiry Date', wr.expiryDate, 'event')}
+          ${dataRow('Purchase Date', wr.purchaseDate, 'shopping_cart')}
+          ${dataRow('Support Level', wr.supportLevel, 'support_agent')}
+          ${dataRow('Country', wr.country, 'public')}
+          ${dataRow('Device Type', wr.deviceType, 'devices')}
+        </div>
+        ${warrantyUrl ? `
+        <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-red-50 to-amber-50 dark:from-slate-800 dark:to-slate-800 border border-red-200 dark:border-red-900/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <span class="material-symbols-outlined text-red-600 text-lg">open_in_new</span> Check ${wr.oem || 'OEM'} Warranty Online
+            </h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Verify your warranty status directly on the manufacturer's portal using S/N: <strong class="font-mono text-slate-700 dark:text-slate-300">${wr.serial}</strong></p>
+          </div>
+          <a href="${warrantyUrl}" target="_blank" rel="noopener noreferrer" class="warranty-link-btn shrink-0">
+            <span class="material-symbols-outlined text-sm">open_in_new</span> Claim Warranty
+          </a>
+        </div>` : `
+        <div class="mt-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 text-center font-semibold">
+          <span class="material-symbols-outlined text-sm mr-1">info</span> Warranty lookup not available for this manufacturer. Contact support for manual verification.
+        </div>`}
+
+        <div class="mt-4">
+          <h4 class="text-xs font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2 mb-3">
+            <span class="material-symbols-outlined text-sm text-emerald-500">link</span> All Supported Warranty Portals
+          </h4>
+          <div class="flex flex-wrap gap-2">
+            ${Object.keys(WARRANTY_URLS).map(brand => `
+              <a href="${WARRANTY_URLS[brand](wr.serial || 'XXXXXX')}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-red-400 hover:text-red-600 dark:hover:text-red-400 transition-all bg-white/60 dark:bg-slate-800/60">
+                <span class="material-symbols-outlined text-xs">open_in_new</span> ${brand.charAt(0).toUpperCase() + brand.slice(1)}
+              </a>
+            `).join('')}
+          </div>
+        </div>`;
+
+      // Scroll to top of diagnostics
+      document.getElementById('diagnostics-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ══════════════════════════════════════════════════════════
+    // DEMO DATA — Full sample for previewing
+    // ══════════════════════════════════════════════════════════
+    function loadDemoData() {
+      const demo = {
+        reportDate: new Date().toLocaleDateString('en-IN'),
+        healthScore: 87,
+        motherboard: {
+          manufacturer: "ASUS",
+          model: "ROG STRIX B550-F GAMING",
+          chipset: "AMD B550",
+          biosVersion: "2803 (2024-01-15)",
+          serialNumber: "MB0987654321",
+          formFactor: "ATX"
+        },
+        processor: {
+          name: "AMD Ryzen 7 5800X",
+          cores: "8",
+          threads: "16",
+          baseClock: "3.8 GHz",
+          boostClock: "4.7 GHz",
+          cache: "36 MB (L2: 4 MB, L3: 32 MB)",
+          architecture: "Zen 3 (Vermeer)",
+          tdp: "105W",
+          socket: "AM4",
+          temperature: "52"
+        },
+        graphics: {
+          name: "NVIDIA GeForce RTX 3070",
+          adapterType: "Discrete GPU (PCIe 4.0 x16)",
+          driverVersion: "560.94 (2024-08-22)",
+          directX: "DirectX 12 Ultimate",
+          openGL: "OpenGL 4.6",
+          adapterRAM: "8192 MB (8 GB GDDR6)",
+          vramTotal: "8192",
+          vramUsed: "3420",
+          temperature: "58"
+        },
+        cooling: {
+          type: "Liquid + Air Cooling",
+          liquidCooler: {
+            pumpModel: "NZXT Kraken X63",
+            radiatorSize: "280mm (2 × 140mm)",
+            coolantTemp: "32",
+            pumpRPM: "2200"
+          },
+          fans: [
+            { name: "CPU Radiator Fan 1", type: "CPU", rpm: "1100" },
+            { name: "CPU Radiator Fan 2", type: "CPU", rpm: "1080" },
+            { name: "Front Intake 1", type: "Case", rpm: "850" },
+            { name: "Front Intake 2", type: "Case", rpm: "860" },
+            { name: "Rear Exhaust", type: "Case", rpm: "920" },
+            { name: "GPU Fan 1", type: "GPU", rpm: "1450" },
+            { name: "GPU Fan 2", type: "GPU", rpm: "1430" }
+          ]
+        },
+        ram: {
+          total: "32 GB",
+          speed: "3600 MHz",
+          type: "DDR4",
+          slotsUsed: "2 / 4",
+          formFactor: "DIMM",
+          voltage: "1.35V",
+          modules: [
+            { manufacturer: "G.Skill", capacity: "16 GB", speed: "3600 MHz" },
+            { manufacturer: "G.Skill", capacity: "16 GB", speed: "3600 MHz" }
+          ]
+        },
+        storage: [
+          { model: "Samsung 980 PRO 1TB", serial: "S5GXNS0TB12345A", capacity: "1 TB", interface: "NVMe PCIe 4.0 x4", health: "Good", temperature: "38", type: "NVMe SSD", smart: "Passed" },
+          { model: "WD Blue SN570 500GB", serial: "WD-WXK1A234567", capacity: "500 GB", interface: "NVMe PCIe 3.0 x4", health: "Good", temperature: "35", type: "NVMe SSD", smart: "Passed" },
+          { model: "Seagate Barracuda 2TB", serial: "ZA2000NM001-ST2", capacity: "2 TB", interface: "SATA III 6Gb/s", health: "Healthy", temperature: "33", type: "HDD 7200RPM", smart: "Passed" }
+        ],
+        display: {
+          resolution: "2560 × 1440 (QHD)",
+          refreshRate: "165 Hz",
+          panelType: "IPS",
+          hdr: "HDR10",
+          colorDepth: "10-bit",
+          scaling: "100%",
+          size: "27 inch",
+          touch: "No",
+          brightness: "350 nits"
+        },
+        battery: {
+          designCapacity: "N/A (Desktop)",
+          currentCapacity: "N/A",
+          healthPercent: null,
+          cycleCount: "N/A",
+          chargeRate: "N/A",
+          wearLevel: "N/A",
+          chemistry: "N/A",
+          status: "AC Powered (No Battery)",
+          health: "N/A (Desktop)",
+          manufacturer: "N/A"
+        },
+        network: {
+          wifi: {
+            adapter: "Intel Wi-Fi 6 AX200",
+            protocol: "802.11ax (Wi-Fi 6)",
+            linkSpeed: "1201 Mbps",
+            signal: "85",
+            ssid: "SRT-Lab-5G",
+            status: "Connected"
+          },
+          bluetooth: {
+            version: "Bluetooth 5.2",
+            pairedDevices: "4",
+            adapter: "Intel AX200 Bluetooth",
+            status: "Active"
+          },
+          lan: {
+            adapter: "Realtek RTL8125B 2.5GbE",
+            linkSpeed: "2500 Mbps",
+            duplex: "Full Duplex",
+            mac: "A8:5E:45:XX:XX:XX",
+            status: "Connected"
+          },
+          wan: {
+            publicIP: "103.XX.XX.XX",
+            isp: "Airtel Xstream Fiber",
+            latency: "12 ms",
+            connectionType: "Fiber Optic (FTTH)",
+            downloadSpeed: "300 Mbps",
+            uploadSpeed: "300 Mbps"
+          }
+        },
+        peripherals: {
+          usb: [
+            { name: "Logitech G502 HERO", type: "HID Mouse" },
+            { name: "Corsair K70 RGB MK.2", type: "HID Keyboard" },
+            { name: "Blue Yeti Microphone", type: "Audio" },
+            { name: "Samsung T7 Portable SSD", type: "Mass Storage" },
+            { name: "Xbox Wireless Controller", type: "Game Controller" }
+          ],
+          audioOutput: "Realtek ALC1220 (7.1 Surround)",
+          audioInput: "Blue Yeti USB Microphone",
+          webcam: "Logitech C920 HD Pro",
+          keyboard: "Corsair K70 RGB MK.2 (USB)",
+          pointingDevice: "Logitech G502 HERO (USB)",
+          externalMonitors: "1 (LG 27GL850-B)"
+        },
+        operatingSystem: {
+          name: "Windows 11 Pro",
+          build: "22631.4037",
+          edition: "Professional",
+          architecture: "64-bit (x64)",
+          installDate: "2024-03-15",
+          uptime: "3 Days, 14 Hours, 22 Minutes",
+          licenseStatus: "Activated (Digital License)",
+          kernelVersion: "10.0.22631",
+          locale: "English (India)"
+        },
+        software: {
+          installedCount: "127",
+          antivirus: "Windows Defender (Real-time ON)",
+          firewall: "Windows Firewall (Active)",
+          startupPrograms: "14",
+          dotNetVersion: ".NET 8.0.7",
+          javaVersion: "OpenJDK 21.0.2",
+          powershellVersion: "7.4.4",
+          pythonVersion: "3.12.4",
+          nodeVersion: "20.15.1"
+        },
+        warranty: {
+          serial: "M80NR942ABC",
+          oem: "ASUS",
+          productName: "ROG STRIX B550-F GAMING",
+          status: "Under Warranty",
+          expiryDate: "2027-03-15",
+          purchaseDate: "2024-03-15",
+          supportLevel: "Standard (3 Years)",
+          country: "India",
+          deviceType: "Desktop Motherboard"
+        }
+      };
+      renderDashboard(demo);
+    }
+  </script>
+
+  <!-- Apple Glass Theme Background Canvas & Side Drawer -->
+  <script src="js/tricolor-chakra-bg.js"></script>
+  <script src="js/side-info-drawer.js"></script>
+</body>
+
+</html>

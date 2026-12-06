@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <meta name="description" content="RAM and Storage Hardware Monitoring Dashboard by Shri Raghav Tech. Interactive 3D visual indicators for RAM DIMMs and NVMe SSDs, real-time data transfer rate graphs, critical warning alert system, and full hardware inventory with serial numbers and MHz speeds."/>
+  <meta name="keywords" content="RAM and Storage, hardware monitoring, 3D RAM monitor, 3D SSD monitor, data transfer rates graph, NVMe temperature, SMART health, Shri Raghav Tech"/>
+  <meta name="author" content="Shri Raghav Tech"/>
+  <link rel="canonical" href="https://shriraghavtech.github.io/ram-storage.html"/>
+
+  <!-- Open Graph / SMM -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Shri Raghav Tech"/>
+  <meta property="og:title" content="RAM and Storage | 3D System Hardware Monitoring Dashboard"/>
+  <meta property="og:description" content="Real-time interactive 3D indicators for RAM and Storage, live transfer rate graphs, thermal warning alerts, and complete hardware specifications."/>
+  <meta property="og:url" content="https://shriraghavtech.github.io/ram-storage.html"/>
+  <meta property="og:image" content="https://shriraghavtech.github.io/assets/favicons/new%20logo.png"/>
+
+  <title>RAM and Storage | System Hardware Monitoring Dashboard | Shri Raghav Tech</title>
+  <link rel="icon" type="image/png" href="assets/favicons/new logo.png"/>
+  <!-- PWA Manifest & Standalone App Meta -->
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#dc2626"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Shri Raghav Tech"/>
+  <link rel="apple-touch-icon" href="assets/favicons/apple-touch-icon.png"/>
+
+  <!-- Google Fonts: Hanken Grotesk & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+
+  <!-- Material Symbols Outlined & FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+  <!-- Apple Glass & Grid Stylesheets -->
+  <link rel="stylesheet" href="styles/apple-glass.css"/>
+  <link rel="stylesheet" href="styles/grid-system.css"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f8f9fa",
+            "surface-dim": "#d9dadb",
+            "primary": "#000000",
+            "on-surface": "#191c1d",
+            "surface-silver": "#E5E7EB"
+          },
+          fontFamily: {
+            sans: ["Hanken Grotesk", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js & Controls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- 3D RAM & Storage Engine -->
+  <script src="js/ram-storage-3d-engine.js"></script>
+
+  <style>
+    body {
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Hanken Grotesk', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .dark .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tab-nav-active {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+    }
+    .pill-active {
+      border-color: #dc2626 !important;
+      background: rgba(220, 38, 38, 0.12) !important;
+      color: #dc2626 !important;
+    }
+    .dark .pill-active {
+      background: rgba(220, 38, 38, 0.22) !important;
+      color: #f87171 !important;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 4px;
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(150, 150, 150, 0.3);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body class="bg-surface dark:bg-slate-950 text-on-surface dark:text-slate-100 selection:bg-red-500/20 min-h-screen transition-colors duration-200 apple-glass-layout">
+  <canvas id="indian-flag-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- PRIMARY HEADER & NAVIGATION BAR (Exact clone from index.html)       -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- Unified Floating Transparent Glass Header & Navigation -->
+  <header class="glass-header" role="banner">
+    <div class="glass-header-pill">
+      <div class="srt-header-row">
+
+        <!-- Brand Logo & Identity -->
+        <a href="index.html" class="srt-brand group" aria-label="Shri Raghav Tech Home">
+          <img src="assets/favicons/new logo.png" onerror="this.onerror=null;this.src='assets/images/Shri 1.png';" alt="Shri Raghav Tech Logo" class="srt-brand-logo"/>
+          <div class="srt-brand-text">
+            <span class="srt-brand-title">Shri Raghav Tech</span>
+            <span class="srt-brand-badge">SRT</span>
+          </div>
+        </a>
+
+        <!-- Desktop Primary Navigation (4 Main Pages + Sub-pages Dropdown) -->
+        <nav id="nav-menu" class="srt-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="srt-nav-link" data-nav-page="index.html">
+            <span class="material-symbols-outlined srt-nav-icon">home</span>
+            <span>Home</span>
+          </a>
+          <a href="services.html" class="srt-nav-link" data-nav-page="services.html">
+            <span class="material-symbols-outlined srt-nav-icon">handyman</span>
+            <span>Services</span>
+          </a>
+          <a href="diagnostics.html" class="srt-nav-link" data-nav-page="diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">precision_manufacturing</span>
+            <span>Diagnostics</span>
+          </a>
+          <a href="contact.html" class="srt-nav-link" data-nav-page="contact.html">
+            <span class="material-symbols-outlined srt-nav-icon">support_agent</span>
+            <span>Support</span>
+          </a>
+
+          <!-- Sub-Pages Dropdown Menu -->
+          <div class="srt-dropdown-wrap" id="header-submenu-wrap">
+            <button type="button" id="header-submenu-button" onclick="toggleHeaderSubmenu(event)" aria-expanded="false" aria-controls="header-submenu-dropdown" class="srt-nav-link srt-dropdown-btn">
+              <span class="material-symbols-outlined srt-nav-icon">apps</span>
+              <span>More</span>
+              <span id="header-submenu-caret" class="material-symbols-outlined srt-dropdown-caret">expand_more</span>
+            </button>
+
+            <div id="header-submenu-dropdown" class="srt-dropdown-panel hidden" role="menu" aria-label="Sub-pages Menu">
+              <div class="srt-dropdown-section-label">3D Studios &amp; Tools</div>
+              <a href="keyboard-customizer.html" class="srt-dropdown-item" data-nav-page="keyboard-customizer.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">keyboard</span>
+                <span>3D Keyboard Studio</span>
+              </a>
+              <a href="mouse-customizer.html" class="srt-dropdown-item" data-nav-page="mouse-customizer.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">mouse</span>
+                <span>3D Mouse Studio</span>
+              </a>
+              <a href="ram-storage.html" class="srt-dropdown-item" data-nav-page="ram-storage.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">memory</span>
+                <span>RAM &amp; Storage</span>
+              </a>
+              <a href="hardware-diagnostics.html" class="srt-dropdown-item" data-nav-page="hardware-diagnostics.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">monitor_heart</span>
+                <span>HW Report Viewer</span>
+              </a>
+
+              <div class="srt-dropdown-divider"></div>
+              <div class="srt-dropdown-section-label">Company &amp; Resources</div>
+              <a href="drivers-warranty.html" class="srt-dropdown-item" data-nav-page="drivers-warranty.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">verified_user</span>
+                <span>Drivers &amp; Warranty</span>
+              </a>
+              <a href="reviews.html" class="srt-dropdown-item" data-nav-page="reviews.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">star</span>
+                <span>Customer Reviews</span>
+              </a>
+              <a href="about.html" class="srt-dropdown-item" data-nav-page="about.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">person</span>
+                <span>About Founder</span>
+              </a>
+              <a href="privacy-policy.html" class="srt-dropdown-item" data-nav-page="privacy-policy.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">gavel</span>
+                <span>Privacy Policy</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Mobile Hamburger Menu Button -->
+        <button type="button" id="mobile-menu-button" onclick="toggleHeaderMobileMenu()" aria-label="Toggle Mobile Menu" aria-expanded="false" aria-controls="header-mobile-dropdown" class="srt-mobile-btn">
+          <span id="mobile-menu-icon" class="material-symbols-outlined">menu</span>
+        </button>
+
+      </div>
+
+      <!-- Mobile Dropdown Menu (Main Pages + Sub-Pages Collapsible Group) -->
+      <div id="header-mobile-dropdown" class="srt-mobile-menu hidden">
+        <div class="srt-mobile-section-label">Main Pages</div>
+        <div class="srt-mobile-grid">
+          <a href="index.html" class="srt-mobile-link" data-nav-page="index.html">
+            <span class="material-symbols-outlined srt-nav-icon">home</span> Home
+          </a>
+          <a href="services.html" class="srt-mobile-link" data-nav-page="services.html">
+            <span class="material-symbols-outlined srt-nav-icon">handyman</span> Services
+          </a>
+          <a href="diagnostics.html" class="srt-mobile-link" data-nav-page="diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">precision_manufacturing</span> Diagnostics
+          </a>
+          <a href="contact.html" class="srt-mobile-link" data-nav-page="contact.html">
+            <span class="material-symbols-outlined srt-nav-icon">support_agent</span> Support
+          </a>
+        </div>
+
+        <button type="button" id="mobile-subpages-toggle" onclick="toggleMobileSubpages()" aria-expanded="false" class="srt-mobile-subtoggle">
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined srt-nav-icon">apps</span>
+            <span>More Sub-Pages</span>
+          </span>
+          <span id="mobile-subpages-caret" class="material-symbols-outlined srt-dropdown-caret">expand_more</span>
+        </button>
+
+        <div id="mobile-subpages-panel" class="srt-mobile-grid hidden">
+          <a href="keyboard-customizer.html" class="srt-mobile-link" data-nav-page="keyboard-customizer.html">
+            <span class="material-symbols-outlined srt-nav-icon">keyboard</span> 3D Keyboard
+          </a>
+          <a href="mouse-customizer.html" class="srt-mobile-link" data-nav-page="mouse-customizer.html">
+            <span class="material-symbols-outlined srt-nav-icon">mouse</span> 3D Mouse
+          </a>
+          <a href="ram-storage.html" class="srt-mobile-link" data-nav-page="ram-storage.html">
+            <span class="material-symbols-outlined srt-nav-icon">memory</span> RAM &amp; Storage
+          </a>
+          <a href="hardware-diagnostics.html" class="srt-mobile-link" data-nav-page="hardware-diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">monitor_heart</span> HW Report
+          </a>
+          <a href="drivers-warranty.html" class="srt-mobile-link" data-nav-page="drivers-warranty.html">
+            <span class="material-symbols-outlined srt-nav-icon">verified_user</span> Warranty
+          </a>
+          <a href="reviews.html" class="srt-mobile-link" data-nav-page="reviews.html">
+            <span class="material-symbols-outlined srt-nav-icon">star</span> Reviews
+          </a>
+          <a href="about.html" class="srt-mobile-link" data-nav-page="about.html">
+            <span class="material-symbols-outlined srt-nav-icon">person</span> About
+          </a>
+          <a href="privacy-policy.html" class="srt-mobile-link" data-nav-page="privacy-policy.html">
+            <span class="material-symbols-outlined srt-nav-icon">gavel</span> Privacy
+          </a>
+        </div>
+
+        <div class="srt-mobile-actions">
+          <a href="tel:+918512832150" class="srt-mobile-action-call">
+            <span class="material-symbols-outlined srt-nav-icon">call</span> Call +91 8512832150
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- MAIN WORKSPACE: UPPER 3D MONITORING VIEWPORT & LOWER PANELS         -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-4 space-y-4 pt-24 pb-16">
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- UPPER HALF: CENTRALLY POSITIONED 3D RAM & STORAGE STAGE             -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <div class="relative w-full h-[520px] sm:h-[580px] lg:h-[620px] rounded-3xl overflow-hidden shadow-2xl border border-white/50 dark:border-slate-800 bg-slate-950/80 backdrop-blur-md">
+      
+      <!-- Three.js WebGL Canvas Stage -->
+      <div id="viewport-stage" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+      <!-- Top Left: Camera Angle Shortcuts -->
+      <div class="absolute top-5 left-5 z-20 flex flex-wrap items-center gap-2 font-mono text-xs">
+        <div class="flex items-center gap-1 p-1 rounded-2xl bg-slate-950/75 backdrop-blur-md border border-white/15 text-white shadow-lg">
+          <button onclick="engine.setCameraView('overview')" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/30 transition-all font-bold flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">view_in_ar</span> Overview
+          </button>
+          <button onclick="engine.setCameraView('ram')" class="px-2.5 py-1 rounded-xl hover:bg-white/20 transition-all font-bold flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">memory</span> RAM DIMMs
+          </button>
+          <button onclick="engine.setCameraView('nvme')" class="px-2.5 py-1 rounded-xl hover:bg-white/20 transition-all font-bold flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">storage</span> NVMe SSDs
+          </button>
+          <button onclick="engine.setCameraView('sata')" class="px-2.5 py-1 rounded-xl hover:bg-white/20 transition-all font-bold">
+            SATA Drive
+          </button>
+          <button onclick="engine.setCameraView('thermal')" class="px-2.5 py-1 rounded-xl hover:bg-white/20 transition-all font-bold text-amber-400">
+            Thermal Top
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Right: Backdrop Swatches & Telemetry Badges -->
+      <div class="absolute top-5 right-5 z-20 flex flex-wrap items-center justify-end gap-2 font-mono text-xs">
+        <!-- Backdrop Quick Swatches -->
+        <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/20 shadow-md">
+          <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mr-1">Backdrop:</span>
+          <button onclick="selectSceneBg('#0b0f19')" class="w-4 h-4 rounded-full bg-[#0b0f19] border border-white/60 hover:scale-125 transition-transform" title="Dark Studio"></button>
+          <button onclick="selectSceneBg('#000000')" class="w-4 h-4 rounded-full bg-[#000000] border border-white/40 hover:scale-125 transition-transform" title="OLED Black"></button>
+          <button onclick="selectSceneBg('#0d0b1a')" class="w-4 h-4 rounded-full bg-[#0d0b1a] border border-purple-400 hover:scale-125 transition-transform" title="Cyber Violet"></button>
+          <button onclick="selectSceneBg('#1e293b')" class="w-4 h-4 rounded-full bg-[#1e293b] border border-slate-400 hover:scale-125 transition-transform" title="Slate Charcoal"></button>
+          <button onclick="selectSceneBg('#f1f5f9')" class="w-4 h-4 rounded-full bg-[#f1f5f9] border border-slate-300 hover:scale-125 transition-transform" title="Minimalist Light"></button>
+          <input type="color" id="quick-bg-picker" value="#0b0f19" onchange="selectSceneBg(this.value)" class="w-5 h-5 rounded-full cursor-pointer bg-transparent border-0 p-0 ml-1" title="Custom 3D Scene Background Color"/>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-xl bg-purple-500/10 text-purple-400 font-extrabold border border-purple-500/20 backdrop-blur-md hidden xl:flex items-center gap-1.5 shadow-md">
+          <span class="material-symbols-outlined text-xs">cable</span>
+          <span>INTERFACES: 2x NVMe PCIe 4.0 • 1x SATA III • 2x DDR5</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-sky-500/10 text-sky-400 font-extrabold border border-sky-500/20 backdrop-blur-md flex items-center gap-1.5 shadow-md">
+          <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+          <span id="stage-badge-ram">RAM: 17.2 / 32 GB (54%)</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-400 font-extrabold border border-emerald-500/20 backdrop-blur-md flex items-center gap-1.5 shadow-md">
+          <span id="stage-badge-storage">STORAGE: 3.25 / 5.0 TB (65%)</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-amber-500/10 text-amber-400 font-extrabold border border-amber-500/20 backdrop-blur-md flex items-center gap-1.5 shadow-md">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="stage-badge-power">POWER: 25.3 W</span>
+        </div>
+      </div>
+
+      <!-- Critical Warning / Alert Ribbon Banner (Dynamically shown on alert) -->
+      <div id="alert-banner" class="hidden absolute top-20 left-4 right-4 z-20 transition-all duration-300">
+        <div class="p-3 rounded-2xl bg-red-600/90 text-white font-mono text-xs backdrop-blur-xl border border-red-400 shadow-2xl flex items-center justify-between gap-3 animate-pulse">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-lg">warning</span>
+            <span id="alert-banner-text" class="font-bold">CRITICAL WARNING: High Temperature Detected on NVMe Drive 1 (78°C) — Thermal Throttling Active!</span>
+          </div>
+          <button onclick="dismissAlertBanner()" class="px-2.5 py-1 rounded-lg bg-black/30 hover:bg-black/50 font-bold text-[10px]">
+            Acknowledge
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Floating Telemetry & Component HUD -->
+      <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-20 pointer-events-none">
+        <div class="glass-card rounded-2xl p-3 sm:p-3.5 border border-white/50 dark:border-slate-700 bg-white/80 dark:bg-slate-900/90 backdrop-blur-xl shadow-2xl flex flex-wrap items-center justify-between gap-3 pointer-events-auto">
+          
+          <!-- Selected 3D Component Inspection Display -->
+          <div class="flex items-center gap-3">
+            <div id="hud-comp-avatar" class="w-11 h-11 rounded-xl bg-gradient-to-tr from-sky-600 to-indigo-600 text-white flex items-center justify-center font-mono font-black text-lg shadow-lg shadow-sky-600/30 transition-transform duration-100 flex-shrink-0">
+              <span id="hud-comp-icon">💾</span>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-bold font-mono text-slate-500 dark:text-slate-400 uppercase tracking-widest">Active Component:</span>
+                <span id="hud-comp-interface" class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[9px] font-black border border-emerald-500/25">
+                  NVMe 2.0 (PCIe 4.0 x4)
+                </span>
+                <span id="hud-comp-channel" class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono text-[9px] font-black border border-sky-500/25">
+                  Direct CPU Bus
+                </span>
+                <span id="hud-comp-power" class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-mono text-[9px] font-black border border-amber-500/25">
+                  ⚡ 6.8 W
+                </span>
+                <span id="hud-comp-latency" class="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 font-mono text-[9px] font-black border border-purple-500/25">
+                  ⏱️ 0.022 ms
+                </span>
+              </div>
+              <div class="text-xs font-black text-slate-900 dark:text-white font-mono flex flex-wrap items-center gap-2 mt-0.5">
+                <span id="hud-comp-name">Samsung 990 PRO NVMe M.2 SSD (2000 GB @ 7,450 MB/s)</span>
+                <span id="hud-comp-lifespan" class="text-[10px] text-emerald-500 font-extrabold">
+                  ● 142/1200 TBW (99% Life • 8.6 Yrs Rem)
+                </span>
+                <button id="hud-btn-smart" onclick="inspectSmartAttributes(3)" class="px-2 py-0.5 rounded-md bg-red-600 hover:bg-red-700 text-white text-[10px] font-extrabold shadow-sm transition-all flex items-center gap-1">
+                  <span class="material-symbols-outlined text-xs">assessment</span> Inspect S.M.A.R.T.
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Transfer Rates Indicators -->
+          <div class="flex items-center gap-3 sm:gap-4 font-mono text-right text-xs">
+            <div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">RAM Bandwidth</div>
+              <div id="hud-ram-speed" class="text-sm sm:text-base font-black text-sky-600 dark:text-sky-400">58.4 GB/s</div>
+            </div>
+            <div class="border-l border-slate-200 dark:border-slate-800 pl-3 sm:pl-4">
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">Storage I/O Speed</div>
+              <div id="hud-storage-speed" class="text-sm sm:text-base font-black text-emerald-600 dark:text-emerald-400">1,850 MB/s</div>
+            </div>
+            <div class="border-l border-slate-200 dark:border-slate-800 pl-3 sm:pl-4">
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">Subsystem Power</div>
+              <div id="hud-total-power" class="text-sm sm:text-base font-black text-amber-500">25.3 W</div>
+            </div>
+            <div class="border-l border-slate-200 dark:border-slate-800 pl-3 sm:pl-4 hidden md:block">
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">Max Temperature</div>
+              <div id="hud-max-temp" class="text-sm sm:text-base font-black text-emerald-500">48°C (Normal)</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- BOTTOM HALF: HORIZONTALLY ALIGNED DIAGNOSTIC DOCK & HARDWARE LIST   -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-xl border border-white/60 dark:border-slate-800 space-y-4">
+      
+      <!-- Horizontal Navigation Tabs Bar -->
+      <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-3 flex-wrap gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 font-mono text-xs">
+          <!-- Tab 1: Hardware Inventory -->
+          <button onclick="switchDockTab('hardware')" id="tab-btn-hardware" class="tab-btn tab-nav-active px-4 py-2 rounded-xl font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">format_list_numbered</span> Hardware Inventory (5)
+          </button>
+          <!-- Tab 2: Transfer Rates Graphs -->
+          <button onclick="switchDockTab('graphs')" id="tab-btn-graphs" class="tab-btn px-4 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/60 font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">show_chart</span> Live Transfer Rates (Graphs)
+          </button>
+          <!-- Tab 3: S.M.A.R.T. & Lifespan Diagnostics -->
+          <button onclick="switchDockTab('thermal')" id="tab-btn-thermal" class="tab-btn px-4 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/60 font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">assessment</span> S.M.A.R.T. &amp; Lifespan Diagnostics
+          </button>
+          <!-- Tab 4: Warnings & Alerts System -->
+          <button onclick="switchDockTab('alerts')" id="tab-btn-alerts" class="tab-btn px-4 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/60 font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">notification_important</span> Warnings &amp; Alert System
+          </button>
+          <!-- Tab 5: Studio Backdrop -->
+          <button onclick="switchDockTab('backdrop')" id="tab-btn-backdrop" class="tab-btn px-4 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/60 font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">format_paint</span> Studio Backdrop
+          </button>
+        </div>
+
+        <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden sm:block">
+          Click any device card below to zoom in 3D above ↑
+        </div>
+      </div>
+
+      <!-- Tab Content Panels -->
+      <div class="min-h-[180px] font-mono text-xs">
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 1: ORDERED INVENTORY & COMPARATIVE TELEMETRY MATRIX     -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-hardware" class="dock-panel space-y-4">
+          
+          <!-- Top Subsystem Summary Bar -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 text-xs">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span class="font-black text-slate-900 dark:text-white uppercase tracking-wider text-[11px]">Hardware Subsystem Telemetry:</span>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold border border-emerald-500/25">
+                2x NVMe PCIe 4.0 x4 (64 Gbps)
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 font-mono text-[10px] font-bold border border-amber-500/25">
+                1x SATA III 6.0 Gb/s AHCI
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 font-mono text-[10px] font-bold border border-sky-500/25">
+                Dual-Channel DDR5-6000 (128-Bit)
+              </span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-mono text-slate-500 dark:text-slate-400 flex-shrink-0">
+              <span>Subsystem Power: <strong class="text-amber-500 font-black">25.3 W</strong></span>
+              <span>•</span>
+              <span class="text-emerald-600 dark:text-emerald-400 font-bold">● All 5 Devices Passing S.M.A.R.T.</span>
+            </div>
+          </div>
+
+          <!-- Controls: Interface Filter Chips + View Mode Switcher -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 font-mono text-xs">
+            <!-- Left: Filter Chips -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+              <span class="text-[10px] uppercase font-bold text-slate-400 mr-1">Filter Interface:</span>
+              <button onclick="filterHardwareList('all')" id="filter-btn-all" class="hw-filter-btn px-3 py-1 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-extrabold text-[11px] transition-all shadow-sm">
+                All Hardware (5)
+              </button>
+              <button onclick="filterHardwareList('nvme')" id="filter-btn-nvme" class="hw-filter-btn px-3 py-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 hover:bg-emerald-500/20 text-slate-700 dark:text-slate-300 hover:text-emerald-500 font-bold text-[11px] transition-all flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> NVMe SSDs (2)
+              </button>
+              <button onclick="filterHardwareList('sata')" id="filter-btn-sata" class="hw-filter-btn px-3 py-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 hover:bg-amber-500/20 text-slate-700 dark:text-slate-300 hover:text-amber-500 font-bold text-[11px] transition-all flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> SATA Drive (1)
+              </button>
+              <button onclick="filterHardwareList('ram')" id="filter-btn-ram" class="hw-filter-btn px-3 py-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 hover:bg-sky-500/20 text-slate-700 dark:text-slate-300 hover:text-sky-500 font-bold text-[11px] transition-all flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span> RAM Channels (2)
+              </button>
+            </div>
+
+            <!-- Right: View Mode Toggle -->
+            <div class="flex items-center gap-1 self-end sm:self-auto p-1 rounded-xl bg-slate-200/80 dark:bg-slate-800/80 border border-slate-300/60 dark:border-slate-700/60">
+              <button onclick="setInventoryViewMode('matrix')" id="btn-view-matrix" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold text-[11px] shadow-sm flex items-center gap-1 transition-all" title="Comparative Telemetry Matrix">
+                <span class="material-symbols-outlined text-xs">table_chart</span> Matrix View
+              </button>
+              <button onclick="setInventoryViewMode('cards')" id="btn-view-cards" class="px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 font-bold text-[11px] flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-all" title="Expanded Hardware Cards">
+                <span class="material-symbols-outlined text-xs">view_agenda</span> Cards View
+              </button>
+            </div>
+          </div>
+
+          <!-- ═════════════════════════════════════════════════════════════ -->
+          <!-- VIEW MODE A: COMPARATIVE TELEMETRY MATRIX (Default View)      -->
+          <!-- ═════════════════════════════════════════════════════════════ -->
+          <div id="inventory-matrix-view" class="space-y-2">
+            <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden bg-slate-950/40 shadow-inner">
+              <div class="overflow-x-auto custom-scrollbar">
+                <table class="w-full text-left font-mono text-xs border-collapse">
+                  <thead class="bg-slate-200/90 dark:bg-slate-900/90 text-[10px] uppercase text-slate-500 dark:text-slate-400 border-b border-slate-300 dark:border-slate-800 sticky top-0 backdrop-blur-md">
+                    <tr>
+                      <th class="py-3 px-3.5">Device &amp; Role</th>
+                      <th class="py-3 px-3">Specific Interface Type</th>
+                      <th class="py-3 px-3">RAM Channel / Bus Config</th>
+                      <th class="py-3 px-3">Power (Watts)</th>
+                      <th class="py-3 px-3">Read / Write Latency</th>
+                      <th class="py-3 px-3">Lifespan &amp; Endurance</th>
+                      <th class="py-3 px-3 text-right">S.M.A.R.T. Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="matrix-table-body" class="divide-y divide-slate-200/60 dark:divide-slate-800/70 text-[11px]">
+                    
+                    <!-- Row 1: Corsair DDR5 DIMM_A2 -->
+                    <tr id="matrix-row-1" onclick="focusComponentIn3D(1)" class="matrix-row hw-item-row hover:bg-sky-500/10 transition-colors cursor-pointer" data-category="ram">
+                      <td class="py-3 px-3.5">
+                        <div class="flex items-center gap-2.5">
+                          <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-400 font-black flex items-center justify-center text-xs flex-shrink-0">1</span>
+                          <div>
+                            <div class="font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                              <span>Corsair Vengeance RGB</span>
+                              <span class="text-[9px] px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-500 font-bold">16 GB</span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 font-normal">DIMM_A2 • DDR5-6000 XMP 3.0</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-500/25 block w-fit">
+                          DDR5 288-Pin UDIMM
+                        </span>
+                        <span class="text-[10px] text-slate-400 block mt-0.5">6400 MT/s Physical Bus</span>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-bold text-slate-800 dark:text-slate-200">Dual-Channel Mode (A2)</div>
+                        <div class="text-[10px] text-slate-400">128-bit Interleaved (2x 32-bit subch)</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-black text-amber-500 flex items-center gap-1">
+                          <span>⚡ 4.6 W</span>
+                          <span class="text-[10px] text-slate-400 font-normal">Active</span>
+                        </div>
+                        <div class="w-20 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mt-1 overflow-hidden">
+                          <div class="h-full bg-amber-500" style="width: 74%;"></div>
+                        </div>
+                        <div class="text-[9px] text-slate-400 mt-0.5">0.8W Idle • 1.35V VDD</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-bold text-purple-400">⏱️ 58.2 ns Access</div>
+                        <div class="text-[10px] text-slate-400">CL30-36-36-76 (54.6 ns W)</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="text-emerald-500 font-bold">🛡️ 10+ Yrs Projected</div>
+                        <div class="text-[10px] text-slate-400">ODECC 0 Errors • 100% Reserve</div>
+                      </td>
+                      <td class="py-3 px-3 text-right">
+                        <div class="flex items-center justify-end gap-1.5">
+                          <span class="px-2 py-0.5 rounded-full text-[9px] font-black border bg-emerald-500/15 text-emerald-500 border-emerald-500/25">
+                            ● 100% OK
+                          </span>
+                          <button onclick="event.stopPropagation(); inspectSmartAttributes(1)" class="px-2 py-0.5 rounded-md bg-sky-500/20 hover:bg-sky-500 hover:text-white text-sky-400 text-[10px] font-extrabold transition-all" title="Inspect S.M.A.R.T. Registers">
+                            SPD Log
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Row 2: Corsair DDR5 DIMM_B2 -->
+                    <tr id="matrix-row-2" onclick="focusComponentIn3D(2)" class="matrix-row hw-item-row hover:bg-sky-500/10 transition-colors cursor-pointer" data-category="ram">
+                      <td class="py-3 px-3.5">
+                        <div class="flex items-center gap-2.5">
+                          <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-400 font-black flex items-center justify-center text-xs flex-shrink-0">2</span>
+                          <div>
+                            <div class="font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                              <span>Corsair Vengeance RGB</span>
+                              <span class="text-[9px] px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-500 font-bold">16 GB</span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 font-normal">DIMM_B2 • DDR5-6000 XMP 3.0</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-500/25 block w-fit">
+                          DDR5 288-Pin UDIMM
+                        </span>
+                        <span class="text-[10px] text-slate-400 block mt-0.5">6400 MT/s Physical Bus</span>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-bold text-slate-800 dark:text-slate-200">Dual-Channel Mode (B2)</div>
+                        <div class="text-[10px] text-slate-400">128-bit Interleaved (2x 32-bit subch)</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-black text-amber-500 flex items-center gap-1">
+                          <span>⚡ 4.8 W</span>
+                          <span class="text-[10px] text-slate-400 font-normal">Active</span>
+                        </div>
+                        <div class="w-20 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mt-1 overflow-hidden">
+                          <div class="h-full bg-amber-500" style="width: 77%;"></div>
+                        </div>
+                        <div class="text-[9px] text-slate-400 mt-0.5">0.8W Idle • 1.35V VDD</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-bold text-purple-400">⏱️ 58.2 ns Access</div>
+                        <div class="text-[10px] text-slate-400">CL30-36-36-76 (54.6 ns W)</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="text-emerald-500 font-bold">🛡️ 10+ Yrs Projected</div>
+                        <div class="text-[10px] text-slate-400">ODECC 0 Errors • 100% Reserve</div>
+                      </td>
+                      <td class="py-3 px-3 text-right">
+                        <div class="flex items-center justify-end gap-1.5">
+                          <span class="px-2 py-0.5 rounded-full text-[9px] font-black border bg-emerald-500/15 text-emerald-500 border-emerald-500/25">
+                            ● 100% OK
+                          </span>
+                          <button onclick="event.stopPropagation(); inspectSmartAttributes(2)" class="px-2 py-0.5 rounded-md bg-sky-500/20 hover:bg-sky-500 hover:text-white text-sky-400 text-[10px] font-extrabold transition-all" title="Inspect S.M.A.R.T. Registers">
+                            SPD Log
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Row 3: Samsung 990 PRO NVMe SSD -->
+                    <tr id="matrix-row-3" onclick="focusComponentIn3D(3)" class="matrix-row hw-item-row hover:bg-emerald-500/10 transition-colors cursor-pointer bg-emerald-500/5" data-category="nvme">
+                      <td class="py-3 px-3.5">
+                        <div class="flex items-center gap-2.5">
+                          <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 font-black flex items-center justify-center text-xs flex-shrink-0">3</span>
+                          <div>
+                            <div class="font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                              <span>Samsung 990 PRO</span>
+                              <span class="text-[9px] px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-500 font-bold">BOOT C:</span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 font-normal">2000 GB • 7,450 MB/s M.2 2280</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/25 block w-fit">
+                          NVMe 2.0 (PCIe 4.0 x4)
+                        </span>
+                        <span class="text-[10px] text-emerald-500 block mt-0.5">64.0 Gbps (16.0 GT/s Duplex)</span>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-bold text-slate-800 dark:text-slate-200">Direct CPU PCIe 4.0 x4</div>
+                        <div class="text-[10px] text-slate-400">Dedicated Root Complex Link</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-black text-amber-500 flex items-center gap-1">
+                          <span>⚡ 6.8 W</span>
+                          <span class="text-[10px] text-slate-400 font-normal">Active</span>
+                        </div>
+                        <div class="w-20 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mt-1 overflow-hidden">
+                          <div class="h-full bg-amber-500" style="width: 80%;"></div>
+                        </div>
+                        <div class="text-[9px] text-slate-400 mt-0.5">0.05W Idle • 3.3V Rail</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-bold text-purple-400">⏱️ 0.022 ms R / 0.016 ms W</div>
+                        <div class="text-[10px] text-slate-400">22 µs / 16 µs 4K QD1 Random</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="text-emerald-500 font-bold">🛡️ 142 / 1200 TBW (11.8%)</div>
+                        <div class="text-[10px] text-slate-400">99% Wear Life • ~8.6 Yrs Rem</div>
+                      </td>
+                      <td class="py-3 px-3 text-right">
+                        <div class="flex items-center justify-end gap-1.5">
+                          <span class="px-2 py-0.5 rounded-full text-[9px] font-black border bg-emerald-500/15 text-emerald-500 border-emerald-500/25">
+                            ● 99% GOOD
+                          </span>
+                          <button onclick="event.stopPropagation(); inspectSmartAttributes(3)" class="px-2 py-0.5 rounded-md bg-emerald-500/20 hover:bg-emerald-500 hover:text-white text-emerald-400 text-[10px] font-extrabold transition-all" title="Inspect S.M.A.R.T. Registers">
+                            S.M.A.R.T.
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Row 4: Western Digital Black SN850X NVMe SSD -->
+                    <tr id="matrix-row-4" onclick="focusComponentIn3D(4)" class="matrix-row hw-item-row hover:bg-emerald-500/10 transition-colors cursor-pointer" data-category="nvme">
+                      <td class="py-3 px-3.5">
+                        <div class="flex items-center gap-2.5">
+                          <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 font-black flex items-center justify-center text-xs flex-shrink-0">4</span>
+                          <div>
+                            <div class="font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                              <span>WD Black SN850X</span>
+                              <span class="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-500 font-bold">GAMES D:</span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 font-normal">1000 GB • 7,300 MB/s M.2 2280</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/25 block w-fit">
+                          NVMe 1.4 (PCIe 4.0 x4)
+                        </span>
+                        <span class="text-[10px] text-emerald-500 block mt-0.5">64.0 Gbps (16.0 GT/s Duplex)</span>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-bold text-slate-800 dark:text-slate-200">Chipset PCH PCIe 4.0 x4</div>
+                        <div class="text-[10px] text-slate-400">High-Speed I/O Port 2 Link</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-black text-amber-500 flex items-center gap-1">
+                          <span>⚡ 5.9 W</span>
+                          <span class="text-[10px] text-slate-400 font-normal">Active</span>
+                        </div>
+                        <div class="w-20 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mt-1 overflow-hidden">
+                          <div class="h-full bg-amber-500" style="width: 75%;"></div>
+                        </div>
+                        <div class="text-[9px] text-slate-400 mt-0.5">0.07W Idle • 3.3V Rail</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-bold text-purple-400">⏱️ 0.025 ms R / 0.019 ms W</div>
+                        <div class="text-[10px] text-slate-400">25 µs / 19 µs 4K QD1 Random</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="text-emerald-500 font-bold">🛡️ 86 / 600 TBW (14.3%)</div>
+                        <div class="text-[10px] text-slate-400">98% Wear Life • ~6.8 Yrs Rem</div>
+                      </td>
+                      <td class="py-3 px-3 text-right">
+                        <div class="flex items-center justify-end gap-1.5">
+                          <span class="px-2 py-0.5 rounded-full text-[9px] font-black border bg-emerald-500/15 text-emerald-500 border-emerald-500/25">
+                            ● 98% GOOD
+                          </span>
+                          <button onclick="event.stopPropagation(); inspectSmartAttributes(4)" class="px-2 py-0.5 rounded-md bg-emerald-500/20 hover:bg-emerald-500 hover:text-white text-emerald-400 text-[10px] font-extrabold transition-all" title="Inspect S.M.A.R.T. Registers">
+                            S.M.A.R.T.
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Row 5: Crucial MX500 SATA III SSD -->
+                    <tr id="matrix-row-5" onclick="focusComponentIn3D(5)" class="matrix-row hw-item-row hover:bg-amber-500/10 transition-colors cursor-pointer" data-category="sata">
+                      <td class="py-3 px-3.5">
+                        <div class="flex items-center gap-2.5">
+                          <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 font-black flex items-center justify-center text-xs flex-shrink-0">5</span>
+                          <div>
+                            <div class="font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                              <span>Crucial MX500</span>
+                              <span class="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-500 font-bold">ARCHIVE E:</span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 font-normal">2000 GB • 560 MB/s 2.5" 7mm</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 font-bold border border-amber-500/25 block w-fit">
+                          SATA III 6.0 Gb/s (AHCI)
+                        </span>
+                        <span class="text-[10px] text-amber-500 block mt-0.5">600 MB/s Serial ATA Cap</span>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-bold text-slate-800 dark:text-slate-200">Intel PCH SATA Host Port 0</div>
+                        <div class="text-[10px] text-slate-400">Legacy Serial ATA (NCQ Depth 32)</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-black text-amber-500 flex items-center gap-1">
+                          <span>⚡ 3.2 W</span>
+                          <span class="text-[10px] text-slate-400 font-normal">Active</span>
+                        </div>
+                        <div class="w-20 h-1 rounded-full bg-slate-300 dark:bg-slate-700 mt-1 overflow-hidden">
+                          <div class="h-full bg-amber-500" style="width: 71%;"></div>
+                        </div>
+                        <div class="text-[9px] text-slate-400 mt-0.5">0.10W Idle • 5.0V VCC</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="font-bold text-purple-400">⏱️ 0.065 ms R / 0.085 ms W</div>
+                        <div class="text-[10px] text-slate-400">65 µs / 85 µs NCQ Latency</div>
+                      </td>
+                      <td class="py-3 px-3">
+                        <div class="text-emerald-500 font-bold">🛡️ 310 / 700 TBW (44.3%)</div>
+                        <div class="text-[10px] text-slate-400">96% Wear Life • ~5.2 Yrs Rem</div>
+                      </td>
+                      <td class="py-3 px-3 text-right">
+                        <div class="flex items-center justify-end gap-1.5">
+                          <span class="px-2 py-0.5 rounded-full text-[9px] font-black border bg-emerald-500/15 text-emerald-500 border-emerald-500/25">
+                            ● 96% GOOD
+                          </span>
+                          <button onclick="event.stopPropagation(); inspectSmartAttributes(5)" class="px-2 py-0.5 rounded-md bg-amber-500/20 hover:bg-amber-500 hover:text-white text-amber-400 text-[10px] font-extrabold transition-all" title="Inspect S.M.A.R.T. Registers">
+                            S.M.A.R.T.
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═════════════════════════════════════════════════════════════ -->
+          <!-- VIEW MODE B: DETAILED EXPANDED HARDWARE CARDS                 -->
+          <!-- ═════════════════════════════════════════════════════════════ -->
+          <div id="inventory-cards-view" class="space-y-3 hidden">
+            
+            <!-- Hardware Item 1: RAM Stick 1 -->
+            <div id="hw-card-1" onclick="focusComponentIn3D(1)" class="hw-item-card p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:border-sky-500 cursor-pointer transition-all space-y-3" data-category="ram">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-400 font-black flex items-center justify-center text-sm border border-sky-500/30 flex-shrink-0 mt-0.5 sm:mt-0">
+                    1.
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-sm font-black text-slate-900 dark:text-white">Corsair Vengeance RGB DDR5</span>
+                      <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-[10px] font-black border border-indigo-500/25">RAM CHANNEL: DUAL-CHANNEL A2 (128-BIT)</span>
+                      <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-black border border-sky-500/25">DDR5 UDIMM 288-PIN</span>
+                      <span class="text-xs text-emerald-500 font-bold">● HEALTHY (100%)</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                      <span><strong>Manufacturer:</strong> Corsair</span>
+                      <span><strong>Serial Number:</strong> <code class="text-sky-600 dark:text-sky-300 font-bold">CMH32GX5M2B6000C30</code></span>
+                      <span><strong>Part Number:</strong> CMH32GX5M2B6000C30K</span>
+                      <span><strong>Slot:</strong> DIMM_A2 (Channel A, Subchannel 0/1)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 text-right flex-shrink-0 self-end lg:self-center font-mono">
+                  <div>
+                    <div class="text-[10px] uppercase text-slate-400">Capacity</div>
+                    <div class="text-sm font-black text-slate-900 dark:text-white">16 GB</div>
+                  </div>
+                  <div class="border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-[10px] uppercase text-slate-400">Operating Speed</div>
+                    <div class="text-sm font-black text-sky-500">6000 MHz</div>
+                  </div>
+                  <div class="border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-[10px] uppercase text-slate-400">Temperature</div>
+                    <div class="text-sm font-black text-emerald-500">41°C</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detailed Technical Telemetry Grid (6 Tiles) -->
+              <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]">
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Interface &amp; Bus</span>
+                  <span class="font-bold text-indigo-400">DDR5 288-Pin UDIMM</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">6400 MT/s Physical Bus</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">RAM Channel Config</span>
+                  <span class="font-bold text-slate-800 dark:text-slate-200">Dual-Channel A2</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">2x 32-bit subch, 128-bit bus</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Power Consumption</span>
+                  <span class="font-bold text-amber-500">⚡ 4.6 W Active</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">0.8W Idle • 1.35V VDD</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Access Latency</span>
+                  <span class="font-bold text-purple-400">⏱️ 58.2 ns Access</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">CL30-36-36-76 (54.6 ns W)</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Lifespan &amp; Health</span>
+                  <span class="font-bold text-emerald-500">🛡️ 10+ Yrs Projected</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">ODECC Active • 0 Bit-Flips</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold block">S.M.A.R.T. Registers</span>
+                    <span class="font-bold text-emerald-500 text-[10px]">● 100% Passed (10/10)</span>
+                  </div>
+                  <button onclick="event.stopPropagation(); inspectSmartAttributes(1)" class="w-full mt-1 px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-400 hover:bg-sky-500 hover:text-white transition-all text-[10px] font-extrabold text-center">
+                    SPD Telemetry
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hardware Item 2: RAM Stick 2 -->
+            <div id="hw-card-2" onclick="focusComponentIn3D(2)" class="hw-item-card p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:border-sky-500 cursor-pointer transition-all space-y-3" data-category="ram">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-400 font-black flex items-center justify-center text-sm border border-sky-500/30 flex-shrink-0 mt-0.5 sm:mt-0">
+                    2.
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-sm font-black text-slate-900 dark:text-white">Corsair Vengeance RGB DDR5</span>
+                      <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-[10px] font-black border border-indigo-500/25">RAM CHANNEL: DUAL-CHANNEL B2 (128-BIT)</span>
+                      <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-black border border-sky-500/25">DDR5 UDIMM 288-PIN</span>
+                      <span class="text-xs text-emerald-500 font-bold">● HEALTHY (100%)</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                      <span><strong>Manufacturer:</strong> Corsair</span>
+                      <span><strong>Serial Number:</strong> <code class="text-sky-600 dark:text-sky-300 font-bold">CMH32GX5M2B6000C31</code></span>
+                      <span><strong>Part Number:</strong> CMH32GX5M2B6000C30K</span>
+                      <span><strong>Slot:</strong> DIMM_B2 (Channel B, Subchannel 0/1)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 text-right flex-shrink-0 self-end lg:self-center font-mono">
+                  <div>
+                    <div class="text-[10px] uppercase text-slate-400">Capacity</div>
+                    <div class="text-sm font-black text-slate-900 dark:text-white">16 GB</div>
+                  </div>
+                  <div class="border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-[10px] uppercase text-slate-400">Operating Speed</div>
+                    <div class="text-sm font-black text-sky-500">6000 MHz</div>
+                  </div>
+                  <div class="border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-[10px] uppercase text-slate-400">Temperature</div>
+                    <div class="text-sm font-black text-emerald-500">43°C</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detailed Technical Telemetry Grid (6 Tiles) -->
+              <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]">
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Interface &amp; Bus</span>
+                  <span class="font-bold text-indigo-400">DDR5 288-Pin UDIMM</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">6400 MT/s Physical Bus</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">RAM Channel Config</span>
+                  <span class="font-bold text-slate-800 dark:text-slate-200">Dual-Channel B2</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">2x 32-bit subch, 128-bit bus</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Power Consumption</span>
+                  <span class="font-bold text-amber-500">⚡ 4.8 W Active</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">0.8W Idle • 1.35V VDD</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Access Latency</span>
+                  <span class="font-bold text-purple-400">⏱️ 58.2 ns Access</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">CL30-36-36-76 (54.6 ns W)</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Lifespan &amp; Health</span>
+                  <span class="font-bold text-emerald-500">🛡️ 10+ Yrs Projected</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">ODECC Active • 0 Bit-Flips</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold block">S.M.A.R.T. Registers</span>
+                    <span class="font-bold text-emerald-500 text-[10px]">● 100% Passed (10/10)</span>
+                  </div>
+                  <button onclick="event.stopPropagation(); inspectSmartAttributes(2)" class="w-full mt-1 px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-400 hover:bg-sky-500 hover:text-white transition-all text-[10px] font-extrabold text-center">
+                    SPD Telemetry
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hardware Item 3: NVMe Drive 1 -->
+            <div id="hw-card-3" onclick="focusComponentIn3D(3)" class="hw-item-card p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:border-emerald-500 cursor-pointer transition-all space-y-3" data-category="nvme">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 font-black flex items-center justify-center text-sm border border-emerald-500/30 flex-shrink-0 mt-0.5 sm:mt-0">
+                    3.
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-sm font-black text-slate-900 dark:text-white">Samsung 990 PRO NVMe M.2 SSD</span>
+                      <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-black border border-emerald-500/25">INTERFACE: NVMe 2.0 (PCIe 4.0 x4)</span>
+                      <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-black border border-sky-500/25">BOOT DRIVE (C:)</span>
+                      <span class="text-xs text-emerald-500 font-bold">● S.M.A.R.T. 99% GOOD</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                      <span><strong>Manufacturer:</strong> Samsung Electronics</span>
+                      <span><strong>Serial Number:</strong> <code class="text-emerald-600 dark:text-emerald-300 font-bold">S64ENF0W129845X</code></span>
+                      <span><strong>Part Number:</strong> MZ-V9P2T0B/AM</span>
+                      <span><strong>Form Factor:</strong> M.2 2280 PCIe Gen 4x4 (64 Gbps)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 text-right flex-shrink-0 self-end lg:self-center font-mono">
+                  <div>
+                    <div class="text-[10px] uppercase text-slate-400">Capacity</div>
+                    <div class="text-sm font-black text-slate-900 dark:text-white">2000 GB (2.0 TB)</div>
+                  </div>
+                  <div class="border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-[10px] uppercase text-slate-400">Peak Sequential</div>
+                    <div class="text-sm font-black text-emerald-500">7450 MB/s (16.0 GT/s)</div>
+                  </div>
+                  <div class="border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-[10px] uppercase text-slate-400">Temperature</div>
+                    <div class="text-sm font-black text-emerald-500">48°C</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detailed Technical Telemetry Grid (6 Tiles) -->
+              <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]">
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Interface &amp; Protocol</span>
+                  <span class="font-bold text-emerald-500">NVMe 2.0 (PCIe 4.0 x4)</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">64.0 Gbps (16.0 GT/s)</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Channel &amp; Routing</span>
+                  <span class="font-bold text-slate-800 dark:text-slate-200">Direct CPU PCIe Lanes</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">Dedicated x4 Controller Bus</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Power Consumption</span>
+                  <span class="font-bold text-amber-500">⚡ 6.8 W Active</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">0.05W Idle • 3.3V Rail</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Read / Write Latency</span>
+                  <span class="font-bold text-purple-400">⏱️ 0.022 ms R / 0.016 ms W</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">22 µs / 16 µs (4K QD1)</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Lifespan &amp; TBW</span>
+                  <span class="font-bold text-emerald-500">🛡️ 142 / 1200 TBW</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">99% Life • ~8.6 Yrs Rem</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold block">S.M.A.R.T. Registers</span>
+                    <span class="font-bold text-emerald-500 text-[10px]">● NVMe Log Page 0x02</span>
+                  </div>
+                  <button onclick="event.stopPropagation(); inspectSmartAttributes(3)" class="w-full mt-1 px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-white transition-all text-[10px] font-extrabold text-center">
+                    S.M.A.R.T. Log
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hardware Item 4: NVMe Drive 2 -->
+            <div id="hw-card-4" onclick="focusComponentIn3D(4)" class="hw-item-card p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:border-emerald-500 cursor-pointer transition-all space-y-3" data-category="nvme">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 font-black flex items-center justify-center text-sm border border-emerald-500/30 flex-shrink-0 mt-0.5 sm:mt-0">
+                    4.
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-sm font-black text-slate-900 dark:text-white">Western Digital Black SN850X</span>
+                      <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-black border border-emerald-500/25">INTERFACE: NVMe 1.4 (PCIe 4.0 x4)</span>
+                      <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-black border border-emerald-500/25">GAME STORAGE (D:)</span>
+                      <span class="text-xs text-emerald-500 font-bold">● S.M.A.R.T. 98% GOOD</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                      <span><strong>Manufacturer:</strong> Western Digital</span>
+                      <span><strong>Serial Number:</strong> <code class="text-emerald-600 dark:text-emerald-300 font-bold">WDC-WDS100T2X0E-00</code></span>
+                      <span><strong>Part Number:</strong> WDS100T2X0E</span>
+                      <span><strong>Form Factor:</strong> M.2 2280 PCIe Gen 4x4 (64 Gbps)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 text-right flex-shrink-0 self-end lg:self-center font-mono">
+                  <div>
+                    <div class="text-[10px] uppercase text-slate-400">Capacity</div>
+                    <div class="text-sm font-black text-slate-900 dark:text-white">1000 GB (1.0 TB)</div>
+                  </div>
+                  <div class="border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-[10px] uppercase text-slate-400">Peak Sequential</div>
+                    <div class="text-sm font-black text-emerald-500">7300 MB/s (16.0 GT/s)</div>
+                  </div>
+                  <div class="border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-[10px] uppercase text-slate-400">Temperature</div>
+                    <div class="text-sm font-black text-amber-500">52°C</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detailed Technical Telemetry Grid (6 Tiles) -->
+              <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]">
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Interface &amp; Protocol</span>
+                  <span class="font-bold text-emerald-500">NVMe 1.4 (PCIe 4.0 x4)</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">64.0 Gbps (16.0 GT/s)</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Channel &amp; Routing</span>
+                  <span class="font-bold text-slate-800 dark:text-slate-200">Chipset PCH PCIe Lanes</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">PCH High-Speed I/O Port 2</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Power Consumption</span>
+                  <span class="font-bold text-amber-500">⚡ 5.9 W Active</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">0.07W Idle • 3.3V Rail</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Read / Write Latency</span>
+                  <span class="font-bold text-purple-400">⏱️ 0.025 ms R / 0.019 ms W</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">25 µs / 19 µs (4K QD1)</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Lifespan &amp; TBW</span>
+                  <span class="font-bold text-emerald-500">🛡️ 86 / 600 TBW</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">98% Life • ~6.8 Yrs Rem</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold block">S.M.A.R.T. Registers</span>
+                    <span class="font-bold text-emerald-500 text-[10px]">● NVMe Log Page 0x02</span>
+                  </div>
+                  <button onclick="event.stopPropagation(); inspectSmartAttributes(4)" class="w-full mt-1 px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-white transition-all text-[10px] font-extrabold text-center">
+                    S.M.A.R.T. Log
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hardware Item 5: SATA Drive -->
+            <div id="hw-card-5" onclick="focusComponentIn3D(5)" class="hw-item-card p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:border-amber-500 cursor-pointer transition-all space-y-3" data-category="sata">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3">
+                  <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 font-black flex items-center justify-center text-sm border border-amber-500/30 flex-shrink-0 mt-0.5 sm:mt-0">
+                    5.
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-sm font-black text-slate-900 dark:text-white">Crucial MX500 SATA III SSD</span>
+                      <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-black border border-amber-500/25">INTERFACE: SATA III 6.0 Gb/s (AHCI)</span>
+                      <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-black border border-amber-500/25">ARCHIVE (E:)</span>
+                      <span class="text-xs text-emerald-500 font-bold">● HEALTHY (96% Good)</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                      <span><strong>Manufacturer:</strong> Crucial / Micron Technology</span>
+                      <span><strong>Serial Number:</strong> <code class="text-amber-600 dark:text-amber-300 font-bold">CT2000MX500SSD1</code></span>
+                      <span><strong>Part Number:</strong> CT2000MX500SSD1-A</span>
+                      <span><strong>Form Factor:</strong> 2.5" 7mm SATA III (AHCI Mode)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 text-right flex-shrink-0 self-end lg:self-center font-mono">
+                  <div>
+                    <div class="text-[10px] uppercase text-slate-400">Capacity</div>
+                    <div class="text-sm font-black text-slate-900 dark:text-white">2000 GB (2.0 TB)</div>
+                  </div>
+                  <div class="border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-[10px] uppercase text-slate-400">Bus Operating Rate</div>
+                    <div class="text-sm font-black text-amber-500">560 MB/s (6.0 Gbps)</div>
+                  </div>
+                  <div class="border-l border-slate-200 dark:border-slate-800 pl-4">
+                    <div class="text-[10px] uppercase text-slate-400">Temperature</div>
+                    <div class="text-sm font-black text-emerald-500">35°C</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detailed Technical Telemetry Grid (6 Tiles) -->
+              <div class="pt-2 border-t border-slate-200/60 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-[11px]">
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Interface &amp; Protocol</span>
+                  <span class="font-bold text-amber-500">SATA 6.0 Gb/s (AHCI)</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">Serial ATA Rev 3.0 (600 MB/s)</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Host Controller Bus</span>
+                  <span class="font-bold text-slate-800 dark:text-slate-200">Intel PCH SATA Port 0</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">AHCI Controller (NCQ Depth 32)</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Power Consumption</span>
+                  <span class="font-bold text-amber-500">⚡ 3.2 W Active</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">0.10W Idle • 5.0V VCC</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Read / Write Latency</span>
+                  <span class="font-bold text-purple-400">⏱️ 0.065 ms R / 0.085 ms W</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">65 µs / 85 µs (NCQ QD32)</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50">
+                  <span class="text-[10px] text-slate-400 uppercase font-bold block">Lifespan &amp; TBW</span>
+                  <span class="font-bold text-emerald-500">🛡️ 310 / 700 TBW</span>
+                  <span class="text-[9px] text-slate-400 block mt-0.5">96% Life • ~5.2 Yrs Rem</span>
+                </div>
+                <div class="p-2 rounded-xl bg-slate-100/60 dark:bg-slate-800/50 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[10px] text-slate-400 uppercase font-bold block">S.M.A.R.T. Registers</span>
+                    <span class="font-bold text-emerald-500 text-[10px]">● ATA S.M.A.R.T. (12/12)</span>
+                  </div>
+                  <button onclick="event.stopPropagation(); inspectSmartAttributes(5)" class="w-full mt-1 px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 hover:bg-amber-500 hover:text-white transition-all text-[10px] font-extrabold text-center">
+                    S.M.A.R.T. Log
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 2: LIVE DATA TRANSFER RATES (GRAPHS)                      -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-graphs" class="dock-panel hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            
+            <!-- Graph 1: RAM Bandwidth Throughput -->
+            <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-sky-400 animate-pulse"></span>
+                  <span class="font-bold text-slate-900 dark:text-white text-xs">Dual-Channel DDR5 Memory Bandwidth</span>
+                </div>
+                <div class="text-xs font-mono">
+                  <span class="text-sky-400 font-bold" id="live-ram-read">Read: 58.4 GB/s</span> | 
+                  <span class="text-indigo-400 font-bold" id="live-ram-write">Write: 42.1 GB/s</span>
+                </div>
+              </div>
+              <div class="relative w-full h-36 rounded-xl bg-slate-950/60 border border-slate-800 overflow-hidden">
+                <canvas id="ram-chart-canvas" class="w-full h-full"></canvas>
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 flex justify-between">
+                <span>Peak Theoretical: 76.8 GB/s (DDR5-6000 XMP 3.0)</span>
+                <span class="font-bold text-emerald-400">Latency: 58.2 ns</span>
+              </div>
+            </div>
+
+            <!-- Graph 2: Storage I/O Disk Transfer Rates -->
+            <div class="p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="font-bold text-slate-900 dark:text-white text-xs">NVMe PCIe 4.0 Storage I/O Throughput</span>
+                </div>
+                <div class="text-xs font-mono">
+                  <span class="text-emerald-400 font-bold" id="live-storage-read">Read: 1,850 MB/s</span> | 
+                  <span class="text-amber-400 font-bold" id="live-storage-write">Write: 820 MB/s</span>
+                </div>
+              </div>
+              <div class="relative w-full h-36 rounded-xl bg-slate-950/60 border border-slate-800 overflow-hidden">
+                <canvas id="storage-chart-canvas" class="w-full h-full"></canvas>
+              </div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 flex justify-between">
+                <span>Total IOPS: <strong class="text-emerald-400" id="live-storage-iops">285,400 IOPS</strong></span>
+                <span class="font-bold text-sky-400">Queue Depth: 32</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 3: S.M.A.R.T. ATTRIBUTES & LIFESPAN DIAGNOSTICS            -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-thermal" class="dock-panel hidden space-y-4">
+          
+          <!-- Top Row: 5 Quick Hardware Telemetry Tiles -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 font-mono">
+            
+            <div onclick="selectSmartDevice(1)" id="smart-tile-1" class="smart-device-tile p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:border-sky-500 cursor-pointer transition-all space-y-1">
+              <div class="flex items-center justify-between text-[10px] text-slate-400 font-bold">
+                <span>1. CORSAIR DDR5</span>
+                <span class="text-sky-400">DIMM_A2</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-lg font-black text-emerald-500">41°C</span>
+                <span class="text-xs font-bold text-amber-500">⚡ 4.6 W</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div class="h-full bg-emerald-500" style="width: 41%;"></div>
+              </div>
+              <div class="text-[10px] text-slate-500 flex justify-between">
+                <span>Latency: 58.2 ns</span>
+                <span class="text-emerald-500 font-bold">100% OK</span>
+              </div>
+            </div>
+
+            <div onclick="selectSmartDevice(2)" id="smart-tile-2" class="smart-device-tile p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:border-sky-500 cursor-pointer transition-all space-y-1">
+              <div class="flex items-center justify-between text-[10px] text-slate-400 font-bold">
+                <span>2. CORSAIR DDR5</span>
+                <span class="text-sky-400">DIMM_B2</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-lg font-black text-emerald-500">43°C</span>
+                <span class="text-xs font-bold text-amber-500">⚡ 4.8 W</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div class="h-full bg-emerald-500" style="width: 43%;"></div>
+              </div>
+              <div class="text-[10px] text-slate-500 flex justify-between">
+                <span>Latency: 58.2 ns</span>
+                <span class="text-emerald-500 font-bold">100% OK</span>
+              </div>
+            </div>
+
+            <div onclick="selectSmartDevice(3)" id="smart-tile-3" class="smart-device-tile p-3 rounded-2xl border border-emerald-500 bg-emerald-500/10 cursor-pointer transition-all space-y-1">
+              <div class="flex items-center justify-between text-[10px] text-slate-400 font-bold">
+                <span>3. SAMSUNG 990</span>
+                <span class="text-emerald-400">NVMe 4x4</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-lg font-black text-emerald-500">48°C</span>
+                <span class="text-xs font-bold text-amber-500">⚡ 6.8 W</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div class="h-full bg-emerald-500" style="width: 48%;"></div>
+              </div>
+              <div class="text-[10px] text-slate-500 flex justify-between">
+                <span>142/1200 TBW</span>
+                <span class="text-emerald-500 font-bold">99% Life</span>
+              </div>
+            </div>
+
+            <div onclick="selectSmartDevice(4)" id="smart-tile-4" class="smart-device-tile p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:border-emerald-500 cursor-pointer transition-all space-y-1">
+              <div class="flex items-center justify-between text-[10px] text-slate-400 font-bold">
+                <span>4. WD SN850X</span>
+                <span class="text-emerald-400">NVMe 4x4</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-lg font-black text-amber-500">52°C</span>
+                <span class="text-xs font-bold text-amber-500">⚡ 5.9 W</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div class="h-full bg-amber-500" style="width: 52%;"></div>
+              </div>
+              <div class="text-[10px] text-slate-500 flex justify-between">
+                <span>86/600 TBW</span>
+                <span class="text-emerald-500 font-bold">98% Life</span>
+              </div>
+            </div>
+
+            <div onclick="selectSmartDevice(5)" id="smart-tile-5" class="smart-device-tile p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:border-amber-500 cursor-pointer transition-all space-y-1">
+              <div class="flex items-center justify-between text-[10px] text-slate-400 font-bold">
+                <span>5. CRUCIAL MX500</span>
+                <span class="text-amber-400">SATA III</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-lg font-black text-emerald-500">35°C</span>
+                <span class="text-xs font-bold text-amber-500">⚡ 3.2 W</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div class="h-full bg-emerald-500" style="width: 35%;"></div>
+              </div>
+              <div class="text-[10px] text-slate-500 flex justify-between">
+                <span>310/700 TBW</span>
+                <span class="text-emerald-500 font-bold">96% Life</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Deep-Dive S.M.A.R.T. Inspector Card -->
+          <div class="p-4 sm:p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/50 space-y-4">
+            
+            <!-- Component Selector Header & Self-Test Simulation -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/60 dark:border-slate-800/80 pb-3">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Telemetry Diagnostic Inspector:</span>
+                <h3 id="smart-view-title" class="text-sm sm:text-base font-black text-slate-900 dark:text-white flex items-center gap-2">
+                  <span>Samsung 990 PRO NVMe M.2 SSD</span>
+                  <span id="smart-view-badge" class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-500 text-[10px] font-extrabold border border-emerald-500/30">
+                    S.M.A.R.T. OPTIMAL (99% HEALTH)
+                  </span>
+                </h3>
+              </div>
+
+              <!-- Device Selector Navigation Pills & Self-Test Button -->
+              <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <div class="flex items-center gap-1 overflow-x-auto pb-1">
+                  <button onclick="selectSmartDevice(1)" id="smart-pill-1" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                    1. RAM A2
+                  </button>
+                  <button onclick="selectSmartDevice(2)" id="smart-pill-2" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                    2. RAM B2
+                  </button>
+                  <button onclick="selectSmartDevice(3)" id="smart-pill-3" class="px-2.5 py-1 rounded-lg border border-emerald-500 bg-emerald-500 text-white font-extrabold transition-all">
+                    3. NVMe 990 PRO
+                  </button>
+                  <button onclick="selectSmartDevice(4)" id="smart-pill-4" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                    4. NVMe SN850X
+                  </button>
+                  <button onclick="selectSmartDevice(5)" id="smart-pill-5" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-200 dark:hover:bg-slate-800 transition-all">
+                    5. SATA MX500
+                  </button>
+                </div>
+
+                <button onclick="runSmartSelfTest()" id="btn-smart-selftest" class="px-3 py-1 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-black text-xs shadow-md shadow-red-600/30 flex items-center gap-1.5 transition-all active:scale-95">
+                  <span class="material-symbols-outlined text-sm">play_circle</span>
+                  <span>Run S.M.A.R.T. Self-Test</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Self-Test Progress & Live Status Feedback Banner -->
+            <div id="smart-selftest-container" class="hidden p-3 rounded-xl bg-slate-950/80 border border-emerald-500/40 space-y-2 font-mono text-xs">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span id="selftest-spinner" class="material-symbols-outlined text-emerald-400 text-sm animate-spin">sync</span>
+                  <span id="selftest-title" class="font-bold text-white">Executing Diagnostic Drive Routine...</span>
+                </div>
+                <span id="selftest-percent" class="font-black text-emerald-400">0%</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div id="selftest-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-200" style="width: 0%;"></div>
+              </div>
+              <div id="selftest-log" class="text-[10px] text-slate-400 font-mono">
+                Initializing controller diagnostic routine...
+              </div>
+            </div>
+
+            <!-- Technical Specification Highlights Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
+              <div class="p-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200/50 dark:border-slate-700/50 space-y-1">
+                <span class="text-[10px] text-slate-400 uppercase font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-xs">cable</span> Interface Type &amp; Bus
+                </span>
+                <div id="smart-spec-interface" class="font-black text-slate-900 dark:text-white">NVMe 2.0 (PCIe 4.0 x4, M-Key 2280)</div>
+                <div id="smart-spec-speed" class="text-[10px] text-emerald-500 font-bold">64.0 Gbps (16.0 GT/s duplex)</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200/50 dark:border-slate-700/50 space-y-1">
+                <span class="text-[10px] text-slate-400 uppercase font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-xs">alt_route</span> Channel &amp; Routing Topology
+                </span>
+                <div id="smart-spec-channel" class="font-black text-slate-900 dark:text-white">Direct CPU PCIe 4.0 Lanes</div>
+                <div id="smart-spec-topology" class="text-[10px] text-sky-500 font-bold">Dedicated x4 Controller Bus</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200/50 dark:border-slate-700/50 space-y-1">
+                <span class="text-[10px] text-slate-400 uppercase font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-xs">bolt</span> Power Consumption (Watts)
+                </span>
+                <div id="smart-spec-power" class="font-black text-amber-500">⚡ 6.8 W (Active 3.3V)</div>
+                <div id="smart-spec-power-idle" class="text-[10px] text-slate-400">Idle: 0.05 W | Max TDP: 8.5 W</div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200/50 dark:border-slate-700/50 space-y-1">
+                <span class="text-[10px] text-slate-400 uppercase font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-xs">speed</span> Read / Write Latency
+                </span>
+                <div id="smart-spec-latency" class="font-black text-purple-400">0.022 ms / 0.016 ms</div>
+                <div id="smart-spec-latency-sub" class="text-[10px] text-slate-400">Random 4K QD1 (22 µs / 16 µs)</div>
+              </div>
+            </div>
+
+            <!-- Lifespan & Endurance Progress Card -->
+            <div id="smart-lifespan-card" class="p-3.5 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 border border-slate-200/50 dark:border-slate-700/50 space-y-2">
+              <div class="flex flex-wrap items-center justify-between text-xs font-mono">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-sm text-emerald-500">health_and_safety</span>
+                  <span class="font-bold text-slate-900 dark:text-white">Endurance &amp; Lifespan Analysis:</span>
+                  <span id="smart-lifespan-tbw-label" class="text-slate-500">142 TBW Written / 1,200 TBW Total Endurance (11.8% Consumed)</span>
+                </div>
+                <div class="flex items-center gap-3 text-[11px]">
+                  <span id="smart-lifespan-wear">Wear Leveling: <strong class="text-emerald-500">99%</strong></span>
+                  <span id="smart-lifespan-spare">Spare Blocks: <strong class="text-emerald-500">100%</strong></span>
+                  <span id="smart-lifespan-mtbf">MTBF: <strong class="text-sky-400">1.5M hrs</strong></span>
+                  <span id="smart-lifespan-projected">Projected Life: <strong class="text-emerald-400">~8.6 Years</strong></span>
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-300 dark:bg-slate-700 overflow-hidden">
+                <div id="smart-lifespan-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400" style="width: 11.8%;"></div>
+              </div>
+              <div class="text-[10px] font-mono text-slate-400 flex flex-wrap justify-between gap-2">
+                <span id="smart-lifespan-hours">Power-On Hours: 3,420 Hours (142.5 Days)</span>
+                <span id="smart-lifespan-cycles">Power Cycles: 384 Cycles</span>
+                <span id="smart-lifespan-shutdowns">Unsafe Shutdowns: 2 Unexpected Losses</span>
+              </div>
+            </div>
+
+            <!-- Detailed S.M.A.R.T. Status Attributes Table -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 font-mono text-xs font-bold text-slate-900 dark:text-white">
+                  <span class="material-symbols-outlined text-sm text-sky-500">table_chart</span>
+                  <span>S.M.A.R.T. Telemetry Attribute Registers</span>
+                  <span class="text-[10px] text-slate-400 font-normal">(NVMe Log Page 0x02 / ATA SMART Registers / JEDEC SPD PMIC)</span>
+                </div>
+                <div class="text-[10px] font-mono text-slate-400">
+                  Total <span id="smart-attr-count">17</span> Monitored Diagnostic Attributes
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-950/40">
+                <div class="max-h-72 overflow-y-auto custom-scrollbar">
+                  <table class="w-full text-left font-mono text-xs border-collapse">
+                    <thead class="sticky top-0 bg-slate-200 dark:bg-slate-900 text-[10px] uppercase text-slate-500 dark:text-slate-400 border-b border-slate-300 dark:border-slate-800">
+                      <tr>
+                        <th class="py-2 px-3">Register / ID</th>
+                        <th class="py-2 px-3">Attribute Description</th>
+                        <th class="py-2 px-3">Current / Decoded Value</th>
+                        <th class="py-2 px-3">Threshold Limit</th>
+                        <th class="py-2 px-3">Raw Register (Hex)</th>
+                        <th class="py-2 px-3 text-right">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="smart-attributes-table-body" class="divide-y divide-slate-200/50 dark:divide-slate-800/60 text-[11px]">
+                      <!-- Dynamically Populated by renderSmartAttributes() -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comparative Architecture Guide: NVMe vs SATA vs DDR5 RAM Channels -->
+            <div class="p-3.5 rounded-xl bg-slate-100/60 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60 space-y-2">
+              <div class="flex items-center gap-2 font-mono text-xs font-bold text-slate-900 dark:text-white">
+                <span class="material-symbols-outlined text-sm text-amber-500">compare_arrows</span>
+                <span>Storage Interface &amp; RAM Channel Architecture Comparison</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[11px] font-mono">
+                <div class="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 space-y-1">
+                  <div class="font-black text-emerald-400 flex items-center gap-1">
+                    <span>⚡ NVMe 2.0 / 1.4 (PCIe Gen 4.0 x4)</span>
+                  </div>
+                  <ul class="text-[10px] text-slate-300 space-y-0.5">
+                    <li>• <strong>Bus Throughput:</strong> 64.0 Gbps (7,450 MB/s sequential)</li>
+                    <li>• <strong>Queue Depth:</strong> 64,000 Queues with 64k commands</li>
+                    <li>• <strong>Latency:</strong> 0.022 ms (22 µs) direct CPU lane access</li>
+                    <li>• <strong>Telemetry:</strong> NVMe Health Log Page 0x02 registers</li>
+                  </ul>
+                </div>
+
+                <div class="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 space-y-1">
+                  <div class="font-black text-amber-400 flex items-center gap-1">
+                    <span>💾 SATA III (6.0 Gb/s AHCI Mode)</span>
+                  </div>
+                  <ul class="text-[10px] text-slate-300 space-y-0.5">
+                    <li>• <strong>Bus Throughput:</strong> 6.0 Gbps (600 MB/s SATA physical limit)</li>
+                    <li>• <strong>Queue Depth:</strong> Single Command Queue with 32 commands (NCQ)</li>
+                    <li>• <strong>Latency:</strong> 0.065 ms (65 µs) through chipset AHCI</li>
+                    <li>• <strong>Telemetry:</strong> Traditional ATA S.M.A.R.T. ID registers (01-F7)</li>
+                  </ul>
+                </div>
+
+                <div class="p-2.5 rounded-lg bg-sky-500/10 border border-sky-500/20 space-y-1">
+                  <div class="font-black text-sky-400 flex items-center gap-1">
+                    <span>🧠 Dual-Channel DDR5 (128-Bit Interleaved)</span>
+                  </div>
+                  <ul class="text-[10px] text-slate-300 space-y-0.5">
+                    <li>• <strong>Bus Bandwidth:</strong> 76.8 GB/s (6000 MT/s @ 1.35V VDD)</li>
+                    <li>• <strong>Architecture:</strong> 2x 32-bit subchannels per DIMM (128-bit total)</li>
+                    <li>• <strong>Latency:</strong> 58.2 nanoseconds (CL30 cycles direct memory bus)</li>
+                    <li>• <strong>Telemetry:</strong> On-Die ECC (ODECC) &amp; JEDEC SPD PMIC registers</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 4: CRITICAL WARNINGS & ALERT SYSTEM                       -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-alerts" class="dock-panel hidden space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            
+            <!-- Warning Rules & Thresholds -->
+            <div class="md:col-span-7 space-y-2">
+              <label class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Automated Alert Threshold Policies</label>
+              <div class="space-y-2">
+                <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/30 dark:bg-slate-900/30 flex items-center justify-between text-xs">
+                  <div>
+                    <strong>NVMe High Temperature Warning:</strong>
+                    <div class="text-[10px] text-slate-400 font-sans">Threshold &gt; 65°C Warn / &gt; 70°C Critical (Throttle Mitigation)</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">ACTIVE</span>
+                </div>
+
+                <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/30 dark:bg-slate-900/30 flex items-center justify-between text-xs">
+                  <div>
+                    <strong>S.M.A.R.T. Drive Health Degradation:</strong>
+                    <div class="text-[10px] text-slate-400 font-sans">Threshold &lt; 90% Health or Available Spare Blocks &lt; 10%</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">ACTIVE</span>
+                </div>
+
+                <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/30 dark:bg-slate-900/30 flex items-center justify-between text-xs">
+                  <div>
+                    <strong>Memory Pressure &amp; Pagefile Exhaustion:</strong>
+                    <div class="text-[10px] text-slate-400 font-sans">Threshold &gt; 92% RAM usage without swap margin</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[10px]">ACTIVE</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulation Controls to Test the Alert System -->
+            <div class="md:col-span-5 space-y-2">
+              <label class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Test Warning &amp; Alert Simulation Engine</label>
+              <div class="space-y-2">
+                <button onclick="triggerSimulatedAlert('temp')" class="w-full p-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white font-bold text-xs flex items-center justify-between shadow-lg shadow-red-600/20 hover:scale-[1.02] transition-all">
+                  <span class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">local_fire_department</span> Simulate High Temp Alert (78°C)
+                  </span>
+                  <span class="material-symbols-outlined text-sm">play_arrow</span>
+                </button>
+
+                <button onclick="triggerSimulatedAlert('health')" class="w-full p-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white font-bold text-xs flex items-center justify-between shadow-lg shadow-amber-600/20 hover:scale-[1.02] transition-all">
+                  <span class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">heart_broken</span> Simulate Low Drive Health Alert (82%)
+                  </span>
+                  <span class="material-symbols-outlined text-sm">play_arrow</span>
+                </button>
+
+                <button onclick="clearSimulatedAlerts()" class="w-full p-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all">
+                  <span class="material-symbols-outlined text-sm">restart_alt</span> Reset to Healthy Nominal State
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 5: STUDIO BACKDROP & LIGHTING                             -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-backdrop" class="dock-panel hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <!-- Backdrop 1: Dark Studio -->
+            <button onclick="selectSceneBg('#0b0f19')" id="bg-btn-dark-studio" class="bg-card-btn pill-active p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-left transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2 text-sm">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#0b0f19] border border-white/60"></span> Dark Studio
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-200 font-sans mt-1">Deep charcoal black. Enhances RAM RGB diffuser glow.</p>
+            </button>
+
+            <!-- Backdrop 2: Cyber Violet -->
+            <button onclick="selectSceneBg('#0d0b1a')" id="bg-btn-cyberpunk-violet" class="bg-card-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2 text-sm">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#0d0b1a] border border-purple-400"></span> Cyber Violet
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-1">Atmospheric neon room mood for glowing memory ICs.</p>
+            </button>
+
+            <!-- Backdrop 3: OLED Black -->
+            <button onclick="selectSceneBg('#000000')" id="bg-btn-oled-black" class="bg-card-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2 text-sm">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#000000] border border-white/40"></span> OLED Pitch Black
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-1">Pure infinite black with zero background distraction.</p>
+            </button>
+
+            <!-- Backdrop 4: Slate Charcoal -->
+            <button onclick="selectSceneBg('#1e293b')" id="bg-btn-slate-charcoal" class="bg-card-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2 text-sm">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#1e293b] border border-slate-400"></span> Slate Studio
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-1">Bench tray industrial grey with realistic contact shadows.</p>
+            </button>
+
+            <!-- Backdrop 5: Minimalist Silver / Light -->
+            <button onclick="selectSceneBg('#f1f5f9')" id="bg-btn-minimalist-silver" class="bg-card-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2 text-sm">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#f1f5f9] border border-slate-300"></span> Minimalist Light
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-1">Bright clean lab workstation aesthetic.</p>
+            </button>
+
+            <!-- Backdrop 6: Custom Color Picker -->
+            <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 flex flex-col justify-between">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white mb-1">
+                <span class="text-sm">Custom Hex</span>
+                <input type="color" id="dock-bg-picker" value="#0b0f19" onchange="selectSceneBg(this.value)" class="w-7 h-7 rounded-xl cursor-pointer bg-transparent border-0 p-0"/>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans">Pick any custom shade on the color spectrum.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- UNIFIED SITE FOOTER: SHRI RAGHAV TECH                               -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+
+      <!-- Column 1: Brand, New Logo & About -->
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="footer-brand-link" aria-label="Shri Raghav Tech Home">
+          <img src="assets/favicons/new logo.png" onerror="this.onerror=null;this.src='assets/images/Shri 1.png';" alt="Shri Raghav Tech Logo" class="footer-logo-img" />
+          <div class="footer-brand-meta">
+            <div class="footer-title-row">
+              <span class="footer-logo-text">Shri Raghav<span> Tech</span></span>
+              <span class="footer-badge">SRT</span>
+            </div>
+            <span class="footer-tagline">Palam · New Delhi</span>
+          </div>
+        </a>
+        <p class="footer-desc">
+          Delhi's premier hardware repair studio. Expert micro-soldering, motherboard fixes, chip-level diagnostics &amp; secure data recovery in Palam, New Delhi.
+        </p>
+        <div class="social-links">
+          <a href="https://x.com/shriraghavtech" target="_blank" rel="noopener" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/shriraghavtech/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/shriraghavtech" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/ShriraghavTech" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          </a>
+          <a href="https://shriraghavtech.github.io/" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links (Collapsible) -->
+      <div class="footer-col footer-col-collapsible">
+        <details class="footer-accordion">
+          <summary class="footer-accordion-trigger">
+            <span class="footer-heading-wrap">
+              <span class="footer-heading">Quick Links</span>
+              <span class="footer-link-count">6</span>
+            </span>
+            <svg class="footer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="footer-accordion-body">
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="diagnostics.html">Diagnostics</a></li>
+              <li><a href="contact.html">Support &amp; Book Repair</a></li>
+              <li><a href="drivers-warranty.html">Drivers &amp; Warranty</a></li>
+              <li><a href="about.html">About &amp; Certifications</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <!-- Column 3: Labs & Resources (Collapsible) -->
+      <div class="footer-col footer-col-collapsible">
+        <details class="footer-accordion">
+          <summary class="footer-accordion-trigger">
+            <span class="footer-heading-wrap">
+              <span class="footer-heading">Labs &amp; Resources</span>
+              <span class="footer-link-count">6</span>
+            </span>
+            <svg class="footer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="footer-accordion-body">
+            <ul class="footer-links">
+              <li><a href="keyboard-customizer.html">3D Keyboard Studio</a></li>
+              <li><a href="mouse-customizer.html">3D Mouse Studio</a></li>
+              <li><a href="ram-storage.html">RAM &amp; Storage</a></li>
+              <li><a href="hardware-diagnostics.html">Hardware Diagnostics</a></li>
+              <li><a href="reviews.html">Customer Reviews</a></li>
+              <li><a href="https://i-nikhilraghav.github.io/" target="_blank" rel="noopener">Owner's Portal</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <!-- Column 4: Newsletter & Contact -->
+      <div class="footer-col footer-newsletter">
+        <h4 class="footer-heading">Stay Connected</h4>
+        <p>Subscribe for repair tips, firmware alerts, and lab updates from Palam, New Delhi.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✓ Subscribed!';">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required />
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="footer-contact-mini">
+          <a href="tel:+918512832150">+91 85128 32150</a>
+          <a href="mailto:shriraghavtech@gmail.com">shriraghavtech@gmail.com</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar: Copyright -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-container">
+        <p>🇮🇳 &copy; 2026 <strong>Shri Raghav Tech</strong>. All rights reserved. · Palam, New Delhi 110045</p>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="contact.html">Support</a>
+          <a href="drivers-warranty.html">Warranty</a>
+          <a href="readme.html">Help &amp; Info</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Logic Bridge & Real-Time Graph Simulator -->
+  <script>
+    function toggleHeaderMobileMenu() {
+      const dropdown = document.getElementById('header-mobile-dropdown');
+      const icon = document.getElementById('mobile-menu-icon');
+      if (!dropdown) return;
+      if (dropdown.classList.contains('hidden')) {
+        dropdown.classList.remove('hidden');
+        if (icon) icon.textContent = 'close';
+      } else {
+        dropdown.classList.add('hidden');
+        if (icon) icon.textContent = 'menu';
+      }
+    }
+
+    let engine = null;
+    let currentSelectedSmartId = 3;
+    let ramReadHistory = [45, 52, 58, 64, 55, 60, 58.4];
+    let ramWriteHistory = [35, 38, 42, 40, 45, 39, 42.1];
+    let storageReadHistory = [1200, 1500, 1850, 1600, 1920, 1780, 1850];
+    let storageWriteHistory = [650, 720, 820, 780, 890, 810, 820];
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('viewport-stage');
+      if (window.RamStorage3DEngine && container) {
+        engine = new window.RamStorage3DEngine(container, {
+          initialBgColor: '#0b0f19'
+        });
+
+        engine.onComponentSelected = (hardware) => {
+          focusComponentIn3D(hardware.id);
+        };
+      }
+
+      // Initialize S.M.A.R.T. Table with Default Drive (Samsung 990 PRO)
+      selectSmartDevice(3);
+      initTransferRateGraphs();
+    });
+
+    // Switch Bottom Dock Tabs
+    function switchDockTab(tabKey) {
+      document.querySelectorAll('.dock-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('tab-nav-active');
+        b.classList.add('text-slate-700', 'dark:text-slate-300');
+      });
+
+      const panel = document.getElementById(`panel-${tabKey}`);
+      const btn = document.getElementById(`tab-btn-${tabKey}`);
+      if (panel) panel.classList.remove('hidden');
+      if (btn) {
+        btn.classList.add('tab-nav-active');
+        btn.classList.remove('text-slate-700', 'dark:text-slate-300');
+      }
+
+      // If switching to thermal/smart tab, ensure table is rendered for current selection
+      if (tabKey === 'thermal') {
+        selectSmartDevice(currentSelectedSmartId);
+      }
+    }
+
+    // Filter Hardware Items by Interface Type (All, NVMe, SATA, RAM)
+    function filterHardwareList(category) {
+      const filterBtns = ['all', 'nvme', 'sata', 'ram'];
+      filterBtns.forEach(c => {
+        const btn = document.getElementById(`filter-btn-${c}`);
+        if (!btn) return;
+        if (c === category) {
+          btn.className = 'hw-filter-btn px-3 py-1 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-extrabold text-[11px] transition-all shadow-sm';
+        } else {
+          const hoverColor = c === 'nvme' ? 'hover:bg-emerald-500/20 hover:text-emerald-500' : (c === 'sata' ? 'hover:bg-amber-500/20 hover:text-amber-500' : 'hover:bg-sky-500/20 hover:text-sky-500');
+          btn.className = `hw-filter-btn px-3 py-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 ${hoverColor} font-bold text-[11px] transition-all flex items-center gap-1`;
+        }
+      });
+
+      // Filter Matrix Rows
+      document.querySelectorAll('.matrix-row').forEach(row => {
+        const rowCategory = row.getAttribute('data-category');
+        if (category === 'all' || rowCategory === category) {
+          row.style.display = 'table-row';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      // Filter Hardware Cards
+      document.querySelectorAll('.hw-item-card').forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        if (category === 'all' || cardCategory === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Toggle between Comparative Matrix View and Detailed Cards View
+    function setInventoryViewMode(mode) {
+      const matrixView = document.getElementById('inventory-matrix-view');
+      const cardsView = document.getElementById('inventory-cards-view');
+      const btnMatrix = document.getElementById('btn-view-matrix');
+      const btnCards = document.getElementById('btn-view-cards');
+
+      if (mode === 'matrix') {
+        if (matrixView) matrixView.classList.remove('hidden');
+        if (cardsView) cardsView.classList.add('hidden');
+        if (btnMatrix) {
+          btnMatrix.className = 'px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold text-[11px] shadow-sm flex items-center gap-1 transition-all';
+        }
+        if (btnCards) {
+          btnCards.className = 'px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 font-bold text-[11px] flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-all';
+        }
+      } else {
+        if (matrixView) matrixView.classList.add('hidden');
+        if (cardsView) cardsView.classList.remove('hidden');
+        if (btnCards) {
+          btnCards.className = 'px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-bold text-[11px] shadow-sm flex items-center gap-1 transition-all';
+        }
+        if (btnMatrix) {
+          btnMatrix.className = 'px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 font-bold text-[11px] flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-all';
+        }
+      }
+    }
+
+    // Interactive On-Demand S.M.A.R.T. Self-Test Simulation
+    let isSelfTesting = false;
+    function runSmartSelfTest() {
+      if (isSelfTesting) return;
+      isSelfTesting = true;
+
+      const container = document.getElementById('smart-selftest-container');
+      const progressBar = document.getElementById('selftest-progress-bar');
+      const percentText = document.getElementById('selftest-percent');
+      const logText = document.getElementById('selftest-log');
+      const titleText = document.getElementById('selftest-title');
+      const spinner = document.getElementById('selftest-spinner');
+      const testBtn = document.getElementById('btn-smart-selftest');
+
+      if (!container || !progressBar || !percentText || !logText) return;
+
+      container.classList.remove('hidden');
+      if (testBtn) {
+        testBtn.disabled = true;
+        testBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      }
+
+      const item = window.HARDWARE_INVENTORY.find(h => h.id === currentSelectedSmartId) || window.HARDWARE_INVENTORY[2];
+      const isNvme = item.interfaceCategory === 'NVMe';
+      const isSata = item.interfaceCategory === 'SATA';
+
+      const steps = [
+        {
+          pct: 15,
+          text: `[0.4s] Initializing Diagnostic Engine for ${item.name} (${item.serialNumber})...`,
+          title: `Testing ${isNvme ? 'NVMe 2.0 / PCIe Bus' : (isSata ? 'SATA III 6.0Gbps AHCI Bus' : 'DDR5 PMIC Voltage Rails')}...`
+        },
+        {
+          pct: 35,
+          text: isNvme
+            ? '[0.9s] Querying NVMe Health Log Page 0x02: Available Spares (100%), Composite Temp (48°C), 0 Media Errors.'
+            : (isSata
+              ? '[0.9s] Running ATA SMART Immediate Offline Routine: Checking Reallocated Sectors & SATA Downshift Count (0).'
+              : '[0.9s] Scanning JEDEC SPD PMIC: VDD (1.35V), VPP (1.80V), On-Die ECC Parity Verified 0 Errors.'),
+          title: 'Checking Sector Integrity & Reserved Spare Blocks...'
+        },
+        {
+          pct: 68,
+          text: isNvme
+            ? '[1.7s] Verifying PCIe Gen 4.0 x4 Link Status: 16.0 GT/s negotiated, 64 Gbps physical bandwidth nominal.'
+            : (isSata
+              ? '[1.7s] UltraDMA CRC Error Check: 0 transmission failures over AHCI Port 0 interface.'
+              : '[1.7s] On-Die ECC (ODECC) Test: 0 single-bit, 0 multi-bit errors across 128-bit memory bus.'),
+          title: 'Testing Bus Transfer Consistency & Hardware CRC...'
+        },
+        {
+          pct: 100,
+          text: `[2.4s] S.M.A.R.T. Self-Test PASSED for ${item.name}! Health: ${item.healthStatus}, 0 Faults Detected.`,
+          title: 'Self-Test Successfully Completed (PASSED)'
+        }
+      ];
+
+      let stepIndex = 0;
+      function nextStep() {
+        if (stepIndex < steps.length) {
+          const s = steps[stepIndex];
+          progressBar.style.width = `${s.pct}%`;
+          percentText.textContent = `${s.pct}%`;
+          logText.textContent = s.text;
+          if (titleText) titleText.textContent = s.title;
+
+          stepIndex++;
+          setTimeout(nextStep, stepIndex === steps.length ? 700 : 600);
+        } else {
+          if (spinner) spinner.classList.remove('animate-spin');
+          if (testBtn) {
+            testBtn.disabled = false;
+            testBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            testBtn.innerHTML = '<span class="material-symbols-outlined text-sm">check_circle</span><span>Test Passed (Re-run)</span>';
+          }
+          isSelfTesting = false;
+        }
+      }
+      nextStep();
+    }
+
+    // Focus component in 3D, update HUD, and highlight card & matrix row
+    function focusComponentIn3D(hardwareId) {
+      if (!engine) return;
+
+      // Update Card List highlighting
+      document.querySelectorAll('.hw-item-card').forEach(c => {
+        c.classList.remove('border-sky-500', 'border-emerald-500', 'border-amber-500', 'bg-sky-500/10', 'bg-emerald-500/10', 'bg-amber-500/10');
+      });
+      const activeCard = document.getElementById(`hw-card-${hardwareId}`);
+      if (activeCard) {
+        activeCard.classList.add(hardwareId <= 2 ? 'border-sky-500' : (hardwareId <= 4 ? 'border-emerald-500' : 'border-amber-500'), 'bg-sky-500/10');
+      }
+
+      // Update Matrix Row highlighting
+      document.querySelectorAll('.matrix-row').forEach(r => {
+        r.classList.remove('bg-sky-500/20', 'bg-emerald-500/20', 'bg-amber-500/20');
+      });
+      const activeRow = document.getElementById(`matrix-row-${hardwareId}`);
+      if (activeRow) {
+        activeRow.classList.add(hardwareId <= 2 ? 'bg-sky-500/20' : (hardwareId <= 4 ? 'bg-emerald-500/20' : 'bg-amber-500/20'));
+      }
+
+      const item = window.HARDWARE_INVENTORY.find(h => h.id === hardwareId);
+      if (item) {
+        const avatar = document.getElementById('hud-comp-avatar');
+        const name = document.getElementById('hud-comp-name');
+        const iface = document.getElementById('hud-comp-interface');
+        const chan = document.getElementById('hud-comp-channel');
+        const pwr = document.getElementById('hud-comp-power');
+        const lat = document.getElementById('hud-comp-latency');
+        const life = document.getElementById('hud-comp-lifespan');
+        const btnSmart = document.getElementById('hud-btn-smart');
+
+        if (name) name.textContent = `${item.name} (${item.capacityLabel} @ ${item.speedLabel})`;
+        if (iface) {
+          if (item.category === 'ram') {
+            iface.textContent = 'DDR5 288-Pin UDIMM';
+            iface.className = 'px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-mono text-[9px] font-black border border-indigo-500/25';
+          } else if (item.interfaceCategory === 'SATA') {
+            iface.textContent = 'SATA III 6.0 Gb/s (AHCI)';
+            iface.className = 'px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 font-mono text-[9px] font-black border border-amber-500/25';
+          } else {
+            iface.textContent = item.interfaceType.includes('2.0') ? 'NVMe 2.0 (PCIe 4.0 x4)' : 'NVMe 1.4 (PCIe 4.0 x4)';
+            iface.className = 'px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[9px] font-black border border-emerald-500/25';
+          }
+        }
+        if (chan) {
+          chan.textContent = item.category === 'ram'
+            ? (item.id === 1 ? 'Dual-Channel A2 (128-bit)' : 'Dual-Channel B2 (128-bit)')
+            : (item.id === 5 ? 'PCH SATA Port 0 (NCQ 32)' : (item.id === 3 ? 'Direct CPU PCIe 4x4' : 'Chipset PCH PCIe 4x4'));
+        }
+        if (pwr) pwr.textContent = `⚡ ${item.powerWatts} W (${item.powerIdleWatts}W idle)`;
+        if (lat) {
+          lat.textContent = item.category === 'ram'
+            ? `⏱️ ${item.latencyNs} ns Access`
+            : `⏱️ ${item.readLatency.split(' ')[0]} R / ${item.writeLatency.split(' ')[0]} W`;
+        }
+        if (life) {
+          life.textContent = item.category === 'ram'
+            ? '● 10+ Yrs (ODECC 0 Errors)'
+            : `● ${item.lifespan.tbwWritten.split(' ')[0]}/${item.lifespan.tbwTotal.split(' ')[0]} TBW (${item.healthPercent}% Life • ${item.lifespan.projectedLifeYears.split(' ')[0]} Yrs)`;
+        }
+        if (btnSmart) {
+          btnSmart.setAttribute('onclick', `inspectSmartAttributes(${hardwareId})`);
+        }
+        if (avatar) {
+          avatar.style.transform = 'scale(0.85)';
+          setTimeout(() => { avatar.style.transform = 'scale(1)'; }, 100);
+        }
+
+        if (hardwareId <= 2) engine.setCameraView('ram');
+        else if (hardwareId <= 4) engine.setCameraView('nvme');
+        else engine.setCameraView('sata');
+      }
+    }
+
+    // Deep-Dive S.M.A.R.T. and Lifespan Diagnostics Selector
+    function selectSmartDevice(hardwareId) {
+      currentSelectedSmartId = hardwareId;
+      if (!window.HARDWARE_INVENTORY) return;
+      const item = window.HARDWARE_INVENTORY.find(h => h.id === hardwareId);
+      if (!item) return;
+
+      // Reset self-test banner if not actively testing
+      const testBtn = document.getElementById('btn-smart-selftest');
+      const testContainer = document.getElementById('smart-selftest-container');
+      if (testBtn && !isSelfTesting) {
+        testBtn.innerHTML = '<span class="material-symbols-outlined text-sm">play_circle</span><span>Run S.M.A.R.T. Self-Test</span>';
+        testBtn.disabled = false;
+        testBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+      if (testContainer && !isSelfTesting) {
+        testContainer.classList.add('hidden');
+      }
+
+      // Update top tiles highlight
+      for (let i = 1; i <= 5; i++) {
+        const tile = document.getElementById(`smart-tile-${i}`);
+        if (tile) {
+          if (i === hardwareId) {
+            const borderCol = item.category === 'ram' ? 'border-sky-500 bg-sky-500/10' : (item.id === 5 ? 'border-amber-500 bg-amber-500/10' : 'border-emerald-500 bg-emerald-500/10');
+            tile.className = `smart-device-tile p-3 rounded-2xl border ${borderCol} cursor-pointer transition-all space-y-1`;
+          } else {
+            tile.className = 'smart-device-tile p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:border-slate-400 cursor-pointer transition-all space-y-1';
+          }
+        }
+
+        // Update pills
+        const pill = document.getElementById(`smart-pill-${i}`);
+        if (pill) {
+          if (i === hardwareId) {
+            pill.className = 'px-2.5 py-1 rounded-lg border border-emerald-500 bg-emerald-500 text-white font-extrabold transition-all';
+          } else {
+            pill.className = 'px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-bold hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-all';
+          }
+        }
+      }
+
+      // Update Header & Health Badge
+      const titleElem = document.getElementById('smart-view-title');
+      if (titleElem) {
+        titleElem.innerHTML = `<span>${item.name} <code class="text-xs text-slate-400 font-normal">(${item.serialNumber})</code></span>
+          <span id="smart-view-badge" class="px-2 py-0.5 rounded-md ${item.healthPercent >= 98 ? 'bg-emerald-500/20 text-emerald-500 border-emerald-500/30' : 'bg-amber-500/20 text-amber-500 border-amber-500/30'} text-[10px] font-extrabold border">
+            ${item.healthStatus}
+          </span>`;
+      }
+
+      // Update Spec Highlights
+      const ifaceElem = document.getElementById('smart-spec-interface');
+      const speedElem = document.getElementById('smart-spec-speed');
+      const chanElem = document.getElementById('smart-spec-channel');
+      const topoElem = document.getElementById('smart-spec-topology');
+      const pwrElem = document.getElementById('smart-spec-power');
+      const pwrIdleElem = document.getElementById('smart-spec-power-idle');
+      const latElem = document.getElementById('smart-spec-latency');
+      const latSubElem = document.getElementById('smart-spec-latency-sub');
+
+      if (ifaceElem) ifaceElem.textContent = item.interfaceType;
+      if (speedElem) speedElem.textContent = item.interfaceSpeed;
+      if (chanElem) chanElem.textContent = item.channelConfig;
+      if (topoElem) topoElem.textContent = item.channelTopology;
+      if (pwrElem) pwrElem.textContent = `⚡ ${item.powerLabel}`;
+      if (pwrIdleElem) pwrIdleElem.textContent = `Idle: ${item.powerIdleWatts} W | Max Rated TDP: ${item.powerMaxWatts} W`;
+      if (latElem) latElem.textContent = item.category === 'ram' ? `${item.latencyNs} ns Access Latency` : `${item.readLatency.split(' ')[0]} R / ${item.writeLatency.split(' ')[0]} W`;
+      if (latSubElem) latSubElem.textContent = item.category === 'ram' ? `Timings: ${item.casTimings}` : `4K QD1 Random Latency`;
+
+      // Update Lifespan Card
+      const tbwLabel = document.getElementById('smart-lifespan-tbw-label');
+      const wearElem = document.getElementById('smart-lifespan-wear');
+      const spareElem = document.getElementById('smart-lifespan-spare');
+      const mtbfElem = document.getElementById('smart-lifespan-mtbf');
+      const projElem = document.getElementById('smart-lifespan-projected');
+      const barElem = document.getElementById('smart-lifespan-bar');
+      const hoursElem = document.getElementById('smart-lifespan-hours');
+      const cyclesElem = document.getElementById('smart-lifespan-cycles');
+      const shutElem = document.getElementById('smart-lifespan-shutdowns');
+
+      if (item.category === 'ram') {
+        if (tbwLabel) tbwLabel.textContent = 'DRAM Architecture (Non-Degrading Volatile Silicon)';
+        if (wearElem) wearElem.innerHTML = 'Wear Phenomenon: <strong class="text-emerald-500">None (0%)</strong>';
+        if (spareElem) spareElem.innerHTML = 'Bank Spares: <strong class="text-emerald-500">100%</strong>';
+        if (mtbfElem) mtbfElem.innerHTML = 'MTBF: <strong class="text-sky-400">2.0M hrs</strong>';
+        if (projElem) projElem.innerHTML = 'Projected Life: <strong class="text-emerald-400">10+ Years</strong>';
+        if (barElem) barElem.style.width = '100%';
+        if (hoursElem) hoursElem.textContent = `Power-On Time: ${item.lifespan.powerOnHours}`;
+        if (cyclesElem) cyclesElem.textContent = `Power Cycles: ${item.lifespan.powerCycles}`;
+        if (shutElem) shutElem.textContent = `ECC Integrity: ${item.lifespan.eccStatus}`;
+      } else {
+        if (tbwLabel) tbwLabel.textContent = `${item.lifespan.tbwWritten} of ${item.lifespan.tbwTotal} Endurance Budget`;
+        if (wearElem) wearElem.innerHTML = `Wear Leveling: <strong class="text-emerald-500">${item.lifespan.wearLeveling.split(' ')[0]}</strong>`;
+        if (spareElem) spareElem.innerHTML = `Available Spare: <strong class="text-emerald-500">${item.lifespan.spareBlocks.split(' ')[0]}</strong>`;
+        if (mtbfElem) mtbfElem.innerHTML = `MTBF: <strong class="text-sky-400">${item.lifespan.mtbfHours.split(' ')[0]} hrs</strong>`;
+        if (projElem) projElem.innerHTML = `Projected Life: <strong class="text-emerald-400">${item.lifespan.projectedLifeYears.split(' ')[0]} Yrs</strong>`;
+        if (barElem) barElem.style.width = `${item.lifespan.tbwPercent || 15}%`;
+        if (hoursElem) hoursElem.textContent = `Power-On Hours: ${item.lifespan.powerOnHours}`;
+        if (cyclesElem) cyclesElem.textContent = `Power Cycles: ${item.lifespan.powerCycles} Cycles`;
+        if (shutElem) shutElem.textContent = `Unsafe Shutdowns: ${item.lifespan.unsafeShutdowns} Unexpected`;
+      }
+
+      // Render S.M.A.R.T. Attributes Table Rows
+      renderSmartTable(item.smartAttributes || []);
+    }
+
+    function renderSmartTable(attributes) {
+      const tbody = document.getElementById('smart-attributes-table-body');
+      const countElem = document.getElementById('smart-attr-count');
+      if (!tbody) return;
+
+      if (countElem) countElem.textContent = attributes.length;
+
+      let html = '';
+      attributes.forEach((attr, idx) => {
+        const isOk = attr.status === 'OK' || attr.status === 'OPTIMAL' || attr.status === 'HEALTHY' || attr.status === 'PASS' || attr.status === 'ACTIVE';
+        const badgeColor = isOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25' : 'bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/25';
+        const rowBg = idx % 2 === 0 ? 'bg-slate-500/5' : 'bg-transparent';
+
+        html += `
+          <tr class="${rowBg} hover:bg-sky-500/10 transition-colors">
+            <td class="py-2.5 px-3 font-bold text-sky-600 dark:text-sky-400 whitespace-nowrap">${attr.id}</td>
+            <td class="py-2.5 px-3 text-slate-800 dark:text-slate-200 font-sans font-medium">${attr.name}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-900 dark:text-white whitespace-nowrap">${attr.current}</td>
+            <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">${attr.threshold}</td>
+            <td class="py-2.5 px-3 text-slate-500 dark:text-slate-400 font-mono text-[10px] whitespace-nowrap">${attr.raw}</td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-black border ${badgeColor}">
+                ● ${attr.status}
+              </span>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function inspectSmartAttributes(hardwareId) {
+      switchDockTab('thermal');
+      selectSmartDevice(hardwareId);
+      focusComponentIn3D(hardwareId);
+    }
+
+    // Studio 3D Scene Background Selector
+    function selectSceneBg(colorHex) {
+      if (!engine) return;
+      engine.setSceneBackground(colorHex);
+
+      const quickPicker = document.getElementById('quick-bg-picker');
+      const dockPicker = document.getElementById('dock-bg-picker');
+      if (quickPicker) quickPicker.value = colorHex;
+      if (dockPicker) dockPicker.value = colorHex;
+
+      document.querySelectorAll('.bg-card-btn').forEach(btn => {
+        btn.classList.remove('pill-active');
+        const p = btn.querySelector('p');
+        if (p) {
+          p.classList.remove('text-slate-200');
+          p.classList.add('text-slate-500', 'dark:text-slate-400');
+        }
+      });
+
+      const hexMap = {
+        '#0b0f19': 'dark-studio',
+        '#0d0b1a': 'cyberpunk-violet',
+        '#000000': 'oled-black',
+        '#1e293b': 'slate-charcoal',
+        '#f1f5f9': 'minimalist-silver'
+      };
+      const idKey = hexMap[colorHex.toLowerCase()];
+      if (idKey) {
+        const activeBtn = document.getElementById(`bg-btn-${idKey}`);
+        if (activeBtn) {
+          activeBtn.classList.add('pill-active');
+          const p = activeBtn.querySelector('p');
+          if (p) {
+            p.classList.remove('text-slate-500', 'dark:text-slate-400');
+            p.classList.add('text-slate-200');
+          }
+        }
+      }
+    }
+
+    // Alert Warning Simulator
+    function triggerSimulatedAlert(type) {
+      const banner = document.getElementById('alert-banner');
+      const bannerText = document.getElementById('alert-banner-text');
+
+      if (type === 'temp') {
+        if (bannerText) bannerText.textContent = 'CRITICAL WARNING: High Temperature Detected on NVMe Drive 1 (78°C) — Thermal Throttling Activated!';
+        if (banner) banner.classList.remove('hidden');
+        if (engine) engine.setThermalAlert(true, 78);
+        document.getElementById('hud-max-temp').textContent = '78°C (CRITICAL)';
+        document.getElementById('hud-max-temp').className = 'text-sm sm:text-base font-black text-red-500 animate-pulse';
+      } else if (type === 'health') {
+        if (bannerText) bannerText.textContent = 'WARNING: S.M.A.R.T. Health Degradation Alert on Drive 4 (WD Black SN850X: 82% Life Remaining - Spare Blocks Decreasing)';
+        if (banner) banner.classList.remove('hidden');
+        if (engine) engine.setThermalAlert(true, 65);
+      }
+    }
+
+    function clearSimulatedAlerts() {
+      const banner = document.getElementById('alert-banner');
+      if (banner) banner.classList.add('hidden');
+      if (engine) engine.setThermalAlert(false, 48);
+
+      const maxTemp = document.getElementById('hud-max-temp');
+      if (maxTemp) {
+        maxTemp.textContent = '48°C (Normal)';
+        maxTemp.className = 'text-sm sm:text-base font-black text-emerald-500';
+      }
+    }
+
+    function dismissAlertBanner() {
+      const banner = document.getElementById('alert-banner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    // ═════════════════════════════════════════════════════════════════
+    // LIVE DATA TRANSFER RATES CANVAS GRAPHS
+    // ═════════════════════════════════════════════════════════════════
+    function initTransferRateGraphs() {
+      const ramCanvas = document.getElementById('ram-chart-canvas');
+      const storageCanvas = document.getElementById('storage-chart-canvas');
+      if (!ramCanvas || !storageCanvas) return;
+
+      const rCtx = ramCanvas.getContext('2d');
+      const sCtx = storageCanvas.getContext('2d');
+
+      function resize() {
+        ramCanvas.width = ramCanvas.parentElement.clientWidth;
+        ramCanvas.height = ramCanvas.parentElement.clientHeight;
+        storageCanvas.width = storageCanvas.parentElement.clientWidth;
+        storageCanvas.height = storageCanvas.parentElement.clientHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function drawLineChart(ctx, width, height, data1, color1, data2, color2, maxVal) {
+        ctx.clearRect(0, 0, width, height);
+
+        // Grid lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        ctx.lineWidth = 1;
+        for (let y = 0; y <= height; y += height / 4) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+          ctx.stroke();
+        }
+
+        const renderSeries = (data, color) => {
+          if (data.length < 2) return;
+          const stepX = width / (data.length - 1);
+
+          ctx.beginPath();
+          data.forEach((val, i) => {
+            const x = i * stepX;
+            const y = height - (val / maxVal) * (height * 0.85) - 8;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          // Fill underneath
+          ctx.lineTo(width, height);
+          ctx.lineTo(0, height);
+          ctx.closePath();
+          ctx.fillStyle = color.replace(')', ', 0.12)').replace('rgb', 'rgba');
+          ctx.fill();
+        };
+
+        renderSeries(data1, color1);
+        renderSeries(data2, color2);
+      }
+
+      // Update transfer rates & power telemetry dynamically every 1000ms
+      setInterval(() => {
+        // RAM Throughput jitter
+        const newRamRead = +(54 + Math.random() * 12).toFixed(1);
+        const newRamWrite = +(38 + Math.random() * 9).toFixed(1);
+        ramReadHistory.push(newRamRead);
+        ramWriteHistory.push(newRamWrite);
+        if (ramReadHistory.length > 20) ramReadHistory.shift();
+        if (ramWriteHistory.length > 20) ramWriteHistory.shift();
+
+        const ramReadElem = document.getElementById('live-ram-read');
+        const ramWriteElem = document.getElementById('live-ram-write');
+        const hudRamElem = document.getElementById('hud-ram-speed');
+        if (ramReadElem) ramReadElem.textContent = `Read: ${newRamRead} GB/s`;
+        if (ramWriteElem) ramWriteElem.textContent = `Write: ${newRamWrite} GB/s`;
+        if (hudRamElem) hudRamElem.textContent = `${newRamRead} GB/s`;
+
+        // Storage Throughput jitter
+        const newStoreRead = Math.round(1500 + Math.random() * 850);
+        const newStoreWrite = Math.round(700 + Math.random() * 350);
+        const newIops = Math.round(240000 + Math.random() * 70000);
+        storageReadHistory.push(newStoreRead);
+        storageWriteHistory.push(newStoreWrite);
+        if (storageReadHistory.length > 20) storageReadHistory.shift();
+        if (storageWriteHistory.length > 20) storageWriteHistory.shift();
+
+        const sReadElem = document.getElementById('live-storage-read');
+        const sWriteElem = document.getElementById('live-storage-write');
+        const sIopsElem = document.getElementById('live-storage-iops');
+        const hudStoreElem = document.getElementById('hud-storage-speed');
+        if (sReadElem) sReadElem.textContent = `Read: ${newStoreRead.toLocaleString()} MB/s`;
+        if (sWriteElem) sWriteElem.textContent = `Write: ${newStoreWrite.toLocaleString()} MB/s`;
+        if (sIopsElem) sIopsElem.textContent = `${newIops.toLocaleString()} IOPS`;
+        if (hudStoreElem) hudStoreElem.textContent = `${newStoreRead.toLocaleString()} MB/s`;
+
+        // Subsystem Power Consumption Jitter (Watts)
+        const newTotalPower = +(24.8 + Math.random() * 0.9).toFixed(1);
+        const stagePwr = document.getElementById('stage-badge-power');
+        const hudPwr = document.getElementById('hud-total-power');
+        if (stagePwr) stagePwr.textContent = `POWER: ${newTotalPower} W`;
+        if (hudPwr) hudPwr.textContent = `${newTotalPower} W`;
+
+        // Render graphs
+        drawLineChart(rCtx, ramCanvas.width, ramCanvas.height, ramReadHistory, 'rgb(56, 189, 248)', ramWriteHistory, 'rgb(129, 140, 248)', 80);
+        drawLineChart(sCtx, storageCanvas.width, storageCanvas.height, storageReadHistory, 'rgb(16, 185, 129)', storageWriteHistory, 'rgb(245, 158, 11)', 3000);
+      }, 1000);
+
+      drawLineChart(rCtx, ramCanvas.width, ramCanvas.height, ramReadHistory, 'rgb(56, 189, 248)', ramWriteHistory, 'rgb(129, 140, 248)', 80);
+      drawLineChart(sCtx, storageCanvas.width, storageCanvas.height, storageReadHistory, 'rgb(16, 185, 129)', storageWriteHistory, 'rgb(245, 158, 11)', 3000);
+    }
+  </script>
+
+  <!-- Apple Glass Background & Side Drawer Scripts -->
+  <script src="js/tricolor-chakra-bg.js"></script>
+  <script src="js/side-info-drawer.js"></script>
+</body>
+</html>

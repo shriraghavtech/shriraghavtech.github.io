@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>50 Networking Devices Explained</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #081124;
+      --card-bg: #ffffff;
+      --card-border: #cbd5e1;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --gold-primary: #f5b82e;
+      --gold-light: #fef08a;
+      --badge-bg: #0f2042;
+      --accent-blue: #1e3a8a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0d182e;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1600px;
+      background-color: #f1f5f9;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* HEADER STYLES */
+    .header {
+      background: linear-gradient(180deg, #060d1d 0%, #0c1b36 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 30px 20px 20px 20px;
+      border-bottom: 4px solid var(--gold-primary);
+    }
+
+    .header h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .header-subtitle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 10px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+    }
+
+    .header-subtitle .diamond {
+      color: var(--gold-primary);
+      font-size: 0.8rem;
+    }
+
+    /* GRID LAYOUT */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding: 20px;
+      background-color: #e2e8f0;
+    }
+
+    /* CARD STYLES */
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      background-color: var(--badge-bg);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--badge-bg);
+      line-height: 1.2;
+    }
+
+    .card-img-container {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+    }
+
+    .card-img-container svg {
+      max-height: 100%;
+      max-width: 100%;
+    }
+
+    .card-desc {
+      font-size: 0.75rem;
+      color: var(--text-dark);
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.25;
+      margin-top: 4px;
+    }
+
+    /* FOOTER STYLES */
+    .footer {
+      background: linear-gradient(180deg, #0c1b36 0%, #050b18 100%);
+      color: #ffffff;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      align-items: center;
+      border-top: 3px solid var(--gold-primary);
+    }
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-right: 1px solid rgba(255, 255, 255, 0.15);
+      padding-right: 10px;
+    }
+
+    .footer-item:last-child {
+      border-right: none;
+    }
+
+    .footer-icon {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-text h4 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold-primary);
+      margin-bottom: 2px;
+    }
+
+    .footer-text p {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+    }
+
+    .quote-box {
+      font-size: 0.85rem;
+      font-style: italic;
+      text-align: center;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 1300px) {
+      .grid-container { grid-template-columns: repeat(4, 1fr); }
+      .footer { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 992px) {
+      .grid-container { grid-template-columns: repeat(3, 1fr); }
+      .footer { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .grid-container { grid-template-columns: repeat(2, 1fr); }
+      .header h1 { font-size: 2.2rem; }
+      .footer { grid-template-columns: 1fr; }
+      .footer-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+    }
+    @media (max-width: 480px) {
+      .grid-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER SECTION -->
+  <header class="header">
+    <h1>50 Networking Devices Explained</h1>
+    <div class="header-subtitle">
+      <span class="diamond">❖</span>
+      <span>Essential Devices That Power Modern Networks</span>
+      <span class="diamond">❖</span>
+    </div>
+  </header>
+
+  <!-- DEVICE GRID SECTION -->
+  <main class="grid-container" id="deviceGrid">
+    <!-- Grid items will be dynamically generated via JavaScript below for code cleanliness -->
+  </main>
+
+  <!-- FOOTER SECTION -->
+  <footer class="footer">
+    <div class="footer-item">
+      <div class="footer-icon">
+        <svg width="24" height="24" fill="none" stroke="#f5b82e" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+      </div>
+      <div class="footer-text">
+        <h4>Build Faster Networks</h4>
+        <p>Use the right devices for efficiency and speed.</p>
+      </div>
+    </div>
+
+    <div class="footer-item">
+      <div class="footer-icon">
+        <svg width="24" height="24" fill="none" stroke="#f5b82e" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      </div>
+      <div class="footer-text">
+        <h4>Improve Security</h4>
+        <p>Protect your network from threats and attacks.</p>
+      </div>
+    </div>
+
+    <div class="footer-item">
+      <div class="footer-icon">
+        <svg width="24" height="24" fill="none" stroke="#f5b82e" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polygon points="12 8 8 16 16 16 12 8"></polygon></svg>
+      </div>
+      <div class="footer-text">
+        <h4>Ensure Reliability</h4>
+        <p>Keep your network stable and always available.</p>
+      </div>
+    </div>
+
+    <div class="footer-item">
+      <div class="footer-icon">
+        <svg width="24" height="24" fill="none" stroke="#f5b82e" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      </div>
+      <div class="footer-text">
+        <h4>Scale with Confidence</h4>
+        <p>Choose devices that grow with your business.</p>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      “The right networking devices build the foundation for a strong, secure and scalable network.”
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Complete Dataset of all 50 items
+  const devices = [
+    { id: 1, name: "Router", desc: "Connects different networks and routes data packets.", icon: "router" },
+    { id: 2, name: "Switch", desc: "Connects devices in a LAN and forwards data.", icon: "switch" },
+    { id: 3, name: "Hub", desc: "Basic multiport repeater; sends data to all ports.", icon: "hub" },
+    { id: 4, name: "Modem", desc: "Modulates/demodulates signals for ISP connection.", icon: "modem" },
+    { id: 5, name: "Wireless Access Point", desc: "Provides Wi-Fi access and connects to wired network.", icon: "ap" },
+    { id: 6, name: "Firewall", desc: "Monitors traffic and protects network from threats.", icon: "firewall" },
+    { id: 7, name: "Network Bridge", desc: "Connects two LANs and filters traffic.", icon: "bridge" },
+    { id: 8, name: "Repeater", desc: "Regenerates signals to extend network range.", icon: "repeater" },
+    { id: 9, name: "Network Gateway", desc: "Connects different networks using different protocols.", icon: "gateway" },
+    { id: 10, name: "Load Balancer", desc: "Distributes network traffic across multiple servers.", icon: "loadbalancer" },
+    { id: 11, name: "Proxy Server", desc: "Acts as an intermediary for client requests.", icon: "server" },
+    { id: 12, name: "DHCP Server", desc: "Automatically assigns IP addresses to devices.", icon: "server" },
+    { id: 13, name: "DNS Server", desc: "Translates domain names into IP addresses.", icon: "server" },
+    { id: 14, name: "File Server", desc: "Stores and shares files across the network.", icon: "server" },
+    { id: 15, name: "Print Server", desc: "Manages network printers and print queues.", icon: "printserver" },
+    { id: 16, name: "Mail Server", desc: "Handles email sending, receiving and storage.", icon: "server" },
+    { id: 17, name: "Web Server", desc: "Hosts websites and web applications.", icon: "webserver" },
+    { id: 18, name: "Application Server", desc: "Hosts applications and business logic.", icon: "server" },
+    { id: 19, name: "Database Server", desc: "Stores and manages network databases.", icon: "dbserver" },
+    { id: 20, name: "VPN Server", desc: "Provides secure remote access over the internet.", icon: "vpnserver" },
+    { id: 21, name: "NAS (Network Storage)", desc: "Centralized storage accessible over the network.", icon: "nas" },
+    { id: 22, name: "SAN (Storage Area)", desc: "High-speed network for storage devices.", icon: "san" },
+    { id: 23, name: "Network Interface Card", desc: "Connects a device to the network.", icon: "nic" },
+    { id: 24, name: "Media Converter", desc: "Converts media types (e.g., fiber to copper).", icon: "mediaconverter" },
+    { id: 25, name: "SFP Module", desc: "Pluggable module for fiber or copper connections.", icon: "sfp" },
+    { id: 26, name: "PoE Injector", desc: "Adds Power over Ethernet to network cables.", icon: "poeinjector" },
+    { id: 27, name: "PoE Switch", desc: "Switch with built-in PoE power for devices.", icon: "switch" },
+    { id: 28, name: "Network Tap", desc: "Monitors network traffic without interruption.", icon: "tap" },
+    { id: 29, name: "IDS (Detection System)", desc: "Monitors network for malicious activity.", icon: "ids" },
+    { id: 30, name: "IPS (Prevention System)", desc: "Prevents and blocks malicious traffic.", icon: "ips" },
+    { id: 31, name: "UTM (Unified Threat)", desc: "Combines firewall, antivirus, IPS and more.", icon: "utm" },
+    { id: 32, name: "SD-WAN Device", desc: "Optimizes WAN performance using software-defined tech.", icon: "sdwan" },
+    { id: 33, name: "WAN Optimizer", desc: "Improves application performance over WAN.", icon: "optimizer" },
+    { id: 34, name: "Ethernet Extender", desc: "Extends Ethernet beyond 100 meters.", icon: "extender" },
+    { id: 35, name: "Wi-Fi Controller", desc: "Manages and controls multiple access points.", icon: "wificontroller" },
+    { id: 36, name: "Captive Portal", desc: "Controls and authenticates user network access.", icon: "portal" },
+    { id: 37, name: "RADIUS Server", desc: "Centralized authentication, authorization and accounting.", icon: "radius" },
+    { id: 38, name: "TACACS+ Server", desc: "Provides AAA for device access control.", icon: "tacacs" },
+    { id: 39, name: "NTP Server", desc: "Synchronizes time across network devices.", icon: "ntp" },
+    { id: 40, name: "SNMP Manager", desc: "Monitors and manages network devices.", icon: "snmp" },
+    { id: 41, name: "Network Analyzer", desc: "Captures and analyzes network traffic.", icon: "analyzer" },
+    { id: 42, name: "Packet Broker", desc: "Optimizes traffic flow to monitoring tools.", icon: "broker" },
+    { id: 43, name: "DDoS Protection Device", desc: "Detects and mitigates DDoS attacks.", icon: "ddos" },
+    { id: 44, name: "WAN Router", desc: "Routes traffic across wide area networks.", icon: "wanrouter" },
+    { id: 45, name: "Core Switch", desc: "High-speed backbone traffic switching.", icon: "coreswitch" },
+    { id: 46, name: "Edge Switch", desc: "Connects end devices at the network edge.", icon: "edgeswitch" },
+    { id: 47, name: "KVM over IP", desc: "Access and control computers over IP network.", icon: "kvm" },
+    { id: 48, name: "IoT Gateway", desc: "Connects IoT devices to cloud or networks.", icon: "iot" },
+    { id: 49, name: "Bluetooth Gateway", desc: "Bridges Bluetooth devices to IP networks.", icon: "btgateway" },
+    { id: 50, name: "Zigbee Gateway", desc: "Connects Zigbee devices to IP networks.", icon: "zigbee" }
+  ];
+
+  // Helper to generate SVG illustrations dynamically
+  function getDeviceSVG(type) {
+    switch (type) {
+      case 'router':
+      case 'wanrouter':
+        return `<svg viewBox="0 0 100 60" width="80"><rect x="15" y="30" width="70" height="22" rx="4" fill="#1e293b"/><line x1="25" y1="10" x2="25" y2="30" stroke="#334155" stroke-width="3"/><line x1="75" y1="10" x2="75" y2="30" stroke="#334155" stroke-width="3"/><circle cx="25" cy="10" r="3" fill="#0284c7"/><circle cx="75" cy="10" r="3" fill="#0284c7"/><circle cx="25" cy="41" r="2" fill="#22c55e"/><circle cx="33" cy="41" r="2" fill="#22c55e"/><circle cx="41" cy="41" r="2" fill="#eab308"/></svg>`;
+      case 'switch':
+      case 'poeswitch':
+      case 'coreswitch':
+      case 'edgeswitch':
+      case 'sdwan':
+      case 'optimizer':
+        return `<svg viewBox="0 0 100 60" width="80"><rect x="10" y="22" width="80" height="20" rx="3" fill="#1e293b"/><rect x="18" y="28" width="6" height="8" fill="#475569"/><rect x="28" y="28" width="6" height="8" fill="#475569"/><rect x="38" y="28" width="6" height="8" fill="#475569"/><rect x="48" y="28" width="6" height="8" fill="#475569"/><rect x="58" y="28" width="6" height="8" fill="#475569"/><rect x="68" y="28" width="6" height="8" fill="#475569"/><circle cx="80" cy="30" r="1.5" fill="#22c55e"/><circle cx="80" cy="34" r="1.5" fill="#22c55e"/></svg>`;
+      case 'server':
+      case 'webserver':
+      case 'dbserver':
+      case 'vpnserver':
+      case 'radius':
+      case 'tacacs':
+        return `<svg viewBox="0 0 100 60" width="80"><rect x="32" y="10" width="36" height="42" rx="3" fill="#0f172a"/><line x1="32" y1="24" x2="68" y2="24" stroke="#334155" stroke-width="1"/><line x1="32" y1="38" x2="68" y2="38" stroke="#334155" stroke-width="1"/><circle cx="38" cy="17" r="2" fill="#0284c7"/><circle cx="38" cy="31" r="2" fill="#22c55e"/><circle cx="38" cy="45" r="2" fill="#22c55e"/></svg>`;
+      case 'firewall':
+        return `<svg viewBox="0 0 100 60" width="80"><rect x="20" y="15" width="60" height="32" rx="2" fill="#b91c1c"/><line x1="20" y1="25" x2="80" y2="25" stroke="#ffffff" stroke-width="1.5"/><line x1="20" y1="35" x2="80" y2="35" stroke="#ffffff" stroke-width="1.5"/><line x1="40" y1="15" x2="40" y2="25" stroke="#ffffff" stroke-width="1.5"/><line x1="60" y1="15" x2="60" y2="25" stroke="#ffffff" stroke-width="1.5"/><line x1="30" y1="25" x2="30" y2="35" stroke="#ffffff" stroke-width="1.5"/><line x1="70" y1="25" x2="70" y2="35" stroke="#ffffff" stroke-width="1.5"/><line x1="50" y1="35" x2="50" y2="47" stroke="#ffffff" stroke-width="1.5"/></svg>`;
+      case 'ids':
+      case 'ips':
+      case 'utm':
+      case 'ddos':
+        return `<svg viewBox="0 0 100 60" width="80"><path d="M50 12 L75 22 V38 C75 50 50 55 50 55 C50 55 25 50 25 38 V22 Z" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/><path d="M42 32 L48 38 L58 26" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+      case 'ap':
+      case 'wificontroller':
+        return `<svg viewBox="0 0 100 60" width="80"><rect x="30" y="20" width="40" height="25" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><line x1="50" y1="20" x2="50" y2="10" stroke="#64748b" stroke-width="2"/><circle cx="50" cy="8" r="2" fill="#0284c7"/><path d="M40 30 A12 12 0 0 1 60 30" stroke="#0284c7" stroke-width="2" fill="none"/><path d="M44 34 A6 6 0 0 1 56 34" stroke="#0284c7" stroke-width="2" fill="none"/></svg>`;
+      case 'nas':
+      case 'san':
+        return `<svg viewBox="0 0 100 60" width="80"><rect x="25" y="15" width="50" height="32" rx="3" fill="#334155"/><rect x="29" y="19" width="42" height="6" rx="1" fill="#64748b"/><rect x="29" y="28" width="42" height="6" rx="1" fill="#64748b"/><rect x="29" y="37" width="42" height="6" rx="1" fill="#64748b"/><circle cx="67" cy="22" r="1.5" fill="#22c55e"/><circle cx="67" cy="31" r="1.5" fill="#22c55e"/><circle cx="67" cy="40" r="1.5" fill="#22c55e"/></svg>`;
+      case 'ntp':
+        return `<svg viewBox="0 0 100 60" width="80"><circle cx="50" cy="30" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="4"/><line x1="50" y1="30" x2="50" y2="18" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="50" y1="30" x2="60" y2="30" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/></svg>`;
+      case 'nic':
+      case 'sfp':
+        return `<svg viewBox="0 0 100 60" width="80"><rect x="20" y="20" width="55" height="25" rx="2" fill="#15803d"/><rect x="75" y="27" x2="85" width="8" height="11" fill="#94a3b8"/><line x1="25" y1="45" x2="65" y2="45" stroke="#eab308" stroke-width="3" stroke-dasharray="4 2"/></svg>`;
+      case 'iot':
+      case 'btgateway':
+      case 'zigbee':
+        return `<svg viewBox="0 0 100 60" width="80"><rect x="30" y="25" width="40" height="20" rx="3" fill="#1e293b"/><line x1="38" y1="12" x2="38" y2="25" stroke="#1e293b" stroke-width="2"/><line x1="62" y1="12" x2="62" y2="25" stroke="#1e293b" stroke-width="2"/><path d="M46 33 L50 37 L54 33" stroke="#f5b82e" stroke-width="2" fill="none"/></svg>`;
+      default:
+        return `<svg viewBox="0 0 100 60" width="80"><rect x="20" y="20" width="60" height="22" rx="3" fill="#334155"/><circle cx="30" cy="31" r="2" fill="#22c55e"/><circle cx="38" cy="31" r="2" fill="#22c55e"/><rect x="55" y="26" width="18" height="10" fill="#0f172a"/></svg>`;
+    }
+  }
+
+  // Render procedure
+  const gridContainer = document.getElementById('deviceGrid');
+  devices.forEach(device => {
+    const cardEl = document.createElement('div');
+    cardEl.className = 'card';
+    cardEl.innerHTML = `
+      <div>
+        <div class="card-header">
+          <span class="badge">${device.id}</span>
+          <span class="card-title">${device.name}</span>
+        </div>
+        <div class="card-img-container">
+          ${getDeviceSVG(device.icon)}
+        </div>
+      </div>
+      <div class="card-desc">${device.desc}</div>
+    `;
+    gridContainer.appendChild(cardEl);
+  });
+</script>
+
+</body>
+</html>

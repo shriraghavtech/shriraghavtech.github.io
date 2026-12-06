@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Offline | Shri Raghav Tech</title>
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#dc2626"/>
+  <link rel="icon" type="image/png" href="assets/favicons/new logo.png"/>
+  <link rel="apple-touch-icon" href="assets/favicons/apple-touch-icon.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles/apple-glass.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="apple-glass-layout bg-slate-50 text-slate-900 min-h-screen flex items-center justify-center p-4">
+  <main class="max-w-lg w-full">
+    <section class="rounded-3xl p-8 text-center space-y-6 shadow-2xl">
+      <img src="assets/favicons/new logo.png" onerror="this.onerror=null;this.src='assets/images/Shri 1.png';" alt="Shri Raghav Tech Logo" class="w-20 h-20 mx-auto rounded-full object-contain drop-shadow-md"/>
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 border border-amber-500/30 font-mono text-xs font-bold">
+          <span class="material-symbols-outlined text-sm">wifi_off</span> OFFLINE MODE
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">You Are Currently Offline</h1>
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Please check your internet connection and retry. Cached pages remain accessible, or you can call our Palam repair desk directly.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button type="button" onclick="window.location.reload()" class="flex-1 py-3 px-5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+          <span class="material-symbols-outlined text-lg">refresh</span> Retry Connection
+        </button>
+        <a href="tel:+918512832150" class="flex-1 py-3 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+          <span class="material-symbols-outlined text-lg">call</span> Call +91 85128 32150
+        </a>
+      </div>
+      <div class="pt-2 border-t border-slate-200/70 flex flex-wrap justify-center gap-3 text-xs font-mono font-bold text-red-600">
+        <a href="index.html" class="hover:underline">Home</a>
+        <a href="services.html" class="hover:underline">Services</a>
+        <a href="diagnostics.html" class="hover:underline">Diagnostics</a>
+        <a href="contact.html" class="hover:underline">Support</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

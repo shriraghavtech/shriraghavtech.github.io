@@ -1,0 +1,102 @@
+{
+  "id": "./index.html",
+  "name": "Shri Raghav Tech - Hardware & Laptop Repair Studio",
+  "short_name": "Shri Raghav Tech",
+  "description": "Delhi's premier hardware repair studio. Expert micro-soldering, motherboard fixes, PC diagnostics, 3D hardware studio & secure data recovery in Palam, New Delhi.",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f8f9fa",
+  "theme_color": "#dc2626",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["utilities", "productivity", "business"],
+  "icons": [
+    {
+      "src": "assets/favicons/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/favicons/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/favicons/new logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/favicons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/favicons/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "PC Diagnostics",
+      "short_name": "Diagnostics",
+      "description": "Run interactive PC diagnostics and system checks",
+      "url": "./diagnostics.html",
+      "icons": [
+        {
+          "src": "assets/favicons/android-chrome-512x512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Book Repair & Support",
+      "short_name": "Support",
+      "description": "Request a repair quote or chat with support",
+      "url": "./contact.html",
+      "icons": [
+        {
+          "src": "assets/favicons/android-chrome-512x512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Repair Services",
+      "short_name": "Services",
+      "description": "Explore hardware, software, CCTV & AMC services",
+      "url": "./services.html",
+      "icons": [
+        {
+          "src": "assets/favicons/android-chrome-512x512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "3D Keyboard Studio",
+      "short_name": "3D Studio",
+      "description": "Customize mechanical keyboards in 3D",
+      "url": "./keyboard-customizer.html",
+      "icons": [
+        {
+          "src": "assets/favicons/android-chrome-512x512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्री हनुमान जी - सात्विक एवं आधुनिक पोर्टल</title>
+    <style>
+        :root {
+            --primary-orange: #FF7F00;
+            --deep-saffron: #E65C00;
+            --gold: #D4AF37;
+            --light-gold: #FFF8DC;
+            --dark-bg: #2C1A0C;
+            --text-dark: #333333;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gold);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--deep-saffron), var(--primary-orange));
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('download.jfif') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 1rem;
+            border-bottom: 5px solid var(--gold);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn {
+            background: var(--gold);
+            color: var(--dark-bg);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--white);
+            transform: scale(1.05);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: var(--white);
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+            border-top: 4px solid var(--primary-orange);
+        }
+
+        section h2 {
+            color: var(--deep-saffron);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Suvichar Card */
+        .suvichar-card {
+            background: var(--light-gold);
+            border-left: 5px solid var(--primary-orange);
+            padding: 1.5rem;
+            font-size: 1.2rem;
+            font-style: italic;
+            text-align: center;
+            border-radius: 5px;
+        }
+
+        /* Chalisa / Verses Grid */
+        .verse-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .verse-card {
+            background: var(--light-gold);
+            border: 1px solid var(--gold);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .verse-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .verse-card p {
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        /* Live Streaming & Gallery */
+        .live-container, .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .live-box, .gallery-item {
+            background: #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            padding-bottom: 1rem;
+        }
+
+        .live-box iframe, .gallery-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        /* Form / Booking */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        form input, form select, form textarea {
+            padding: 0.8rem;
+            border: 1px solid var(--gold);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: var(--deep-saffron);
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-top: 4px solid var(--gold);
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            nav ul {
+                display: none; /* Mobile menu can be toggled via JS if needed */
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">॥ ॐ हं हनुमते नमः ॥</div>
+        <nav>
+            <ul>
+                <li><a href="#suvichar">सुविचार</a></li>
+                <li><a href="#path">पाठ एवं आरती</a></li>
+                <li><a href="#live">लाइव दर्शन</a></li>
+                <li><a href="#gallery">गैलरी</a></li>
+                <li><a href="#booking">पूजा बुकिंग</a></li>
+                <li><a href="#faq">प्रश्नोत्तर</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="margin:0; border:none;">
+        <h1>संकट मोचन महाबलि हनुमान</h1>
+        <p>सात्विक ऊर्जा, शक्ति और भक्ति का अद्भुत संगम। हनुमान चालीसा, लाइव दर्शन और ऑनलाइन पूजा का पावन मंच।</p>
+        <a href="#path" class="btn">पाठ आरंभ करें</a>
+    </section>
+
+    <div class="container">
+
+        <!-- Daily Suvichar Section -->
+        <section id="suvichar">
+            <h2>दैनिक श्लोक / सुविचार</h2>
+            <div class="suvichar-card">
+                "पवन तनय संकट हरन, मंगल मूरति रूप। राम लखन सीता सहित, हृदय बसहु सुर भूप ॥"
+                <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--deep-saffron);">- श्रीरामचरितमानस</p>
+            </div>
+        </section>
+
+        <!-- Hanuman Chalisa, Bajrang Baan & Aarti Section -->
+        <section id="path">
+            <h2>श्री हनुमान चालीसा, बजरंग बाण एवं आरती</h2>
+            <div class="verse-grid">
+                <!-- Verse 1 -->
+                <div class="verse-card">
+                    <img src="श्री हनुमान चालीसा _ Shri Hanuman Chalisa (1).jfif" alt="श्री गुरु चरन सरोज रज">
+                    <p>श्री गुरु चरन सरोज रज, निज मनु मुकुरु सुधारि...</p>
+                    <audio controls>
+                        <source src="audio1.mp3" type="audio/mpeg">
+                        आपका ब्राउज़र ऑडियो का समर्थन नहीं करता।
+                    </audio>
+                </div>
+                <!-- Verse 2 -->
+                <div class="verse-card">
+                    <img src="श्री हनुमान चालीसा _ Shri Hanuman Chalisa.jpg" alt="पवन तनय संकट हरन">
+                    <p>पवन तनय संकट हरन, मंगल मूरति रूप...</p>
+                    <audio controls>
+                        <source src="audio2.mp3" type="audio/mpeg">
+                        आपका ब्राउज़र ऑडियो का समर्थन नहीं करता।
+                    </audio>
+                </div>
+                <!-- Verse 3 -->
+                <div class="verse-card">
+                    <img src="श्री हनुमान चालीसा _ Shri Hanuman Chalisa.jfif" alt="बुद्धिहीन तनु जानिके">
+                    <p>बुद्धिहीन तनु जानिके, सुमिरौं पवनकुमार...</p>
+                    <audio controls>
+                        <source src="audio3.mp3" type="audio/mpeg">
+                        आपका ब्राउज़र ऑडियो का समर्थन नहीं करता।
+                    </audio>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Streaming Section -->
+        <section id="live">
+            <h2>प्रसिद्ध हनुमान मंदिरों के लाइव दर्शन</h2>
+            <div class="live-container">
+                <div class="live-box">
+                    <iframe src="https://www.youtube.com/embed/live_stream?channel=EXAMPLE1" frameborder="0" allowfullscreen></iframe>
+                    <p style="margin-top: 0.5rem; font-weight: bold;">संकट मोचन मंदिर, वाराणसी</p>
+                </div>
+                <div class="live-box">
+                    <iframe src="https://www.youtube.com/embed/live_stream?channel=EXAMPLE2" frameborder="0" allowfullscreen></iframe>
+                    <p style="margin-top: 0.5rem; font-weight: bold;">सालासर बालाजी धाम</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Festival Information -->
+        <section id="festival">
+            <h2>विशेष त्यौहार: हनुमान जयंती</h2>
+            <p style="text-align: center; font-size: 1.1rem;">हनुमान जयंती के पावन अवसर पर विशेष अनुष्ठान, सुंदरकांड पाठ और महाआरती का आयोजन किया जाता है। व्रत और पूजन विधि की विस्तृत जानकारी के लिए जुड़े रहें।</p>
+        </section>
+
+        <!-- Photo Gallery -->
+        <section id="gallery">
+            <h2>दिव्य स्वरूप गैलरी</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="download.jfif" alt="पञ्चमुखी हनुमान">
+                    <p style="margin-top: 0.5rem; font-weight: bold;">पञ्चमुखी हनुमान रूप</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="श्री हनुमान चालीसा _ Shri Hanuman Chalisa.jpg" alt="ध्यान मुद्रा">
+                    <p style="margin-top: 0.5rem; font-weight: bold;">ध्यान मुद्रा</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Puja Booking Option -->
+        <section id="booking">
+            <h2>ऑनलाइन पूजा बुकिंग</h2>
+            <form>
+                <input type="text" placeholder="आपका पूरा नाम" required>
+                <input type="text" placeholder="मोबाइल नंबर" required>
+                <select required>
+                    <option value="">पूजा का चयन करें</option>
+                    <option value="sunderkand">सुंदरकांड पाठ</option>
+                    <option value="hanuman_puja">विशेष संकट हरो पूजा</option>
+                    <option value="chola">चोला अर्पण</option>
+                </select>
+                <input type="date" required>
+                <textarea rows="4" placeholder="संकल्प / विशेष संदेश (यदि कोई हो)"></textarea>
+                <button type="submit" class="btn">पूजा बुक करें</button>
+            </form>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <h2>भक्तों के प्रश्नोत्तर (FAQ)</h2>
+            <div class="faq-item">
+                <div class="faq-question">प्रश्ल: हनुमान चालीसा का पाठ किस समय करना सबसे उत्तम है?</div>
+                <div class="faq-answer">उत्तर: ब्रह्म मुहूर्त (सुबह) या संध्याकाल में हनुमान चालीसा का पाठ करना अत्यंत फलदायी माना जाता है।</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">प्रश्न: क्या महिलाएं हनुमान चालीसा का पाठ कर सकती हैं?</div>
+                <div class="faq-answer">उत्तर: हाँ, कोई भी आस्तिक भक्त पूरी श्रद्धा और सात्विक भाव से हनुमान जी की आराधना कर सकता है।</div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 श्री हनुमान सेवा पोर्टल। सर्वाधिकार सुरक्षित। जय श्री राम! जय हनुमान!</p>
+    </footer>
+
+</body>
+</html>

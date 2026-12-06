@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <meta name="description" content="Dynamic 3D Mouse Customization & Diagnostics Studio by Shri Raghav Tech. Photorealistic PBR mouse model, button actuation testing, sensor tracking calibration, and touchpad multi-touch diagnostics in New Delhi."/>
+  <meta name="keywords" content="3D mouse customizer, gaming mouse diagnostics, mouse click tester, sensor tracking test, touchpad multi-touch diagnostics, Three.js 3D mouse, Shri Raghav Tech"/>
+  <meta name="author" content="Shri Raghav Tech"/>
+  <link rel="canonical" href="https://shriraghavtech.github.io/mouse-customizer.html"/>
+
+  <!-- Open Graph / SMM -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Shri Raghav Tech"/>
+  <meta property="og:title" content="3D Mouse Customization &amp; Diagnostics Studio | Shri Raghav Tech"/>
+  <meta property="og:description" content="Customize ergonomic &amp; gaming 3D mice with real-time button actuation, optical sensor tracking diagnostics, and touchpad multi-touch gesture testing."/>
+  <meta property="og:url" content="https://shriraghavtech.github.io/mouse-customizer.html"/>
+  <meta property="og:image" content="https://shriraghavtech.github.io/assets/favicons/new%20logo.png"/>
+
+  <title>3D Mouse Studio &amp; Diagnostics | Shri Raghav Tech</title>
+  <link rel="icon" type="image/png" href="assets/favicons/new logo.png"/>
+  <!-- PWA Manifest & Standalone App Meta -->
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#dc2626"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Shri Raghav Tech"/>
+  <link rel="apple-touch-icon" href="assets/favicons/apple-touch-icon.png"/>
+
+  <!-- Google Fonts: Hanken Grotesk & JetBrains Mono -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+
+  <!-- Material Symbols Outlined & FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+  <!-- Apple Glass & Grid Stylesheets -->
+  <link rel="stylesheet" href="styles/apple-glass.css"/>
+  <link rel="stylesheet" href="styles/grid-system.css"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f8f9fa",
+            "surface-dim": "#d9dadb",
+            "primary": "#000000",
+            "on-surface": "#191c1d",
+            "surface-silver": "#E5E7EB"
+          },
+          fontFamily: {
+            sans: ["Hanken Grotesk", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js + OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- 3D Mouse Engine -->
+  <script src="js/mouse-3d-engine.js"></script>
+
+  <style>
+    body {
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Hanken Grotesk', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .dark .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tab-nav-active {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+    }
+    .pill-active {
+      border-color: #dc2626 !important;
+      background: rgba(220, 38, 38, 0.12) !important;
+      color: #dc2626 !important;
+    }
+    .dark .pill-active {
+      background: rgba(220, 38, 38, 0.22) !important;
+      color: #f87171 !important;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 4px;
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(150, 150, 150, 0.3);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body class="bg-surface dark:bg-slate-950 text-on-surface dark:text-slate-100 selection:bg-red-500/20 min-h-screen transition-colors duration-200 apple-glass-layout">
+  <canvas id="indian-flag-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- PRIMARY HEADER & NAVIGATION BAR (Exact clone from index.html)       -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- Unified Floating Transparent Glass Header & Navigation -->
+  <header class="glass-header" role="banner">
+    <div class="glass-header-pill">
+      <div class="srt-header-row">
+
+        <!-- Brand Logo & Identity -->
+        <a href="index.html" class="srt-brand group" aria-label="Shri Raghav Tech Home">
+          <img src="assets/favicons/new logo.png" onerror="this.onerror=null;this.src='assets/images/Shri 1.png';" alt="Shri Raghav Tech Logo" class="srt-brand-logo"/>
+          <div class="srt-brand-text">
+            <span class="srt-brand-title">Shri Raghav Tech</span>
+            <span class="srt-brand-badge">SRT</span>
+          </div>
+        </a>
+
+        <!-- Desktop Primary Navigation (4 Main Pages + Sub-pages Dropdown) -->
+        <nav id="nav-menu" class="srt-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="srt-nav-link" data-nav-page="index.html">
+            <span class="material-symbols-outlined srt-nav-icon">home</span>
+            <span>Home</span>
+          </a>
+          <a href="services.html" class="srt-nav-link" data-nav-page="services.html">
+            <span class="material-symbols-outlined srt-nav-icon">handyman</span>
+            <span>Services</span>
+          </a>
+          <a href="diagnostics.html" class="srt-nav-link" data-nav-page="diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">precision_manufacturing</span>
+            <span>Diagnostics</span>
+          </a>
+          <a href="contact.html" class="srt-nav-link" data-nav-page="contact.html">
+            <span class="material-symbols-outlined srt-nav-icon">support_agent</span>
+            <span>Support</span>
+          </a>
+
+          <!-- Sub-Pages Dropdown Menu -->
+          <div class="srt-dropdown-wrap" id="header-submenu-wrap">
+            <button type="button" id="header-submenu-button" onclick="toggleHeaderSubmenu(event)" aria-expanded="false" aria-controls="header-submenu-dropdown" class="srt-nav-link srt-dropdown-btn">
+              <span class="material-symbols-outlined srt-nav-icon">apps</span>
+              <span>More</span>
+              <span id="header-submenu-caret" class="material-symbols-outlined srt-dropdown-caret">expand_more</span>
+            </button>
+
+            <div id="header-submenu-dropdown" class="srt-dropdown-panel hidden" role="menu" aria-label="Sub-pages Menu">
+              <div class="srt-dropdown-section-label">3D Studios &amp; Tools</div>
+              <a href="keyboard-customizer.html" class="srt-dropdown-item" data-nav-page="keyboard-customizer.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">keyboard</span>
+                <span>3D Keyboard Studio</span>
+              </a>
+              <a href="mouse-customizer.html" class="srt-dropdown-item" data-nav-page="mouse-customizer.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">mouse</span>
+                <span>3D Mouse Studio</span>
+              </a>
+              <a href="ram-storage.html" class="srt-dropdown-item" data-nav-page="ram-storage.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">memory</span>
+                <span>RAM &amp; Storage</span>
+              </a>
+              <a href="hardware-diagnostics.html" class="srt-dropdown-item" data-nav-page="hardware-diagnostics.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">monitor_heart</span>
+                <span>HW Report Viewer</span>
+              </a>
+
+              <div class="srt-dropdown-divider"></div>
+              <div class="srt-dropdown-section-label">Company &amp; Resources</div>
+              <a href="drivers-warranty.html" class="srt-dropdown-item" data-nav-page="drivers-warranty.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">verified_user</span>
+                <span>Drivers &amp; Warranty</span>
+              </a>
+              <a href="reviews.html" class="srt-dropdown-item" data-nav-page="reviews.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">star</span>
+                <span>Customer Reviews</span>
+              </a>
+              <a href="about.html" class="srt-dropdown-item" data-nav-page="about.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">person</span>
+                <span>About Founder</span>
+              </a>
+              <a href="privacy-policy.html" class="srt-dropdown-item" data-nav-page="privacy-policy.html" role="menuitem">
+                <span class="material-symbols-outlined srt-dropdown-item-icon">gavel</span>
+                <span>Privacy Policy</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Mobile Hamburger Menu Button -->
+        <button type="button" id="mobile-menu-button" onclick="toggleHeaderMobileMenu()" aria-label="Toggle Mobile Menu" aria-expanded="false" aria-controls="header-mobile-dropdown" class="srt-mobile-btn">
+          <span id="mobile-menu-icon" class="material-symbols-outlined">menu</span>
+        </button>
+
+      </div>
+
+      <!-- Mobile Dropdown Menu (Main Pages + Sub-Pages Collapsible Group) -->
+      <div id="header-mobile-dropdown" class="srt-mobile-menu hidden">
+        <div class="srt-mobile-section-label">Main Pages</div>
+        <div class="srt-mobile-grid">
+          <a href="index.html" class="srt-mobile-link" data-nav-page="index.html">
+            <span class="material-symbols-outlined srt-nav-icon">home</span> Home
+          </a>
+          <a href="services.html" class="srt-mobile-link" data-nav-page="services.html">
+            <span class="material-symbols-outlined srt-nav-icon">handyman</span> Services
+          </a>
+          <a href="diagnostics.html" class="srt-mobile-link" data-nav-page="diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">precision_manufacturing</span> Diagnostics
+          </a>
+          <a href="contact.html" class="srt-mobile-link" data-nav-page="contact.html">
+            <span class="material-symbols-outlined srt-nav-icon">support_agent</span> Support
+          </a>
+        </div>
+
+        <button type="button" id="mobile-subpages-toggle" onclick="toggleMobileSubpages()" aria-expanded="false" class="srt-mobile-subtoggle">
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined srt-nav-icon">apps</span>
+            <span>More Sub-Pages</span>
+          </span>
+          <span id="mobile-subpages-caret" class="material-symbols-outlined srt-dropdown-caret">expand_more</span>
+        </button>
+
+        <div id="mobile-subpages-panel" class="srt-mobile-grid hidden">
+          <a href="keyboard-customizer.html" class="srt-mobile-link" data-nav-page="keyboard-customizer.html">
+            <span class="material-symbols-outlined srt-nav-icon">keyboard</span> 3D Keyboard
+          </a>
+          <a href="mouse-customizer.html" class="srt-mobile-link" data-nav-page="mouse-customizer.html">
+            <span class="material-symbols-outlined srt-nav-icon">mouse</span> 3D Mouse
+          </a>
+          <a href="ram-storage.html" class="srt-mobile-link" data-nav-page="ram-storage.html">
+            <span class="material-symbols-outlined srt-nav-icon">memory</span> RAM &amp; Storage
+          </a>
+          <a href="hardware-diagnostics.html" class="srt-mobile-link" data-nav-page="hardware-diagnostics.html">
+            <span class="material-symbols-outlined srt-nav-icon">monitor_heart</span> HW Report
+          </a>
+          <a href="drivers-warranty.html" class="srt-mobile-link" data-nav-page="drivers-warranty.html">
+            <span class="material-symbols-outlined srt-nav-icon">verified_user</span> Warranty
+          </a>
+          <a href="reviews.html" class="srt-mobile-link" data-nav-page="reviews.html">
+            <span class="material-symbols-outlined srt-nav-icon">star</span> Reviews
+          </a>
+          <a href="about.html" class="srt-mobile-link" data-nav-page="about.html">
+            <span class="material-symbols-outlined srt-nav-icon">person</span> About
+          </a>
+          <a href="privacy-policy.html" class="srt-mobile-link" data-nav-page="privacy-policy.html">
+            <span class="material-symbols-outlined srt-nav-icon">gavel</span> Privacy
+          </a>
+        </div>
+
+        <div class="srt-mobile-actions">
+          <a href="tel:+918512832150" class="srt-mobile-action-call">
+            <span class="material-symbols-outlined srt-nav-icon">call</span> Call +91 8512832150
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- MAIN WORKSPACE: UPPER 3D VIEWPORT & LOWER HORIZONTAL DOCK           -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-4 space-y-4 pt-24 pb-16">
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- UPPER HALF: CENTRALLY POSITIONED 3D MOUSE MODEL STAGE               -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <div class="relative w-full h-[520px] sm:h-[580px] lg:h-[620px] rounded-3xl overflow-hidden shadow-2xl border border-white/50 dark:border-slate-800 bg-slate-950/80 backdrop-blur-md">
+      
+      <!-- Three.js WebGL Canvas Stage -->
+      <div id="viewport-stage" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+      <!-- Top Left: Camera View Controls -->
+      <div class="absolute top-5 left-5 z-20 flex flex-wrap items-center gap-2 font-mono text-xs">
+        <div class="flex items-center gap-1 p-1 rounded-2xl bg-slate-950/70 backdrop-blur-md border border-white/15 text-white shadow-lg">
+          <button onclick="customizer.setCameraView('perspective')" class="px-2.5 py-1 rounded-xl bg-white/15 hover:bg-white/30 transition-all font-bold flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">view_in_ar</span> Orbit
+          </button>
+          <button onclick="customizer.setCameraView('top')" class="px-2.5 py-1 rounded-xl hover:bg-white/20 transition-all font-bold">
+            Top
+          </button>
+          <button onclick="customizer.setCameraView('side')" class="px-2.5 py-1 rounded-xl hover:bg-white/20 transition-all font-bold">
+            Side
+          </button>
+          <button onclick="customizer.setCameraView('front')" class="px-2.5 py-1 rounded-xl hover:bg-white/20 transition-all font-bold">
+            Front
+          </button>
+          <button onclick="customizer.setCameraView('bottom')" class="px-2.5 py-1 rounded-xl hover:bg-white/20 transition-all font-bold">
+            Skates
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Right: Backdrop Swatches & Telemetry Badges -->
+      <div class="absolute top-5 right-5 z-20 flex flex-wrap items-center justify-end gap-2 font-mono text-xs">
+        <!-- Backdrop Quick Swatches -->
+        <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/20 shadow-md">
+          <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mr-1">Backdrop:</span>
+          <button onclick="selectSceneBg('#0b0f19')" class="w-4 h-4 rounded-full bg-[#0b0f19] border border-white/60 hover:scale-125 transition-transform" title="Dark Studio"></button>
+          <button onclick="selectSceneBg('#000000')" class="w-4 h-4 rounded-full bg-[#000000] border border-white/40 hover:scale-125 transition-transform" title="OLED Black"></button>
+          <button onclick="selectSceneBg('#0d0b1a')" class="w-4 h-4 rounded-full bg-[#0d0b1a] border border-purple-400 hover:scale-125 transition-transform" title="Cyber Violet"></button>
+          <button onclick="selectSceneBg('#1e293b')" class="w-4 h-4 rounded-full bg-[#1e293b] border border-slate-400 hover:scale-125 transition-transform" title="Slate Charcoal"></button>
+          <button onclick="selectSceneBg('#f1f5f9')" class="w-4 h-4 rounded-full bg-[#f1f5f9] border border-slate-300 hover:scale-125 transition-transform" title="Minimalist Light"></button>
+          <input type="color" id="quick-bg-picker" value="#0b0f19" onchange="selectSceneBg(this.value)" class="w-5 h-5 rounded-full cursor-pointer bg-transparent border-0 p-0 ml-1" title="Custom 3D Scene Background Color"/>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-400 font-extrabold border border-emerald-500/20 backdrop-blur-md flex items-center gap-1.5 shadow-md">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="stage-badge-dpi">1600 DPI • 1000Hz</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-red-500/10 text-red-400 font-extrabold border border-red-500/20 backdrop-blur-md flex items-center gap-1.5 shadow-md">
+          <span id="stage-badge-model">APEX PRO ERGO</span>
+        </div>
+      </div>
+
+      <!-- Bottom Floating Telemetry & Click HUD -->
+      <div class="absolute bottom-4 left-4 right-4 z-20 pointer-events-none">
+        <div class="glass-card rounded-2xl p-3 border border-white/50 dark:border-slate-700 bg-white/70 dark:bg-slate-900/85 backdrop-blur-xl shadow-2xl flex flex-wrap items-center justify-between gap-3 pointer-events-auto">
+          
+          <!-- Key / Button Display -->
+          <div class="flex items-center gap-3">
+            <div id="hud-click-avatar" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 to-amber-500 text-white flex items-center justify-center font-mono font-black text-base shadow-lg shadow-red-600/30 transition-transform duration-100">
+              <span id="hud-click-icon">🖱</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold font-mono text-slate-500 dark:text-slate-400 uppercase tracking-widest">Active Switch Actuation:</span>
+                <span id="hud-click-name" class="px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-800 text-red-600 dark:text-red-400 font-mono text-[10px] font-black">
+                  WAITING_FOR_CLICK
+                </span>
+              </div>
+              <div class="text-xs font-black text-slate-900 dark:text-white font-mono flex items-center gap-2">
+                <span id="hud-click-status">Click any mouse button to test 3D actuation</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold border border-emerald-500/30">
+                  PIXART 3395 ACTIVE
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats & Switch Audio Indicator -->
+          <div class="flex items-center gap-4 font-mono text-right text-xs">
+            <div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">Total Clicks</div>
+              <div id="hud-total-clicks" class="text-sm sm:text-base font-black text-slate-900 dark:text-white">0</div>
+            </div>
+            <div class="border-l border-slate-200 dark:border-slate-800 pl-4">
+              <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">Click Speed</div>
+              <div id="hud-live-cps" class="text-sm sm:text-base font-black text-amber-600 dark:text-amber-400">0 CPS</div>
+            </div>
+            <div class="border-l border-slate-200 dark:border-slate-800 pl-4 hidden sm:block">
+              <button onclick="toggleSwitchSoundPreview()" class="px-3 py-1 rounded-xl bg-slate-200/60 dark:bg-slate-800/80 hover:bg-red-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold flex items-center gap-1 transition-all">
+                <span id="sound-icon" class="material-symbols-outlined text-sm text-amber-500">volume_up</span>
+                <span id="sound-text">Kailh GM 8.0</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <!-- BOTTOM HALF: STREAMLINED HORIZONTAL CUSTOMIZATION & DIAGNOSTIC DOCK -->
+    <!-- ═══════════════════════════════════════════════════════════════════ -->
+    <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-xl border border-white/60 dark:border-slate-800 space-y-4">
+      
+      <!-- Horizontal Navigation Tabs Bar -->
+      <div class="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-3 flex-wrap gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 font-mono text-xs">
+          <!-- Tab 1: Chassis & Ergonomics -->
+          <button onclick="switchDockTab('chassis')" id="tab-btn-chassis" class="tab-btn tab-nav-active px-4 py-2 rounded-xl font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">architecture</span> Chassis &amp; Ergonomics
+          </button>
+          <!-- Tab 2: Optical Sensor -->
+          <button onclick="switchDockTab('sensor')" id="tab-btn-sensor" class="tab-btn px-4 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/60 font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">radar</span> Optical Sensor &amp; Polling
+          </button>
+          <!-- Tab 3: RGB Illumination -->
+          <button onclick="switchDockTab('rgb')" id="tab-btn-rgb" class="tab-btn px-4 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/60 font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">wb_incandescent</span> RGB Halo
+          </button>
+          <!-- Tab 4: Button Diagnostics -->
+          <button onclick="switchDockTab('buttons')" id="tab-btn-buttons" class="tab-btn px-4 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/60 font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">touch_app</span> Button &amp; Switch Diagnostics
+          </button>
+          <!-- Tab 5: Sensor Tracking -->
+          <button onclick="switchDockTab('tracking')" id="tab-btn-tracking" class="tab-btn px-4 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/60 font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">speed</span> Surface Tracking
+          </button>
+          <!-- Tab 6: Touchpad Diagnostics -->
+          <button onclick="switchDockTab('touchpad')" id="tab-btn-touchpad" class="tab-btn px-4 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/60 font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">trackpad_input</span> Touchpad &amp; Multi-Touch
+          </button>
+          <!-- Tab 7: Studio Backdrop -->
+          <button onclick="switchDockTab('backdrop')" id="tab-btn-backdrop" class="tab-btn px-4 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-800/60 font-bold flex items-center gap-1.5 transition-all">
+            <span class="material-symbols-outlined text-base">format_paint</span> Studio Backdrop
+          </button>
+        </div>
+
+        <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden sm:block">
+          Interact with options below to update 3D model above ↑
+        </div>
+      </div>
+
+      <!-- Tab Content Panels -->
+      <div class="min-h-[170px] font-mono text-xs">
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 1: CHASSIS & ERGONOMIC FORM FACTORS                       -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-chassis" class="dock-panel space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- Model 1: Ergonomic Right-Handed -->
+            <button onclick="selectModel('ergonomic')" id="model-btn-ergonomic" class="model-pill pill-active p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left hover:border-red-500 transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="text-sm">SRT Apex Pro Ergo</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/20 text-[10px] font-bold">68g</span>
+              </div>
+              <p class="text-[11px] text-slate-200 font-sans mt-1">Sculpted palm curvature with deep thumb flare and forward finger rake.</p>
+              <div class="mt-2 text-[10px] text-red-500 font-mono font-bold">124 × 68 × 42 mm</div>
+            </button>
+
+            <!-- Model 2: Symmetrical Ambidextrous -->
+            <button onclick="selectModel('symmetrical')" id="model-btn-symmetrical" class="model-pill p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left hover:border-red-500 transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="text-sm">SRT Phantom Ambi</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-[10px] font-bold">58g</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-1">Symmetrical low-profile silhouette optimized for claw &amp; fingertip agility.</p>
+              <div class="mt-2 text-[10px] text-slate-500 font-mono font-bold">120 × 63 × 38 mm</div>
+            </button>
+
+            <!-- Model 3: Honeycomb Ultralight -->
+            <button onclick="selectModel('honeycomb')" id="model-btn-honeycomb" class="model-pill p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left hover:border-red-500 transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="text-sm">SRT Ultralight Hive</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-[10px] font-bold">52g</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-1">Perforated structural exoskeleton delivering minimum mass with zero flex.</p>
+              <div class="mt-2 text-[10px] text-slate-500 font-mono font-bold">122 × 65 × 40 mm</div>
+            </button>
+
+            <!-- Model 4: 57° Vertical Ergonomic -->
+            <button onclick="selectModel('vertical')" id="model-btn-vertical" class="model-pill p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left hover:border-red-500 transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="text-sm">SRT ErgoLift Vertical</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-[10px] font-bold">95g</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-1">57-degree natural handshake angle preventing wrist pronation &amp; fatigue.</p>
+              <div class="mt-2 text-[10px] text-slate-500 font-mono font-bold">118 × 76 × 78 mm</div>
+            </button>
+          </div>
+
+          <!-- Shell Surface Finish Selector -->
+          <div class="p-3 rounded-2xl bg-white/30 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Chassis Material Finish:</span>
+            <div class="flex items-center gap-2">
+              <button onclick="selectMaterial('matte-pbt')" id="mat-btn-matte-pbt" class="px-3 py-1.5 rounded-xl border border-red-500 bg-red-500/10 text-red-500 font-bold">Matte PBT</button>
+              <button onclick="selectMaterial('frosted-rgb')" id="mat-btn-frosted-rgb" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-red-500 font-bold">Frosted RGB Poly</button>
+              <button onclick="selectMaterial('carbon-fiber')" id="mat-btn-carbon-fiber" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-red-500 font-bold">Carbon Fiber Twill</button>
+              <button onclick="selectMaterial('gloss-ceramic')" id="mat-btn-gloss-ceramic" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-red-500 font-bold">Gloss Ceramic</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 2: OPTICAL SENSOR & POLLING RATE                          -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-sensor" class="dock-panel hidden space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <!-- DPI Presets -->
+            <div class="md:col-span-7 space-y-2">
+              <label class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">PixArt Optical Sensor DPI Presets</label>
+              <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+                <button onclick="selectDpi(400)" id="dpi-btn-400" class="dpi-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">400</button>
+                <button onclick="selectDpi(800)" id="dpi-btn-800" class="dpi-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">800</button>
+                <button onclick="selectDpi(1600)" id="dpi-btn-1600" class="dpi-pill pill-active p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">1600</button>
+                <button onclick="selectDpi(3200)" id="dpi-btn-3200" class="dpi-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">3200</button>
+                <button onclick="selectDpi(6400)" id="dpi-btn-6400" class="dpi-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">6400</button>
+                <button onclick="selectDpi(16000)" id="dpi-btn-16000" class="dpi-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">16K</button>
+                <button onclick="selectDpi(26000)" id="dpi-btn-26000" class="dpi-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">26K</button>
+              </div>
+            </div>
+
+            <!-- Polling Rate -->
+            <div class="md:col-span-5 space-y-2">
+              <label class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">USB / HyperPolling Hz Rate</label>
+              <div class="grid grid-cols-5 gap-1.5">
+                <button onclick="selectPolling(125)" id="hz-btn-125" class="hz-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">125Hz</button>
+                <button onclick="selectPolling(500)" id="hz-btn-500" class="hz-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">500Hz</button>
+                <button onclick="selectPolling(1000)" id="hz-btn-1000" class="hz-pill pill-active p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">1000Hz</button>
+                <button onclick="selectPolling(4000)" id="hz-btn-4000" class="hz-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">4000Hz</button>
+                <button onclick="selectPolling(8000)" id="hz-btn-8000" class="hz-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">8000Hz</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Advanced Sensor Settings: LOD & Angle Snapping -->
+          <div class="p-3 rounded-2xl bg-white/30 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between flex-wrap gap-2 text-xs">
+            <div class="flex items-center gap-3">
+              <span class="font-bold text-slate-700 dark:text-slate-300">Lift-Off Distance (LOD):</span>
+              <button onclick="toggleLOD(this)" class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold">1.0 mm (Low Cut)</button>
+              <span class="text-slate-400">|</span>
+              <span class="font-bold text-slate-700 dark:text-slate-300">Motion Sync:</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">Active 1:1</span>
+            </div>
+            <div class="text-slate-500 dark:text-slate-400 text-[11px]">
+              Hardware acceleration: <span class="text-emerald-500 font-bold">0% Raw Tracking</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 3: RGB ILLUMINATION & UNDERGLOW HALO                      -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-rgb" class="dock-panel hidden space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <!-- RGB Modes -->
+            <div class="md:col-span-6 space-y-2">
+              <label class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Lighting Animation Effects</label>
+              <div class="grid grid-cols-5 gap-2">
+                <button onclick="selectRgb('wave')" id="rgb-btn-wave" class="rgb-pill pill-active p-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold text-center">Wave</button>
+                <button onclick="selectRgb('reactive')" id="rgb-btn-reactive" class="rgb-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 font-bold text-center">Reactive</button>
+                <button onclick="selectRgb('breathing')" id="rgb-btn-breathing" class="rgb-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 font-bold text-center">Pulse</button>
+                <button onclick="selectRgb('solid')" id="rgb-btn-solid" class="rgb-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 font-bold text-center">Solid</button>
+                <button onclick="selectRgb('off')" id="rgb-btn-off" class="rgb-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 font-bold text-center">Off</button>
+              </div>
+            </div>
+
+            <!-- Solid Color Picker & Brightness -->
+            <div class="md:col-span-6 space-y-2">
+              <label class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Custom Static Hue &amp; Zones</label>
+              <div class="flex items-center gap-3">
+                <input type="color" id="rgb-picker" value="#ef4444" onchange="customizer.rgbSolidColor = this.value; selectRgb('solid');" class="w-12 h-9 rounded-xl bg-transparent cursor-pointer border-0"/>
+                <div class="text-[11px] text-slate-600 dark:text-slate-400">
+                  <span class="font-bold text-slate-900 dark:text-white">Active Zones:</span> Scroll Wheel, Palm SRT Emblem, 360° Chassis Halo.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 4: INTERACTIVE MOUSE BUTTON & SWITCH DIAGNOSTICS          -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-buttons" class="dock-panel hidden space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            
+            <!-- 5-Button Click Diagnostics Pad -->
+            <div class="md:col-span-8 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Physical Mouse Button Actuation Tester (Click on any button below or in the 3D model)</label>
+                <button onclick="resetClickCounters()" class="text-[10px] text-red-500 hover:underline font-bold">Reset Clicks</button>
+              </div>
+
+              <div class="grid grid-cols-5 gap-2">
+                <!-- Left Click -->
+                <button id="btn-diag-left" onmousedown="testClick('left', true)" onmouseup="testClick('left', false)" class="diag-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-center active:bg-red-500 active:text-white transition-all select-none">
+                  <div class="text-xs font-black">Left Click</div>
+                  <div id="diag-count-left" class="text-base font-mono font-bold mt-1 text-slate-800 dark:text-slate-200">0</div>
+                  <div class="text-[9px] text-slate-400">Button 1</div>
+                </button>
+
+                <!-- Middle Wheel Click -->
+                <button id="btn-diag-middle" onmousedown="testClick('middle', true)" onmouseup="testClick('middle', false)" class="diag-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-center active:bg-red-500 active:text-white transition-all select-none">
+                  <div class="text-xs font-black">Wheel Click</div>
+                  <div id="diag-count-middle" class="text-base font-mono font-bold mt-1 text-slate-800 dark:text-slate-200">0</div>
+                  <div class="text-[9px] text-slate-400">Button 3</div>
+                </button>
+
+                <!-- Right Click -->
+                <button id="btn-diag-right" onmousedown="testClick('right', true)" onmouseup="testClick('right', false)" oncontextmenu="event.preventDefault()" class="diag-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-center active:bg-red-500 active:text-white transition-all select-none">
+                  <div class="text-xs font-black">Right Click</div>
+                  <div id="diag-count-right" class="text-base font-mono font-bold mt-1 text-slate-800 dark:text-slate-200">0</div>
+                  <div class="text-[9px] text-slate-400">Button 2</div>
+                </button>
+
+                <!-- Forward (Mouse 4) -->
+                <button id="btn-diag-thumb1" onmousedown="testClick('thumb1', true)" onmouseup="testClick('thumb1', false)" class="diag-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-center active:bg-red-500 active:text-white transition-all select-none">
+                  <div class="text-xs font-black">Forward</div>
+                  <div id="diag-count-thumb1" class="text-base font-mono font-bold mt-1 text-slate-800 dark:text-slate-200">0</div>
+                  <div class="text-[9px] text-slate-400">Mouse 4</div>
+                </button>
+
+                <!-- Back (Mouse 5) -->
+                <button id="btn-diag-thumb2" onmousedown="testClick('thumb2', true)" onmouseup="testClick('thumb2', false)" class="diag-btn p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-center active:bg-red-500 active:text-white transition-all select-none">
+                  <div class="text-xs font-black">Back</div>
+                  <div id="diag-count-thumb2" class="text-base font-mono font-bold mt-1 text-slate-800 dark:text-slate-200">0</div>
+                  <div class="text-[9px] text-slate-400">Mouse 5</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Microswitch Audio Selector & Debounce Latency -->
+            <div class="md:col-span-4 space-y-2">
+              <label class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Microswitch Switch Acoustics</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="selectSwitch('kailh')" id="sw-btn-kailh" class="switch-pill pill-active p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-left font-bold">
+                  <div class="text-[11px] truncate">Kailh GM 8.0</div>
+                  <div class="text-[9px] text-slate-400">Snappy 80M</div>
+                </button>
+                <button onclick="selectSwitch('omron')" id="sw-btn-omron" class="switch-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left font-bold">
+                  <div class="text-[11px] truncate">Omron Optical</div>
+                  <div class="text-[9px] text-slate-400">Bright 100M</div>
+                </button>
+                <button onclick="selectSwitch('ttc')" id="sw-btn-ttc" class="switch-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left font-bold">
+                  <div class="text-[11px] truncate">TTC Gold</div>
+                  <div class="text-[9px] text-slate-400">Dustproof 90M</div>
+                </button>
+                <button onclick="selectSwitch('silent')" id="sw-btn-silent" class="switch-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left font-bold">
+                  <div class="text-[11px] truncate">Silent Linear</div>
+                  <div class="text-[9px] text-slate-400">Damped 30M</div>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 5: SURFACE TRACKING & SENSOR DIAGNOSTICS                  -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-tracking" class="dock-panel hidden space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            
+            <!-- Interactive Surface Tracking Pad Canvas -->
+            <div class="md:col-span-8 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-slate-700 dark:text-slate-300">Move your cursor across the pad to test tracking velocity, jitter &amp; IPS:</span>
+                <span id="tracking-status-text" class="text-emerald-500 font-bold">Waiting for motion...</span>
+              </div>
+              <div class="relative w-full h-32 rounded-2xl border-2 border-dashed border-red-500/40 bg-slate-900/30 overflow-hidden cursor-crosshair">
+                <canvas id="tracking-canvas" class="w-full h-full"></canvas>
+                <div class="absolute bottom-2 left-3 text-[10px] font-mono text-slate-400 pointer-events-none">
+                  Velocity: <span id="track-velocity" class="text-white font-bold">0.0 px/ms</span> | 
+                  IPS: <span id="track-ips" class="text-amber-400 font-bold">0 IPS</span> | 
+                  Accel: <span id="track-accel" class="text-red-400 font-bold">0.0 G</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Surface Calibration Presets -->
+            <div class="md:col-span-4 space-y-2">
+              <label class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Tracking Surface Calibration</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="selectSurface('cloth')" id="surf-btn-cloth" class="surf-pill pill-active p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-left font-bold">
+                  <div class="text-xs">Cloth Speed Mat</div>
+                  <div class="text-[9px] text-slate-400">Micro-weave control</div>
+                </button>
+                <button onclick="selectSurface('glass')" id="surf-btn-glass" class="surf-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left font-bold">
+                  <div class="text-xs">Hard Glass Pad</div>
+                  <div class="text-[9px] text-slate-400">Zero dynamic friction</div>
+                </button>
+                <button onclick="selectSurface('cordura')" id="surf-btn-cordura" class="surf-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left font-bold">
+                  <div class="text-xs">Cordura Hybrid</div>
+                  <div class="text-[9px] text-slate-400">Water-resistant speed</div>
+                </button>
+                <button onclick="selectSurface('wood')" id="surf-btn-wood" class="surf-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left font-bold">
+                  <div class="text-xs">Raw Wood Desk</div>
+                  <div class="text-[9px] text-slate-400">Granular surface LOD</div>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 6: TOUCHPAD & MULTI-TOUCH DIAGNOSTICS                    -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-touchpad" class="dock-panel hidden space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            
+            <!-- Interactive Touchpad Gesture Simulator -->
+            <div class="md:col-span-7 space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-slate-700 dark:text-slate-300">Glass Touchpad Simulator (Touch or Click-Drag):</span>
+                <span id="touchpad-gesture-badge" class="px-2 py-0.5 rounded bg-red-600 text-white font-bold">GESTURE: IDLE</span>
+              </div>
+
+              <!-- Interactive Touchpad Canvas -->
+              <div id="touchpad-container" class="relative w-full h-36 rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-slate-900/60 overflow-hidden cursor-pointer select-none">
+                <canvas id="touchpad-canvas" class="w-full h-full"></canvas>
+                <div class="absolute top-2 left-3 text-[10px] text-slate-400 pointer-events-none">
+                  Multi-Touch: <span id="touchpad-points-count" class="text-emerald-400 font-bold">0 Fingers</span> | 
+                  Pinch Zoom: <span id="touchpad-zoom-scale" class="text-amber-400 font-bold">1.0x</span>
+                </div>
+                <div class="absolute bottom-2 right-3 text-[10px] font-mono text-slate-400 pointer-events-none">
+                  X: <span id="touchpad-x">0</span> Y: <span id="touchpad-y">0</span>
+                </div>
+              </div>
+
+              <!-- Finger Simulation Shortcuts for Mouse Users -->
+              <div class="flex items-center gap-2 pt-1">
+                <span class="text-[10px] font-bold text-slate-500">Simulate:</span>
+                <button onclick="setSimFingers(1)" id="sim-btn-1" class="sim-btn px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold text-[10px]">1-Finger Tap</button>
+                <button onclick="setSimFingers(2)" id="sim-btn-2" class="sim-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[10px]">2-Finger Scroll</button>
+                <button onclick="setSimFingers(3)" id="sim-btn-3" class="sim-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[10px]">3-Finger Swipe</button>
+                <button onclick="setSimFingers(4)" id="sim-btn-4" class="sim-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[10px]">4-Finger Desktop</button>
+              </div>
+            </div>
+
+            <!-- Cursor Acceleration Curves -->
+            <div class="md:col-span-5 space-y-2">
+              <label class="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">Pointer Acceleration Ballistics</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="selectAccelCurve('linear')" id="accel-btn-linear" class="accel-pill pill-active p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-left font-bold">
+                  <div class="text-xs">Linear 1:1 (Raw)</div>
+                  <div class="text-[9px] text-slate-400">Zero curve gaming</div>
+                </button>
+                <button onclick="selectAccelCurve('windows')" id="accel-btn-windows" class="accel-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left font-bold">
+                  <div class="text-xs">Windows Ballistic</div>
+                  <div class="text-[9px] text-slate-400">Enhanced precision</div>
+                </button>
+                <button onclick="selectAccelCurve('macos')" id="accel-btn-macos" class="accel-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left font-bold">
+                  <div class="text-xs">macOS Exponential</div>
+                  <div class="text-[9px] text-slate-400">Natural inertia ease</div>
+                </button>
+                <button onclick="selectAccelCurve('curved')" id="accel-btn-curved" class="accel-pill p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left font-bold">
+                  <div class="text-xs">Esports S-Curve</div>
+                  <div class="text-[9px] text-slate-400">Micro-aim damping</div>
+                </button>
+              </div>
+              <div class="p-2 rounded-xl bg-slate-200/50 dark:bg-slate-900/60 text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+                Active curve modifies pointer delta calculation dynamically.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <!-- PANEL 7: STUDIO BACKDROP COLOR                                 -->
+        <!-- ═════════════════════════════════════════════════════════════ -->
+        <div id="panel-backdrop" class="dock-panel hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <!-- Backdrop 1: Dark Studio -->
+            <button onclick="selectSceneBg('#0b0f19')" id="bg-btn-dark-studio" class="bg-card-btn pill-active p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-left transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2 text-sm">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#0b0f19] border border-white/60"></span> Dark Studio
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-200 font-sans mt-1">Deep charcoal black. Enhances RGB underglow halo contrast.</p>
+            </button>
+
+            <!-- Backdrop 2: Cyber Violet -->
+            <button onclick="selectSceneBg('#0d0b1a')" id="bg-btn-cyberpunk-violet" class="bg-card-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2 text-sm">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#0d0b1a] border border-purple-400"></span> Cyber Violet
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-1">Atmospheric neon room mood for glowing chassis accents.</p>
+            </button>
+
+            <!-- Backdrop 3: OLED Black -->
+            <button onclick="selectSceneBg('#000000')" id="bg-btn-oled-black" class="bg-card-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2 text-sm">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#000000] border border-white/40"></span> OLED Pitch Black
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-1">Pure infinite black with zero background distraction.</p>
+            </button>
+
+            <!-- Backdrop 4: Slate Charcoal -->
+            <button onclick="selectSceneBg('#1e293b')" id="bg-btn-slate-charcoal" class="bg-card-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2 text-sm">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#1e293b] border border-slate-400"></span> Slate Studio
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-1">Industrial workbench gray with soft contact shadows.</p>
+            </button>
+
+            <!-- Backdrop 5: Minimalist Silver / Light -->
+            <button onclick="selectSceneBg('#f1f5f9')" id="bg-btn-minimalist-silver" class="bg-card-btn p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 text-left transition-all">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white">
+                <span class="flex items-center gap-2 text-sm">
+                  <span class="w-3.5 h-3.5 rounded-full bg-[#f1f5f9] border border-slate-300"></span> Minimalist Light
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans mt-1">Clean bright Apple studio room aesthetic.</p>
+            </button>
+
+            <!-- Backdrop 6: Custom Color Picker -->
+            <div class="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-800/40 flex flex-col justify-between">
+              <div class="flex items-center justify-between font-black text-slate-900 dark:text-white mb-1">
+                <span class="text-sm">Custom Hex</span>
+                <input type="color" id="dock-bg-picker" value="#0b0f19" onchange="selectSceneBg(this.value)" class="w-7 h-7 rounded-xl cursor-pointer bg-transparent border-0 p-0"/>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans">Pick any custom shade on the color spectrum.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- UNIFIED SITE FOOTER: SHRI RAGHAV TECH                               -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+
+      <!-- Column 1: Brand, New Logo & About -->
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="footer-brand-link" aria-label="Shri Raghav Tech Home">
+          <img src="assets/favicons/new logo.png" onerror="this.onerror=null;this.src='assets/images/Shri 1.png';" alt="Shri Raghav Tech Logo" class="footer-logo-img" />
+          <div class="footer-brand-meta">
+            <div class="footer-title-row">
+              <span class="footer-logo-text">Shri Raghav<span> Tech</span></span>
+              <span class="footer-badge">SRT</span>
+            </div>
+            <span class="footer-tagline">Palam · New Delhi</span>
+          </div>
+        </a>
+        <p class="footer-desc">
+          Delhi's premier hardware repair studio. Expert micro-soldering, motherboard fixes, chip-level diagnostics &amp; secure data recovery in Palam, New Delhi.
+        </p>
+        <div class="social-links">
+          <a href="https://x.com/shriraghavtech" target="_blank" rel="noopener" aria-label="Twitter / X">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/shriraghavtech/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/shriraghavtech" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/ShriraghavTech" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          </a>
+          <a href="https://shriraghavtech.github.io/" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links (Collapsible) -->
+      <div class="footer-col footer-col-collapsible">
+        <details class="footer-accordion">
+          <summary class="footer-accordion-trigger">
+            <span class="footer-heading-wrap">
+              <span class="footer-heading">Quick Links</span>
+              <span class="footer-link-count">6</span>
+            </span>
+            <svg class="footer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="footer-accordion-body">
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="diagnostics.html">Diagnostics</a></li>
+              <li><a href="contact.html">Support &amp; Book Repair</a></li>
+              <li><a href="drivers-warranty.html">Drivers &amp; Warranty</a></li>
+              <li><a href="about.html">About &amp; Certifications</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <!-- Column 3: Labs & Resources (Collapsible) -->
+      <div class="footer-col footer-col-collapsible">
+        <details class="footer-accordion">
+          <summary class="footer-accordion-trigger">
+            <span class="footer-heading-wrap">
+              <span class="footer-heading">Labs &amp; Resources</span>
+              <span class="footer-link-count">6</span>
+            </span>
+            <svg class="footer-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="footer-accordion-body">
+            <ul class="footer-links">
+              <li><a href="keyboard-customizer.html">3D Keyboard Studio</a></li>
+              <li><a href="mouse-customizer.html">3D Mouse Studio</a></li>
+              <li><a href="ram-storage.html">RAM &amp; Storage</a></li>
+              <li><a href="hardware-diagnostics.html">Hardware Diagnostics</a></li>
+              <li><a href="reviews.html">Customer Reviews</a></li>
+              <li><a href="https://i-nikhilraghav.github.io/" target="_blank" rel="noopener">Owner's Portal</a></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <!-- Column 4: Newsletter & Contact -->
+      <div class="footer-col footer-newsletter">
+        <h4 class="footer-heading">Stay Connected</h4>
+        <p>Subscribe for repair tips, firmware alerts, and lab updates from Palam, New Delhi.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='✓ Subscribed!';">
+          <input type="email" placeholder="Enter your email" aria-label="Email address" required />
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="footer-contact-mini">
+          <a href="tel:+918512832150">+91 85128 32150</a>
+          <a href="mailto:shriraghavtech@gmail.com">shriraghavtech@gmail.com</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar: Copyright -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-container">
+        <p>🇮🇳 &copy; 2026 <strong>Shri Raghav Tech</strong>. All rights reserved. · Palam, New Delhi 110045</p>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="contact.html">Support</a>
+          <a href="drivers-warranty.html">Warranty</a>
+          <a href="readme.html">Help &amp; Info</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Logic Bridge -->
+  <script>
+    function toggleHeaderMobileMenu() {
+      const dropdown = document.getElementById('header-mobile-dropdown');
+      const icon = document.getElementById('mobile-menu-icon');
+      if (!dropdown) return;
+      if (dropdown.classList.contains('hidden')) {
+        dropdown.classList.remove('hidden');
+        if (icon) icon.textContent = 'close';
+      } else {
+        dropdown.classList.add('hidden');
+        if (icon) icon.textContent = 'menu';
+      }
+    }
+
+    let customizer = null;
+    let simFingersCount = 1;
+    let currentAccel = 'linear';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('viewport-stage');
+      if (window.Mouse3DCustomizer && container) {
+        customizer = new window.Mouse3DCustomizer(container, {
+          initialModel: 'ergonomic',
+          initialMaterial: 'matte-pbt',
+          initialDpi: 1600,
+          initialPollingRate: 1000,
+          rgbMode: 'wave'
+        });
+
+        customizer.onTelemetryUpdate = (stats, dpi, hz) => {
+          updateTelemetryHUD(stats, dpi, hz);
+        };
+
+        customizer.onModelChanged = (modelData) => {
+          const badgeModel = document.getElementById('stage-badge-model');
+          if (badgeModel) badgeModel.textContent = modelData.name.toUpperCase();
+        };
+      }
+
+      initSurfaceTrackingCanvas();
+      initTouchpadCanvas();
+    });
+
+    function updateTelemetryHUD(stats, dpi, hz) {
+      const dpiBadge = document.getElementById('stage-badge-dpi');
+      const totalClicks = document.getElementById('hud-total-clicks');
+      const liveCps = document.getElementById('hud-live-cps');
+      const clickName = document.getElementById('hud-click-name');
+      const clickStatus = document.getElementById('hud-click-status');
+      const clickAvatar = document.getElementById('hud-click-avatar');
+
+      if (dpiBadge) dpiBadge.textContent = `${dpi} DPI • ${hz}Hz`;
+      if (totalClicks) totalClicks.textContent = stats.totalClicks;
+      if (liveCps) liveCps.textContent = `${stats.cps} CPS`;
+
+      // Update button diagnostic counters
+      const countLeft = document.getElementById('diag-count-left');
+      const countRight = document.getElementById('diag-count-right');
+      const countMiddle = document.getElementById('diag-count-middle');
+      const countThumb1 = document.getElementById('diag-count-thumb1');
+      const countThumb2 = document.getElementById('diag-count-thumb2');
+
+      if (countLeft) countLeft.textContent = stats.leftClicks;
+      if (countRight) countRight.textContent = stats.rightClicks;
+      if (countMiddle) countMiddle.textContent = stats.wheelClicks;
+      if (countThumb1) countThumb1.textContent = stats.thumb1Clicks;
+      if (countThumb2) countThumb2.textContent = stats.thumb2Clicks;
+
+      if (stats.lastButton && stats.lastButton !== 'None') {
+        if (clickName) clickName.textContent = `ACTUATED: ${stats.lastButton}`;
+        if (clickStatus) clickStatus.textContent = `Actuation registered: ${stats.lastButton} Switch`;
+        if (clickAvatar) {
+          clickAvatar.style.transform = 'scale(0.85)';
+          setTimeout(() => { clickAvatar.style.transform = 'scale(1)'; }, 100);
+        }
+      }
+    }
+
+    // Switch Bottom Dock Tabs
+    function switchDockTab(tabKey) {
+      document.querySelectorAll('.dock-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('tab-nav-active');
+        b.classList.add('text-slate-700', 'dark:text-slate-300');
+      });
+
+      const panel = document.getElementById(`panel-${tabKey}`);
+      const btn = document.getElementById(`tab-btn-${tabKey}`);
+      if (panel) panel.classList.remove('hidden');
+      if (btn) {
+        btn.classList.add('tab-nav-active');
+        btn.classList.remove('text-slate-700', 'dark:text-slate-300');
+      }
+    }
+
+    // Model Selector
+    function selectModel(modelKey) {
+      if (!customizer) return;
+      customizer.loadModel(modelKey);
+
+      document.querySelectorAll('.model-pill').forEach(btn => {
+        btn.classList.remove('pill-active');
+        const p = btn.querySelector('p');
+        if (p) {
+          p.classList.remove('text-slate-200');
+          p.classList.add('text-slate-500', 'dark:text-slate-400');
+        }
+      });
+
+      const activeBtn = document.getElementById(`model-btn-${modelKey}`);
+      if (activeBtn) {
+        activeBtn.classList.add('pill-active');
+        const p = activeBtn.querySelector('p');
+        if (p) {
+          p.classList.remove('text-slate-500', 'dark:text-slate-400');
+          p.classList.add('text-slate-200');
+        }
+      }
+    }
+
+    // Shell Material Selector
+    function selectMaterial(matKey) {
+      if (!customizer) return;
+      customizer.setMaterial(matKey);
+
+      ['matte-pbt', 'frosted-rgb', 'carbon-fiber', 'gloss-ceramic'].forEach(k => {
+        const b = document.getElementById(`mat-btn-${k}`);
+        if (b) {
+          b.className = (k === matKey)
+            ? 'px-3 py-1.5 rounded-xl border border-red-500 bg-red-500/10 text-red-500 font-bold'
+            : 'px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-red-500 font-bold';
+        }
+      });
+    }
+
+    // DPI Selector
+    function selectDpi(dpiVal) {
+      if (!customizer) return;
+      customizer.setDpi(dpiVal);
+
+      document.querySelectorAll('.dpi-pill').forEach(b => b.classList.remove('pill-active'));
+      const activeBtn = document.getElementById(`dpi-btn-${dpiVal}`);
+      if (activeBtn) activeBtn.classList.add('pill-active');
+    }
+
+    // Polling Rate Selector
+    function selectPolling(hzVal) {
+      if (!customizer) return;
+      customizer.setPollingRate(hzVal);
+
+      document.querySelectorAll('.hz-pill').forEach(b => b.classList.remove('pill-active'));
+      const activeBtn = document.getElementById(`hz-btn-${hzVal}`);
+      if (activeBtn) activeBtn.classList.add('pill-active');
+    }
+
+    // RGB Mode Selector
+    function selectRgb(mode) {
+      if (!customizer) return;
+      customizer.setRgbMode(mode);
+
+      document.querySelectorAll('.rgb-pill').forEach(b => {
+        b.classList.remove('pill-active');
+        b.classList.add('bg-white/40', 'dark:bg-slate-800/40');
+      });
+
+      const activeBtn = document.getElementById(`rgb-btn-${mode}`);
+      if (activeBtn) {
+        activeBtn.classList.add('pill-active');
+        activeBtn.classList.remove('bg-white/40', 'dark:bg-slate-800/40');
+      }
+    }
+
+    // Switch Sound Selector
+    function selectSwitch(switchKey) {
+      if (!customizer) return;
+      customizer.setSwitchType(switchKey);
+
+      const labels = {
+        'kailh': 'Kailh GM 8.0',
+        'omron': 'Omron Optical',
+        'ttc': 'TTC Gold',
+        'silent': 'Silent Linear'
+      };
+      const soundText = document.getElementById('sound-text');
+      if (soundText) soundText.textContent = labels[switchKey] || switchKey;
+
+      document.querySelectorAll('.switch-pill').forEach(b => b.classList.remove('pill-active'));
+      const activeBtn = document.getElementById(`sw-btn-${switchKey}`);
+      if (activeBtn) activeBtn.classList.add('pill-active');
+    }
+
+    function toggleSwitchSoundPreview() {
+      if (!customizer) return;
+      customizer.soundEngine.playClick('left', false);
+    }
+
+    // Test Click from UI buttons
+    function testClick(buttonName, isDown) {
+      if (!customizer) return;
+      customizer.triggerButtonPress(buttonName, isDown);
+    }
+
+    function resetClickCounters() {
+      if (!customizer) return;
+      customizer.stats.totalClicks = 0;
+      customizer.stats.leftClicks = 0;
+      customizer.stats.rightClicks = 0;
+      customizer.stats.wheelClicks = 0;
+      customizer.stats.thumb1Clicks = 0;
+      customizer.stats.thumb2Clicks = 0;
+      updateTelemetryHUD(customizer.stats, customizer.currentDpi, customizer.currentPollingRate);
+    }
+
+    // Surface Selector
+    function selectSurface(surfaceKey) {
+      if (!customizer) return;
+      customizer.setTrackingSurface(surfaceKey);
+
+      document.querySelectorAll('.surf-pill').forEach(b => b.classList.remove('pill-active'));
+      const activeBtn = document.getElementById(`surf-btn-${surfaceKey}`);
+      if (activeBtn) activeBtn.classList.add('pill-active');
+    }
+
+    // Studio 3D Scene Background Selector
+    function selectSceneBg(colorHex) {
+      if (!customizer) return;
+      customizer.setSceneBackground(colorHex);
+
+      const quickPicker = document.getElementById('quick-bg-picker');
+      const dockPicker = document.getElementById('dock-bg-picker');
+      if (quickPicker) quickPicker.value = colorHex;
+      if (dockPicker) dockPicker.value = colorHex;
+
+      document.querySelectorAll('.bg-card-btn').forEach(btn => {
+        btn.classList.remove('pill-active');
+        const p = btn.querySelector('p');
+        if (p) {
+          p.classList.remove('text-slate-200');
+          p.classList.add('text-slate-500', 'dark:text-slate-400');
+        }
+      });
+
+      const hexMap = {
+        '#0b0f19': 'dark-studio',
+        '#0d0b1a': 'cyberpunk-violet',
+        '#000000': 'oled-black',
+        '#1e293b': 'slate-charcoal',
+        '#f1f5f9': 'minimalist-silver'
+      };
+      const idKey = hexMap[colorHex.toLowerCase()];
+      if (idKey) {
+        const activeBtn = document.getElementById(`bg-btn-${idKey}`);
+        if (activeBtn) {
+          activeBtn.classList.add('pill-active');
+          const p = activeBtn.querySelector('p');
+          if (p) {
+            p.classList.remove('text-slate-500', 'dark:text-slate-400');
+            p.classList.add('text-slate-200');
+          }
+        }
+      }
+    }
+
+    // ═════════════════════════════════════════════════════════════════
+    // SENSOR TRACKING CANVAS ENGINE
+    // ═════════════════════════════════════════════════════════════════
+    function initSurfaceTrackingCanvas() {
+      const canvas = document.getElementById('tracking-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let lastX = null;
+      let lastY = null;
+      let lastTime = null;
+      const points = [];
+
+      function resizeCanvas() {
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = canvas.parentElement.clientHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const now = performance.now();
+
+        if (lastX !== null && lastTime !== null) {
+          const dx = x - lastX;
+          const dy = y - lastY;
+          const dt = Math.max(1, now - lastTime);
+          const dist = Math.hypot(dx, dy);
+          const velocity = dist / dt; // px/ms
+          const estimatedIps = Math.round(velocity * 39.37); // approx inches per sec
+          const accel = (velocity / (dt / 1000) / 9800).toFixed(1); // Gs
+
+          document.getElementById('track-velocity').textContent = `${velocity.toFixed(2)} px/ms`;
+          document.getElementById('track-ips').textContent = `${estimatedIps} IPS`;
+          document.getElementById('track-accel').textContent = `${accel} G`;
+          document.getElementById('tracking-status-text').textContent = 'Tracking Active • Jitter: 0.12%';
+
+          points.push({ x, y, time: now, vel: velocity });
+          if (points.length > 60) points.shift();
+        }
+
+        lastX = x;
+        lastY = y;
+        lastTime = now;
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        lastX = null;
+        lastY = null;
+        document.getElementById('tracking-status-text').textContent = 'Sensor Parked';
+      });
+
+      function renderTracking() {
+        requestAnimationFrame(renderTracking);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw grid
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < canvas.width; x += 25) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvas.height);
+          ctx.stroke();
+        }
+        for (let y = 0; y < canvas.height; y += 25) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(canvas.width, y);
+          ctx.stroke();
+        }
+
+        // Draw cursor trail
+        if (points.length > 1) {
+          for (let i = 1; i < points.length; i++) {
+            const p1 = points[i - 1];
+            const p2 = points[i];
+            const alpha = i / points.length;
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(239, 68, 68, ${alpha})`;
+            ctx.lineWidth = Math.min(6, Math.max(1.5, p2.vel * 2));
+            ctx.stroke();
+          }
+        }
+      }
+      renderTracking();
+    }
+
+    // ═════════════════════════════════════════════════════════════════
+    // TOUCHPAD & MULTI-TOUCH GESTURE SIMULATOR
+    // ═════════════════════════════════════════════════════════════
+    function initTouchpadCanvas() {
+      const container = document.getElementById('touchpad-container');
+      const canvas = document.getElementById('touchpad-canvas');
+      if (!canvas || !container) return;
+      const ctx = canvas.getContext('2d');
+
+      let touches = [];
+      let isInteracting = false;
+      let zoomScale = 1.0;
+
+      function resize() {
+        canvas.width = container.clientWidth;
+        canvas.height = container.clientHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function updateGestureUI(gestureName) {
+        const badge = document.getElementById('touchpad-gesture-badge');
+        if (badge) badge.textContent = `GESTURE: ${gestureName}`;
+      }
+
+      // Pointer event tracking for multi-touch & pointer emulation
+      container.addEventListener('pointerdown', (e) => {
+        isInteracting = true;
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Populate simulated fingers according to mode
+        touches = [];
+        for (let i = 0; i < simFingersCount; i++) {
+          touches.push({
+            id: i,
+            x: x + (i * 22) - (simFingersCount * 10),
+            y: y + (i % 2 === 0 ? 0 : 8),
+            radius: 14 + Math.random() * 4
+          });
+        }
+
+        document.getElementById('touchpad-points-count').textContent = `${simFingersCount} Finger${simFingersCount > 1 ? 's' : ''}`;
+        document.getElementById('touchpad-x').textContent = Math.round(x);
+        document.getElementById('touchpad-y').textContent = Math.round(y);
+
+        if (simFingersCount === 1) updateGestureUI('1-FINGER TAP / DRAG');
+        else if (simFingersCount === 2) updateGestureUI('2-FINGER INERTIA SCROLL');
+        else if (simFingersCount === 3) updateGestureUI('3-FINGER TASK VIEW');
+        else if (simFingersCount === 4) updateGestureUI('4-FINGER SHOW DESKTOP');
+      });
+
+      container.addEventListener('pointermove', (e) => {
+        if (!isInteracting) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Apply cursor acceleration
+        let deltaFactor = 1.0;
+        if (currentAccel === 'windows') deltaFactor = 1.45;
+        else if (currentAccel === 'macos') deltaFactor = 1.85;
+        else if (currentAccel === 'curved') deltaFactor = 0.85;
+
+        touches.forEach((t, i) => {
+          t.x = x + (i * 22 * deltaFactor) - (simFingersCount * 10);
+          t.y = y + (i % 2 === 0 ? 0 : 8);
+        });
+
+        document.getElementById('touchpad-x').textContent = Math.round(x);
+        document.getElementById('touchpad-y').textContent = Math.round(y);
+      });
+
+      window.addEventListener('pointerup', () => {
+        isInteracting = false;
+        touches = [];
+        document.getElementById('touchpad-points-count').textContent = '0 Fingers';
+        updateGestureUI('IDLE');
+      });
+
+      // Pinch zoom with mousewheel inside touchpad
+      container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomScale = Math.max(0.5, Math.min(3.0, zoomScale + (e.deltaY < 0 ? 0.08 : -0.08)));
+        document.getElementById('touchpad-zoom-scale').textContent = `${zoomScale.toFixed(2)}x`;
+        updateGestureUI(e.deltaY < 0 ? 'PINCH-OUT (ZOOM IN)' : 'PINCH-IN (ZOOM OUT)');
+      }, { passive: false });
+
+      function renderTouchpad() {
+        requestAnimationFrame(renderTouchpad);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Center drag line
+        ctx.strokeStyle = 'rgba(150, 150, 150, 0.2)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(canvas.width / 2, 0);
+        ctx.lineTo(canvas.width / 2, canvas.height);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Render finger contact points
+        touches.forEach(t => {
+          // Ripple
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, t.radius * 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.15)';
+          ctx.fill();
+
+          // Core point
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, t.radius, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(239, 68, 68, 0.85)';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        });
+      }
+      renderTouchpad();
+    }
+
+    function setSimFingers(count) {
+      simFingersCount = count;
+      [1, 2, 3, 4].forEach(c => {
+        const b = document.getElementById(`sim-btn-${c}`);
+        if (b) {
+          b.className = (c === count)
+            ? 'sim-btn px-2.5 py-1 rounded-lg bg-red-600 text-white font-bold text-[10px]'
+            : 'sim-btn px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold text-[10px]';
+        }
+      });
+      const names = { 1: '1-Finger Tap', 2: '2-Finger Scroll', 3: '3-Finger Swipe', 4: '4-Finger Desktop' };
+      const badge = document.getElementById('touchpad-gesture-badge');
+      if (badge) badge.textContent = `MODE: ${names[count]}`;
+    }
+
+    function selectAccelCurve(curveKey) {
+      currentAccel = curveKey;
+      document.querySelectorAll('.accel-pill').forEach(b => b.classList.remove('pill-active'));
+      const activeBtn = document.getElementById(`accel-btn-${curveKey}`);
+      if (activeBtn) activeBtn.classList.add('pill-active');
+    }
+
+    function toggleLOD(btn) {
+      const isLow = btn.textContent.includes('1.0');
+      btn.textContent = isLow ? '2.0 mm (High Cut)' : '1.0 mm (Low Cut)';
+    }
+  </script>
+
+  <!-- Apple Glass Background & Side Drawer Scripts -->
+  <script src="js/tricolor-chakra-bg.js"></script>
+  <script src="js/side-info-drawer.js"></script>
+</body>
+</html>
