@@ -360,7 +360,7 @@
 
       this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
       this.renderer.setSize(width, height);
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -384,8 +384,9 @@
       this.keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
       this.keyLight.position.set(16, 32, 22);
       this.keyLight.castShadow = true;
-      this.keyLight.shadow.mapSize.width = 2048;
-      this.keyLight.shadow.mapSize.height = 2048;
+      const shadowMapSize = window.innerWidth < 768 ? 512 : 1024;
+      this.keyLight.shadow.mapSize.width = shadowMapSize;
+      this.keyLight.shadow.mapSize.height = shadowMapSize;
       this.keyLight.shadow.bias = -0.0004;
       this.scene.add(this.keyLight);
 
@@ -466,9 +467,9 @@
       trayMesh.receiveShadow = true;
       this.masterGroup.add(trayMesh);
 
-      // Gold decorative circuit bus lines
+      // Gold decorative circuit bus lines (shared geometry to minimize allocations)
+      const lineGeo = new THREE.BoxGeometry(0.12, 0.05, 14);
       for (let i = -10; i <= 10; i += 2) {
-        const lineGeo = new THREE.BoxGeometry(0.12, 0.05, 14);
         const lineMesh = new THREE.Mesh(lineGeo, traceMat);
         lineMesh.position.set(i, 0.42, 0);
         this.masterGroup.add(lineMesh);
@@ -504,6 +505,9 @@
         metalness: 0.1
       });
 
+      // Shared Memory IC BGA Chip geometry
+      const sharedChipGeo = new THREE.BoxGeometry(0.3, 1.1, 0.9);
+
       // Function to build a single DDR5 module
       const createDimmStick = (slotIndex, hardwareData) => {
         const dimm = new THREE.Group();
@@ -530,8 +534,7 @@
 
         // 3. Memory IC BGA Chips (8 chips per side)
         for (let c = -5; c <= 5; c += 1.4) {
-          const chipGeo = new THREE.BoxGeometry(0.3, 1.1, 0.9);
-          const chipMesh = new THREE.Mesh(chipGeo, chipMat);
+          const chipMesh = new THREE.Mesh(sharedChipGeo, chipMat);
           chipMesh.position.set(0, 1.8, c);
           dimm.add(chipMesh);
         }
@@ -602,6 +605,8 @@
         metalness: 0.9
       });
 
+      const sharedFinGeo = new THREE.BoxGeometry(0.18, 0.25, 2.0);
+
       const createNvmeDrive = (zOffset, hardwareData) => {
         const drive = new THREE.Group();
         drive.position.set(0, 0, zOffset);
@@ -634,8 +639,7 @@
 
         // Cooling fins on heatsink
         for (let f = -2.4; f <= 3.2; f += 0.8) {
-          const finGeo = new THREE.BoxGeometry(0.18, 0.25, 2.0);
-          const finMesh = new THREE.Mesh(finGeo, heatsinkMat);
+          const finMesh = new THREE.Mesh(sharedFinGeo, heatsinkMat);
           finMesh.position.set(f, 0.75, 0);
           drive.add(finMesh);
         }
@@ -802,6 +806,7 @@
 
     animate() {
       requestAnimationFrame(this.animate);
+      if (document.hidden) return;
 
       const elapsed = this.clock.getElapsedTime();
       if (this.controls) this.controls.update();
