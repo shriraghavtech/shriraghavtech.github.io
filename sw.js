@@ -4,7 +4,7 @@
    reliable offline fallback across all site pages.
    ============================================================ */
 
-const CACHE_NAME = 'srt-pwa-v1';
+const CACHE_NAME = 'srt-pwa-v3';
 const OFFLINE_URL = './offline.html';
 
 const CORE_ASSETS = [
@@ -25,8 +25,10 @@ const CORE_ASSETS = [
   './manifest.json',
   './styles/apple-glass.css',
   './styles/grid-system.css',
+  './js/ram-storage-3d-engine.js',
   './js/tricolor-chakra-bg.js',
   './js/side-info-drawer.js',
+  './js/side-shortcut-badges.js',
   './assets/favicons/new logo.png',
   './assets/favicons/android-chrome-512x512.png',
   './assets/favicons/apple-touch-icon.png',
